@@ -263,7 +263,7 @@ def test_model_key_defaults_to_attitude():
 
 def test_registries_are_separate():
     assert CONTROLLERS_BY_MODEL["attitude"] is CONTROLLERS
-    assert set(CONTROLLERS_BY_MODEL["attitude"]) == {"pd", "mpc", "mppi"}
+    assert set(CONTROLLERS_BY_MODEL["attitude"]) == {"pd", "fl_lqr", "mpc", "mppi"}
     assert set(CONTROLLERS_BY_MODEL["thruster_1d"]) == {"pid"}
 
 

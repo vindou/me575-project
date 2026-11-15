@@ -1,0 +1,16 @@
+# Navabi & Hosseini benchmark target: Euler angles [phi, theta, psi] = [10, -30, 40] deg,
+# applied in ZYX order (psi about z, then theta about y, then phi about x). Converted to
+# the runner's absolute axis/angle form with scipy Rotation.from_euler("ZYX", [40, -30, 10]):
+# q = [0.1673, -0.2135, 0.3503, 0.8965].
+target:
+  axis: [0.377608, -0.481884, 0.790696]
+  angle_deg: 52.5954
+
+controllers:
+  fl_lqr:
+    # Paper eqs. (47)-(48): Q = 0.1 I6, R = 100 I3 -> K1 = 0.0316 I, K2 = 0.2535 I.
+    Q: 0.1
+    R: 100.0
+  pd:
+    wn_rad_s: 0.178
+    zeta: 0.713

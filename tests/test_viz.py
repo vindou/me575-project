@@ -205,7 +205,7 @@ def test_time_series_colors_follow_the_run_name(cfg, res):
 @pytest.mark.slow
 def test_compare_controllers_notebook_runs():
     defs = run_notebook("compare_controllers")
-    assert set(defs["runs"]) == {"pd", "mpc", "mppi"}
+    assert set(defs["runs"]) == {"pd", "fl_lqr", "mpc", "mppi"}
     for name, p in defs["perf"].items():
         assert p["final error [arcsec]"] < 60.0, name
     assert defs["time_series_fig"] is not None and defs["animation_fig"] is not None

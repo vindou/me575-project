@@ -9,6 +9,14 @@ controllers:
   pd:
     wn_rad_s: 0.2
     zeta: 1.0
+  fl_lqr:
+    # Feedback linearization + LQR (Navabi & Hosseini). Q: scalar or 6 diagonal entries
+    # for [q_v error, q_v rate]; R: scalar or 3 entries. Pole-matched to pd above:
+    # with R = 1, Q = [K1^2, K2^2 - 2 K1] gives K1 = wn^2 = 0.04, K2 = 2 zeta wn = 0.4
+    # (wn = 0.2, zeta = 1.0). The paper's own weights are Q: 0.1, R: 100
+    # (wn = 0.178, zeta = 0.71); see config/control/navabi_benchmark.yaml.
+    Q: [0.0016, 0.0016, 0.0016, 0.08, 0.08, 0.08]
+    R: 1.0
   mpc:
     control_interval_s: 0.2
     horizon_steps: 25

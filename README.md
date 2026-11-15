@@ -43,6 +43,29 @@ the corresponding files. The runner prints final pointing error for closed-loop 
 The saved-run notebook currently plots rotation from the initial attitude; target-error
 plots require passing the saved target to `viz.time_series(..., q_target=...)`.
 
+### Feedback-linearization LQR (Navabi & Hosseini)
+
+`--controller fl_lqr` implements the paper's controller. Each step it computes
+`v = -K1 (q_v - q_v,d) - K2 q_v_dot` (eq. 38) and the body torque
+`T_C = 2 J M^-1 (v - D)` (eq. 34), with `M = q4 I + [q_v]x` and
+`D = 0.5 M_dot w + 0.5 M J^-1 (-w x (J w + A h))`. This cancels the nonlinear terms, so
+`q_v_ddot = v` exactly while the model is exact and no wheel limit is active. `T_C` goes to
+the wheels through `pinv(A)`, the minimum-norm allocation of the paper's eq. (21). `K1` and
+`K2` come from the CARE of the three-axis double integrator with weights `Q` (scalar or 6
+diagonal entries) and `R` (scalar or 3). `E(x) = 0.5 M J^-1` is written for a general `J`;
+the paper's eq. (31) is the diagonal case. The error is the component difference of the
+absolute quaternions, as in the paper, so the law is singular at `q4 = 0`.
+
+The project control files pole-match `fl_lqr` to `pd` (same `wn`, `zeta`). The paper's
+section VI benchmark (J = diag(4,4,3), Euler [10,-30,40] deg, no wheel limits) uses its
+own weights `Q = 0.1`, `R = 100`:
+
+    python run_sim.py config/navabi_benchmark.yaml --controller fl_lqr --control-config config/control/navabi_benchmark.yaml
+
+`tests/test_fl_lqr.py` checks the gains, the `D`/`E` identity against the plant, the
+initial torque, the benchmark peaks (wz 0.057 rad/s at 6.4 s, wheel 4 about -3480 rpm), and
+that the quaternion error follows the linear closed loop.
+
 ### Nonlinear shooting MPC
 
 `--controller mpc` (`cubesat_sim/mpc.py`) replans every `control_interval_s` (default

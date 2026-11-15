@@ -1,0 +1,67 @@
+# Large-angle slew: the default 6U plant at rest, 300 s, no open-loop profile. Use with
+# config/control/slew150.yaml (150 deg about [1,1,1]). [ASSUMPTION]
+body:
+  inertia_kg_m2:
+  - - 0.1192
+    - 0.0
+    - 0.0
+  - - 0.0
+    - 0.0917
+    - 0.0
+  - - 0.0
+    - 0.0
+    - 0.0458
+  mass_kg: 11.0
+model: attitude
+open_loop_command: []
+requirements:
+  max_slew_rate_deg_s: 0.5
+  pointing_error_arcsec_3sigma: 60.0
+  pointing_error_arcsec_rms: 30.0
+  settle_band_arcsec: 60.0
+  settle_rate_deg_s: 0.01
+  settle_time_s: 30.0
+  wheel_momentum_warning_frac: 0.8
+sim:
+  dt_s: 0.01
+  h0_Nms:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  q0:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  t_end_s: 300.0
+  w0_rad_s:
+  - 0.0
+  - 0.0
+  - 0.0
+wheels:
+  azimuth_deg:
+  - 45.0
+  - 135.0
+  - 225.0
+  - 315.0
+  beta_from_xy_deg: 35.2644
+  h_max_Nms: 0.015
+  rotor_inertia_kg_m2: 2.39e-05
+  u_max_Nm: 0.004
+visualization:
+  body_size_m:
+  - 0.1
+  - 0.2
+  - 0.3
+  wheel_cluster_center_m:
+  - 0.0
+  - 0.0
+  - -0.08
+  wheel_offset_m: 0.03
+  wheel_radius_m: 0.02
+  wheel_thickness_m: 0.01
+  axis_length_m: 0.25
+  fps: 30
+  playback_speed: 1.0
+  trail_length_s: 10.0

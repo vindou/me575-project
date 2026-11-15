@@ -1,0 +1,70 @@
+# Tumbling start: the coupled scenario (cubesat_6u_coupled.yaml) with an initial body rate
+# of 0.15 * [1, -1, 1] rad/s (8.6 deg/s per axis) and 300 s. Same non-diagonal inertia,
+# 20 deg initial attitude offset and initial wheel momentum. Use with
+# config/control/coupled_fast.yaml (60 deg about [1,-2,3]). Large gyroscopic terms
+# show the difference between pd and fl_lqr (experiment E10). [ASSUMPTION]
+body:
+  inertia_kg_m2:
+  - - 0.10998845397651129
+    - 0.006037129076301163
+    - 0.01592738732410659
+  - - 0.006037129076301166
+    - 0.0896103336648298
+    - 0.019324756797874466
+  - - 0.01592738732410659
+    - 0.019324756797874463
+    - 0.05710121235865875
+  mass_kg: 11.0
+model: attitude
+open_loop_command: []
+requirements:
+  max_slew_rate_deg_s: 0.5
+  pointing_error_arcsec_3sigma: 60.0
+  pointing_error_arcsec_rms: 30.0
+  settle_band_arcsec: 60.0
+  settle_rate_deg_s: 0.01
+  settle_time_s: 30.0
+  wheel_momentum_warning_frac: 0.8
+sim:
+  dt_s: 0.01
+  h0_Nms:
+  - 0.002
+  - -0.001
+  - 0.0015
+  - -0.0005
+  q0:
+  - 0.10025582212029019
+  - 0.10025582212029019
+  - -0.10025582212029019
+  - 0.984807753012208
+  t_end_s: 300.0
+  w0_rad_s:
+  - 0.15
+  - -0.15
+  - 0.15
+visualization:
+  axis_length_m: 0.25
+  body_size_m:
+  - 0.1
+  - 0.2
+  - 0.3
+  fps: 30
+  playback_speed: 10.0
+  trail_length_s: 10.0
+  wheel_cluster_center_m:
+  - 0.0
+  - 0.0
+  - -0.08
+  wheel_offset_m: 0.03
+  wheel_radius_m: 0.02
+  wheel_thickness_m: 0.01
+wheels:
+  azimuth_deg:
+  - 45.0
+  - 135.0
+  - 225.0
+  - 315.0
+  beta_from_xy_deg: 35.2644
+  h_max_Nms: 0.015
+  rotor_inertia_kg_m2: 2.39e-05
+  u_max_Nm: 0.004

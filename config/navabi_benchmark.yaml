@@ -1,0 +1,56 @@
+# Navabi & Hosseini benchmark (paper section VI), used to check the fl_lqr implementation.
+# 60 kg spacecraft, J = diag(4, 4, 3), wheels at rest, 60 s, no external torque.
+# The paper has no wheel torque or momentum limits, so both limits are set far above
+# anything the maneuver needs. Wheel rotor inertia 0.0005 kg m^2 as in the paper.
+model: attitude
+
+body:
+  mass_kg: 60.0                      # paper section VI
+  inertia_kg_m2:                     # paper section VI
+    - [4.0, 0.0, 0.0]
+    - [0.0, 4.0, 0.0]
+    - [0.0, 0.0, 3.0]
+
+wheels:
+  # Pyramid of Navabi & Hosseini, eq. (13): spin axis i =
+  # [cos(b)cos(az_i), cos(b)sin(az_i), sin(b)], b measured from the body xy plane.
+  beta_from_xy_deg: 35.2644          # paper's beta; gives A A^T = (4/3) I  [CALC]
+  azimuth_deg: [45.0, 135.0, 225.0, 315.0]   # paper's theta = 45 deg, then +90 deg per wheel
+  # Wheel torque u is the paper's T_w: torque of each wheel on the body (T_C = A u).
+  u_max_Nm: 100.0                    # effectively unlimited (paper has no limit)
+  h_max_Nms: 1000.0                  # effectively unlimited (paper has no limit)
+  # Used only to convert momentum to wheel speed (for logs and visualization).
+  rotor_inertia_kg_m2: 0.0005         # paper section VI
+
+sim:
+  dt_s: 0.01
+  t_end_s: 60.0
+  q0: [0.0, 0.0, 0.0, 1.0]           # [x, y, z, w], body-to-inertial
+  w0_rad_s: [0.0, 0.0, 0.0]          # body rate, in the body frame
+  h0_Nms: [0.0, 0.0, 0.0, 0.0]       # wheel momentum
+
+open_loop_command: []
+
+# Proposed project requirements (research.md, "Recommended project requirements").
+# The dynamics do not read this section. The plots draw these limits, and the controller
+# evaluation will check them. Project values, not mission standards. [ASSUMPTION]
+requirements:
+  pointing_error_arcsec_rms: 30.0     # during the 20 min hold
+  pointing_error_arcsec_3sigma: 60.0
+  settle_band_arcsec: 60.0            # enter and stay inside after the slew...
+  settle_rate_deg_s: 0.01             # ...with the body rate below this
+  settle_time_s: 30.0                 # time allowed after the planned slew ends
+  max_slew_rate_deg_s: 0.5            # star tracker tracking limit
+  wheel_momentum_warning_frac: 0.8    # flag wheels above 80 % of h_max
+
+# The dynamics do not read this section. It is for the visualization tool only.
+visualization:
+  body_size_m: [0.10, 0.20, 0.30]    # box drawn along body x, y, z (same box as the inertia)
+  wheel_cluster_center_m: [0.0, 0.0, -0.08]   # [ASSUMPTION]
+  wheel_offset_m: 0.03               # distance of each wheel from the cluster center [ASSUMPTION]
+  wheel_radius_m: 0.02               # [ASSUMPTION]
+  wheel_thickness_m: 0.01            # [ASSUMPTION]
+  axis_length_m: 0.25                # length of the drawn body axes
+  fps: 30
+  playback_speed: 1.0                # 2.0 = two times faster than real time
+  trail_length_s: 10.0               # length of the trace of the body z axis

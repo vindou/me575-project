@@ -29,13 +29,14 @@ def _():
 @app.cell
 def _(mo):
     mo.md(r"""
-    # Controller comparison: PD, MPC and MPPI
+    # Controller comparison: PD, FL-LQR, MPC and MPPI
 
     Runs the three attitude controllers on the same plant and target and compares them.
     Every controller uses exactly the settings `run_sim.py` would use: the plant file
     and the control file of the selected scenario.
 
     - **PD**: fixed-gain quaternion PD (`cubesat_sim/controller.py`).
+    - **FL-LQR**: feedback linearization + LQR of Navabi & Hosseini (`cubesat_sim/controller.py`).
     - **MPC**: nonlinear shooting MPC, optax L-BFGS over an RK4 rollout (`cubesat_sim/mpc.py`).
     - **MPPI**: sampling-based MPPI with annealed noise (`cubesat_sim/mppi.py`).
 
@@ -56,11 +57,19 @@ def _():
             "config/cubesat_6u_coupled.yaml", "config/control/coupled_fast.yaml"),
         "Coupled, slow PD gains (wn 0.02), 600 s": (
             "config/cubesat_6u_coupled.yaml", "config/control/coupled_slow.yaml"),
+        "Tumbling 0.05 rad/s, coupled, 300 s": (
+            "config/cubesat_6u_tumble_slow.yaml", "config/control/coupled_fast.yaml"),
+        "Tumbling 0.10 rad/s, coupled, 300 s": (
+            "config/cubesat_6u_tumble_mid.yaml", "config/control/coupled_fast.yaml"),
+        "Tumbling 0.15 rad/s, coupled, 300 s": (
+            "config/cubesat_6u_tumble_fast.yaml", "config/control/coupled_fast.yaml"),
+        "150° slew about [1,1,1] from rest, 300 s": (
+            "config/cubesat_6u_slew150.yaml", "config/control/slew150.yaml"),
     }
-    CONTROLLER_NAMES = ("pd", "mpc", "mppi")
+    CONTROLLER_NAMES = ("pd", "fl_lqr", "mpc", "mppi")
     # Fixed color per controller (validated categorical palette: CVD-separable), so a
     # controller keeps its color when others are deselected.
-    COLORS = {"pd": "#2a78d6", "mpc": "#eb6834", "mppi": "#1baf7a"}
+    COLORS = {"pd": "#2a78d6", "fl_lqr": "#9b59d0", "mpc": "#eb6834", "mppi": "#1baf7a"}
     return COLORS, CONTROLLER_NAMES, SCENARIOS
 
 
