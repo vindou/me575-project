@@ -1,0 +1,51 @@
+# Hyperparameter search for the multirate controller-rate configuration.
+# PID and LQR at 20 Hz (the plant step), MPPI at 2 Hz, MPC at 1 Hz.
+# Run: python experiments/tune_controllers.py config/tuning/multirate.yaml
+name: multirate
+scenario: config/scenarios/nominal_multirate.yaml
+control_file: config/control/multirate.yaml     # the selected settings are written here
+objective: config/tuning/objective.yaml
+rng_seed: 0
+
+# Per controller: `fixed` settings, the sampled `space`, explicit `candidates` evaluated
+# first, and the stages (stage 2 samples a range shrunk around the best of stage 1).
+# The update interval is fixed by the rate configuration and is not searched.
+search:
+  pid:
+    fixed: {update_interval_s: 0.05, anti_windup: true}
+    candidates:                      # triple-pole designs
+      - {pole_rad_s: 0.02}
+      - {pole_rad_s: 0.03}
+      - {pole_rad_s: 0.04}
+      - {pole_rad_s: 0.05}
+      - {pole_rad_s: 0.06}
+      - {pole_rad_s: 0.08}
+    space:                           # manual gains
+      Kp: {low: 0.03, high: 5.0, scale: log}
+      Ki: {low: 1.0e-4, high: 0.1, scale: log}
+      Kd: {low: 0.5, high: 60.0, scale: log}
+    stages: [{samples: 300}, {samples: 200, shrink: 0.3}, {samples: 100, shrink: 0.1}]
+
+  lqr:
+    fixed: {update_interval_s: 0.05, "bryson.force_N": 0.1}
+    space:                           # Bryson scales: Q = diag(1/p^2, 1/v^2), R = 1/F^2
+      bryson.position_m: {low: 0.003, high: 0.5, scale: log}
+      bryson.velocity_m_s: {low: 1.0e-4, high: 0.05, scale: log}
+    stages: [{samples: 300}, {samples: 200, shrink: 0.3}, {samples: 100, shrink: 0.1}]
+
+  mpc:
+    fixed: {update_interval_s: 1.0, first_iterations: 50, q_position: 1.0}
+    space:
+      horizon_s: {choices: [10.0, 15.0, 20.0, 30.0, 40.0, 60.0]}
+      iterations: {choices: [5, 10, 20, 50]}        # L-BFGS iterations per update
+      squash_margin: {choices: [0.0, 0.02, 0.1]}    # bounded parameterization (solver setting)
+      q_velocity: {low: 1.0e-3, high: 3.0, scale: log}
+      r_control: {low: 1.0e-5, high: 0.1, scale: log}
+      q_terminal_position: {low: 0.1, high: 100.0, scale: log}
+      q_terminal_velocity: {low: 0.01, high: 100.0, scale: log}
+    stages: [{samples: 300}, {samples: 200, shrink: 0.3}]
+
+# MPPI updates every 0.5 s in both rate configurations, so its design is the one tuned
+# for the matched configuration; it is copied, not searched again.
+copy:
+  mppi: config/control/matched.yaml

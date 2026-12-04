@@ -1,9 +1,9 @@
 numpy
-pyyaml
-pytest
 scipy
+pyyaml
 jax
-hypothesis
-marimo
-plotly
 optax
+matplotlib
+plotly
+marimo
+pytest

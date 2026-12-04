@@ -1,0 +1,196 @@
+# Architecture
+
+The repository contains one model: a 1D point mass with a one-directional thruster
+([physical_model.md](physical_model.md)). The earlier attitude / reaction-wheel model
+was removed; it is in the git history (commit `3242dbf` and before).
+
+## Layout
+
+```
+cubesat_sim/
+  thruster1d.py        plant: parameters, saturation, dynamics, RK4, exact ZOH model, analysis
+  disturbances.py      external forces d(t, x, key); composable
+  measurements.py      measurement models y = h(t, x, state, key)
+  controllers/
+    base.py            Controller container, Reference, argument checks, random streams
+    pid.py  lqr.py     classical controllers
+    horizon.py         plan rollout and cost shared by MPC and MPPI
+    mpc.py  mppi.py    receding-horizon controllers
+    __init__.py        registry and build_controller()
+  sim.py               multi-rate closed-loop simulation (jit-compiled scans)
+  results.py           SimResult: arrays + metadata, save / load
+  metrics.py           all performance metrics
+  benchmarking.py      synthesis time, update latency, deadline compliance
+  tuning.py            common objective and random search
+  config.py            YAML scenarios and controller settings, validation
+  viz.py               publication figures (matplotlib)
+  viz_interactive.py   Plotly figures for the notebooks
+config/
+  plant/               plant parameters
+  scenarios/           one file per experiment condition
+  control/             tuned controller settings per rate configuration (written by the tuner)
+  tuning/              objective and search spaces
+experiments/           tune_controllers.py, nominal.py, investigate.py
+notebooks/             marimo notebooks (compare_controllers.py, view_run.py)
+tests/                 pytest suite
+docs/                  this documentation
+results/               saved tuning records, nominal runs, figures, investigations
+run_sim.py             run one controller on one scenario
+```
+
+## Data flow
+
+```
+scenario YAML ──load_scenario──► Scenario ──┬─ nominal plant, reference ─► build_controller ─► Controller
+                                            │                                                    │
+                                            ├─ true plant, disturbance, measurement, seeds       │
+                                            ▼                                                    ▼
+                                        simulate(scenario, controller) ──► SimResult ──► compute_metrics
+                                                                              │              │
+                                                                         save / load     tuning, tables, figures
+```
+
+## Nominal and true plant
+
+`PlantParams(mass, F_max, effectiveness)` describes a plant. A scenario holds two:
+
+- `nominal_plant` is what the controllers are built from. Only `mass` and `F_max` are
+  passed on.
+- `true_plant` is what is simulated. Its mass, thrust limit and thrust effectiveness
+  $\eta$ may differ from the nominal values.
+
+In Phase 1 the two are equal. The separation is exercised by tests that change the true
+mass, limit and effectiveness and check that the controller's design is unchanged.
+
+## Controllers
+
+```python
+controller = build_controller(name, nominal_model, reference, controller_config, seed=seed)
+u_cmd, next_state = controller(t, measured_state, state)
+```
+
+`build_controller` is the only construction path. It rejects unknown names and unknown
+or invalid settings, and has no parameter through which a disturbance, a feedforward
+force or the true plant could be supplied.
+
+A `Controller` holds
+
+| Field | Meaning |
+|---|---|
+| `update(spec, params, t, y, state) -> (u, state, diagnostics)` | pure, traceable JAX function |
+| `spec` | static, hashable sizes (horizon steps, sample count, iteration budgets) |
+| `params` | dictionary of arrays (gains, weights, nominal mass and limit, reference) |
+| `init_state` | initial internal state (PID integral; MPC plan; MPPI plan and random key) |
+| `interval_s` | update interval $T_c$ |
+| `design` | JSON-serializable record of the synthesis (gains, checks, resolved settings) |
+| `reset(seed)` | a copy with a fresh initial state for another seed |
+
+The split between `spec` and `params` is what makes tuning fast: the compiled
+simulation depends only on `update`, `spec` and array shapes, so candidates that differ
+only in `params` reuse the same compiled code.
+
+Controllers return an unrestricted force command. The plant alone applies the actuator
+limits. Diagnostics are a dictionary of arrays with one entry per controller update
+(e.g. MPC cost, gradient norm, iterations, status and plan).
+
+## Simulation
+
+`simulate(scenario, controller)` runs `sim.rollout`, two nested `jax.lax.scan` loops:
+
+```
+for each controller update k = 0 .. M-1:          (outer scan, every T_c = hold * dt)
+    y = measurement(t, x)                          measurement stream
+    u, controller_state, diag = update(...)        controller stream (inside its state)
+    for each plant step i = 0 .. hold-1:           (inner scan, every dt)
+        F_d = disturbance(t, x)                    disturbance stream
+        F   = eta * clip(u, 0, F_max)
+        x   = RK4 step of the true plant with F and F_d held over dt
+```
+
+- $T_c$ must be an integer multiple of `dt` and the duration an integer multiple of
+  $T_c$; anything else is rejected. This holds for every controller, so a controller is
+  never evaluated between its updates and never at the final time.
+- State arrays have $N+1$ entries (including the initial and the final state); force
+  arrays have $N$ entries (one per plant interval); controller arrays have $M$ entries
+  (one per update). `SimResult` documents every array in `results.ARRAYS`.
+- With piecewise-constant forces the RK4 step is exact for this plant, which the tests
+  use to compare against closed-form solutions.
+- The applied force is recomputed by the plant from the stored command; the result
+  stores the command, the duty cycle, the applied force and the external force
+  separately.
+
+**Random streams.** `seeds: {controller, measurement, disturbance}` give three
+independent keys, `fold_in(key(seed), stream_id)`. MPPI draws from the controller
+stream, measurement noise and stochastic disturbances from theirs. Changing one seed
+leaves the other two sequences unchanged (tested).
+
+**Timing.** `simulate` reports compile-plus-run time and, on request, the time of a
+second, already compiled run. Per-update latencies are measured separately by
+`benchmarking.benchmark_controller`, which calls the compiled update on states recorded
+from a closed-loop run.
+
+## Disturbances and measurements
+
+A disturbance is a callable `d(t, x, key) -> force` built from the scenario:
+`constant`, `piecewise` (including pulses), `sinusoid`, `gaussian_noise`, a Python
+function of $(t, x)$, and sums of these. It acts on the true plant only.
+
+A measurement model maps the true state to the measured state, with its own state and
+key: `identity` and `gaussian_noise` (standard deviations and biases per state) are
+implemented. Delay or quantization would be added here without changing a controller.
+`tests/test_sim.py` contains a synthetic model that perturbs the state and checks that
+the controller receives exactly the perturbed values.
+
+## Scenarios
+
+A scenario file fixes everything about one experiment condition:
+
+```yaml
+nominal_plant: config/plant/cubesat_6u.yaml
+true_plant: {mass_kg: 12.1, F_max_N: 0.1, effectiveness: 0.9}     # file or inline
+initial_state: {position_m: 0.0, velocity_m_s: 0.0}
+reference: {position_m: 1.0, velocity_m_s: 0.0}
+simulation: {dt_s: 0.05, duration_s: 300.0}
+disturbance: {components: [{type: constant, force_N: -0.01}]}
+measurement: {type: gaussian_noise, position_std_m: 0.001, velocity_std_m_s: 0.0001}
+seeds: {controller: 0, measurement: 1, disturbance: 2}
+controllers: config/control/matched.yaml       # tuned, fixed designs
+metrics: {position_tolerance_m: 0.02, ...}
+output: {dir: results/<name>}
+```
+
+Unknown keys and invalid values are errors. A robustness experiment is a new scenario
+file (or a `dataclasses.replace` of a loaded `Scenario`) that changes the true plant,
+disturbance, measurement or seeds and keeps the `controllers` file, so the tuned designs
+are reused without retuning.
+
+## Results, metrics, tuning
+
+- `SimResult.save(dir)` writes `run.npz` (arrays and diagnostics) and `meta.json`
+  (scenario, both plants, controller settings and design record, seeds, metric
+  settings, timing). `load_result(dir)` restores it.
+- `metrics.compute_metrics` is the only place metrics are computed; tuning, tables,
+  figures and tests all call it. Definitions are in
+  [nominal_results.md](nominal_results.md).
+- `tuning.tune` evaluates candidates on a scenario with one objective for all
+  controllers ([tuning_methodology.md](tuning_methodology.md)) and
+  `experiments/tune_controllers.py` writes the selected settings to `config/control/`.
+
+## Figures
+
+`viz.py` contains only functions of results and metric tables; nothing in it is specific
+to the nominal experiment. Time-series functions (`plot_response`, `plot_actuation`,
+`plot_steady_state`), `plot_metrics`, `plot_computation`, and generic functions for the
+later experiments (`plot_heatmap`, `plot_sensitivity`, `plot_tradeoff`,
+`plot_distribution`). `viz.STYLE` fixes one colour, line style and marker per
+controller for every figure; `viz.save` writes PDF, SVG and PNG at IEEE single- or
+double-column width.
+
+## What was kept from the earlier code
+
+RK4 stepping, pure functional controllers with explicit state, jit-compiled scan
+simulation, the shared horizon rollout, the Optax L-BFGS shooting MPC with bounded
+parameterization and warm start, the annealed median-normalized MPPI, YAML
+configuration with validation, and `.npz` + JSON result files. The MPC and MPPI
+algorithms were ported, not rewritten; their plant, cost and state were replaced by the
+1D versions.

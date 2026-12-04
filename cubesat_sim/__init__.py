@@ -1,13 +1,16 @@
-"""Forward dynamics model of a rigid CubeSat with reaction wheels (JAX)."""
+"""1D CubeSat translational position control: plant, controllers, simulation, analysis (JAX)."""
 import jax
 
-# Double precision: the conservation checks need it, and attitude errors of a few
-# arcseconds are below float32 resolution of a quaternion.
+# Double precision: the analytical checks and millimetre-level steady-state errors need it.
 jax.config.update("jax_enable_x64", True)
 
-from .config import load_config, load_plant, load_thruster_config  # noqa: E402
-from .sim import run, simulate  # noqa: E402
-from .thruster1d import run_thruster  # noqa: E402
+from .config import Scenario, load_scenario  # noqa: E402
+from .controllers import Reference, build_controller  # noqa: E402
+from .metrics import compute_metrics, result_metrics  # noqa: E402
+from .results import SimResult, load_result  # noqa: E402
+from .sim import rollout, simulate  # noqa: E402
+from .thruster1d import PlantParams, make_plant  # noqa: E402
 
-__all__ = ["load_config", "load_plant", "load_thruster_config", "run", "run_thruster",
-           "simulate"]
+__all__ = ["PlantParams", "Reference", "Scenario", "SimResult", "build_controller",
+           "compute_metrics", "load_result", "load_scenario", "make_plant", "result_metrics",
+           "rollout", "simulate"]

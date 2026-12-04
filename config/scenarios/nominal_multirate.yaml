@@ -1,0 +1,31 @@
+# Nominal tuning and comparison scenario (multirate controller rates).
+# 1 m position step from rest, perfect measurements, constant unknown opposing force.
+name: nominal_multirate
+description: 1 m step from rest against a constant -10 mN force; perfect measurements
+
+nominal_plant: config/plant/cubesat_6u.yaml   # model the controllers are designed for
+true_plant: config/plant/cubesat_6u.yaml      # plant that is simulated
+
+initial_state: {position_m: 0.0, velocity_m_s: 0.0}
+reference: {position_m: 1.0, velocity_m_s: 0.0}
+simulation: {dt_s: 0.05, duration_s: 300.0}
+
+disturbance:
+  components:
+    # [HYPOTHETICAL] benchmark condition, not an orbital environment force. It gives the
+    # one-directional thruster a way to decelerate. The controllers are not told its value.
+    - {type: constant, force_N: -0.01}
+
+measurement: {type: identity}
+
+seeds: {controller: 0, measurement: 1, disturbance: 2}
+
+controllers: config/control/multirate.yaml
+
+metrics:
+  position_tolerance_m: 0.02      # settling band: 2 % of the 1 m step
+  velocity_tolerance_m_s: 0.002
+  settle_hold_s: 10.0
+  steady_window_s: 60.0
+
+output: {dir: results/nominal_multirate}

@@ -1,149 +1,158 @@
-"""Simulation loop: propagate the initial conditions through time.
+"""Multi-rate closed-loop simulation of the true plant with a controller.
 
-simulate_plant() is the plant-agnostic core: a jax.lax.scan over a plant step function
-with a stateless or stateful command. simulate() and run() are the attitude wrappers;
-thruster1d.py has the wrappers for the 1D thruster.
+Schedule. The plant advances with step dt. The controller runs every `hold` plant steps
+(T_c = hold * dt) and its command is held in between (zero-order hold). This one
+mechanism serves every controller; controllers do not implement their own hold. At
+controller update j (plant step k = j * hold, time t = k * dt):
 
-simulate() is a pure function. Call it inside your own jax.jit / jax.grad / jax.vmap to
-differentiate through a whole run or to batch runs. run() compiles simulate() for one config.
+    y, mstate  = measurement(t, x_true, mstate, key_m(j))     measured state
+    u, cstate  = controller(t, y, cstate)                     only place the controller runs
+    for each of the next `hold` plant steps:
+        F_d    = disturbance(t_k, x_true, key_d(k))           held for the step
+        x_true = plant step with command u and force F_d
+
+The loop is two nested jax.lax.scan calls without conditionals, so the controller is
+evaluated exactly ceil(steps / hold) times and never for logging. key_m and key_d are
+derived from separate random streams; a controller that samples carries its own key.
+
+rollout() is the pure function: use it inside jax.jit / jax.vmap / jax.grad (for example
+to batch over seeds, plant parameters or disturbance amplitudes). simulate() runs one
+scenario with one controller, compiled, and returns a SimResult.
+
+Array conventions (N = steps, M = number of controller updates):
+  state samples, length N + 1, at t[k] = k dt:   t, p, v, p_ref, v_ref
+  interval values, length N, constant over [t[k], t[k+1]):
+      u_cmd, F_applied, duty, F_dist, p_meas, v_meas (latest measurement),
+      sat_upper, sat_lower, update (True where the controller ran at t[k])
+  per controller update, length M:               t_update and the diagnostics
 """
+import time
+
 import jax
 import jax.numpy as jnp
 import numpy as np
 
-from . import dynamics as dyn
+from . import disturbances as dist
+from . import measurements as meas
+from . import thruster1d as plant_model
+from .controllers import hold_steps, stream_key
+from .results import SimResult
 
 
-def zero_torque(t, x):
-    return jnp.zeros(3)
+def rollout(plant, x0, cparams, cstate0, disturbance, measurement, keys, *, update, spec,
+            dt, steps, hold):
+    """Simulate `steps` plant steps. Pure JAX.
 
+    plant, x0, cparams, cstate0, disturbance, measurement, keys : pytrees (traced).
+    update, spec : the controller's update function and static settings (see
+                   controllers/base.py).
+    dt, steps, hold : Python numbers (they set the loop lengths).
+    keys : (measurement key, disturbance key).
 
-class OpenLoopCommand:
-    """Piecewise-constant wheel torque profile, zero outside all segments.
-
-    Equal and hashable by value, so run() reuses the compiled code for the same profile.
-    The segment values are constants, not differentiable inputs.
+    Returns a dict of arrays following the module conventions, with "diag" holding the
+    controller's per-update diagnostics.
     """
+    key_m, key_d = keys
+    n_updates = -(-steps // hold)
+    dtype = x0.dtype
 
-    def __init__(self, segments, n):
-        self.n = n
-        self.segments = tuple((float(s.t_start), float(s.t_end),
-                               tuple(float(v) for v in np.asarray(s.u))) for s in segments)
+    def plant_step(x, k, u_cmd):
+        F_d = jnp.asarray(disturbance(k * dt, x, jax.random.fold_in(key_d, k)), dtype=dtype)
+        x_next = plant_model.rk4_step(x, u_cmd, F_d, dt, plant)
+        return x_next, (x, F_d)
 
-    def __hash__(self):
-        return hash((self.n, self.segments))
+    def update_step(carry, j):
+        x, cstate, mstate = carry
+        k0 = j * hold
+        y, mstate = measurement(k0 * dt, x, mstate, jax.random.fold_in(key_m, j))
+        u_cmd, cstate, diag = update(spec, cparams, k0 * dt, y, cstate)
+        u_cmd = jnp.asarray(u_cmd, dtype=dtype)
+        x, (X, F_d) = jax.lax.scan(lambda x, k: plant_step(x, k, u_cmd), x, k0 + jnp.arange(hold))
+        return (x, cstate, mstate), (X, F_d, y, u_cmd, diag)
 
-    def __eq__(self, other):
-        return (isinstance(other, OpenLoopCommand)
-                and (self.n, self.segments) == (other.n, other.segments))
+    carry0 = (x0, cstate0, measurement.init_state)
+    (x_end, _, _), (X, F_d, Y, U, diag) = jax.lax.scan(update_step, carry0,
+                                                         jnp.arange(n_updates))
+    X = jnp.concatenate([X.reshape(-1, 2), x_end[None]])[:steps + 1]
+    per_step = lambda a: jnp.repeat(a, hold, axis=0)[:steps]
+    u_cmd = per_step(U)
+    Y = per_step(Y)
+    return {
+        "t": jnp.arange(steps + 1) * dt, "p": X[:, 0], "v": X[:, 1],
+        "u_cmd": u_cmd, "F_applied": plant_model.applied_force(u_cmd, plant),
+        "duty": plant_model.duty_cycle(u_cmd, plant), "F_dist": F_d.reshape(-1)[:steps],
+        "p_meas": Y[:, 0], "v_meas": Y[:, 1],
+        "sat_upper": u_cmd >= plant.F_max, "sat_lower": u_cmd <= 0.0,
+        "update": (jnp.arange(steps) % hold) == 0,
+        "t_update": jnp.arange(n_updates) * hold * dt, "diag": diag,
+    }
 
-    def __call__(self, t, x):
-        if not self.segments:
-            return jnp.zeros(self.n)
-        t_start = jnp.array([s[0] for s in self.segments])
-        t_end = jnp.array([s[1] for s in self.segments])
-        U = jnp.array([s[2] for s in self.segments])     # (segments, N)
-        active = (t_start <= t) & (t < t_end)
-        return active.astype(U.dtype) @ U
+
+_rollout_jit = jax.jit(rollout, static_argnames=("update", "spec", "dt", "steps", "hold"))
 
 
-def open_loop_command(cfg):
-    """Make a command function from the open_loop_command section of the file."""
-    return OpenLoopCommand(cfg.open_loop_command, cfg.wheels.count)
+def stream_keys(seeds):
+    """(measurement key, disturbance key) from a scenario's seeds mapping."""
+    return (stream_key(seeds.get("measurement", 0), "measurement"),
+            stream_key(seeds.get("disturbance", 0), "disturbance"))
 
 
-def simulate_plant(step, limit, observe, x0, dt, steps, command):
-    """Propagate x0 through `steps` steps of size dt with a plant and a command.
+def simulate(scenario, controller, *, controller_state=None, time_warm_run=False):
+    """Run one scenario with one controller and return a SimResult.
 
-    step(t, x, u_cmd)  -> (x_next, u_applied): one plant step; the plant applies its limits.
-    limit(t, x, u_cmd) -> u_applied: the limited command at a state (used for the last row).
-    observe(t, x)      -> dict of extra outputs at the start of each step (may be empty).
-    command(t, x) -> u_cmd, or a stateful command with an `init_state` attribute (a JAX
-        pytree) called as command(t, x, state) -> (u_cmd, new_state). The state is carried
-        from one step to the next and is not returned. The command is evaluated at the
-        start of each step and held for the step.
+    scenario         : config.Scenario; only its TRUE plant, initial state, timing,
+                       disturbance, measurement model and seeds are used here.
+    controller       : controllers.Controller, already built from the nominal model.
+    controller_state : initial internal state; default controller.init_state.
+    time_warm_run    : run a second time to measure the run time without compilation.
 
-    Returns (t, X, U_cmd, U, obs): one row per time t[k]. U[k] is applied over
-    [t[k], t[k+1]]; the last rows of U_cmd and U are the command at the final state.
+    Timing (result.meta["timing"]) covers the whole compiled simulation. It is not a
+    controller latency; see benchmarking.py for that.
     """
-    t = jnp.arange(steps + 1) * dt
-    stateful = hasattr(command, "init_state")
+    hold = hold_steps(controller.interval_s, scenario.dt)
+    cstate = controller.init_state if controller_state is None else controller_state
+    args = (scenario.true_plant, jnp.asarray(scenario.x0, dtype=float), controller.params,
+            cstate, dist.as_disturbance(scenario.disturbance),
+            scenario.measurement or meas.identity(), stream_keys(scenario.seeds))
+    static = dict(update=controller.update, spec=controller.spec, dt=scenario.dt,
+                  steps=scenario.steps, hold=hold)
 
-    def evaluate(tk, xk, ck):
-        if stateful:
-            u_cmd, ck = command(tk, xk, ck)
-        else:
-            u_cmd = command(tk, xk)
-        return jnp.asarray(u_cmd, dtype=xk.dtype), ck
+    def timed():
+        start = time.perf_counter()
+        out = jax.block_until_ready(_rollout_jit(*args, **static))
+        return out, time.perf_counter() - start
 
-    def scan_step(carry, tk):
-        xk, ck = carry
-        u_cmd, ck = evaluate(tk, xk, ck)
-        x_next, u = step(tk, xk, u_cmd)
-        return (x_next, ck), (xk, u_cmd, u, observe(tk, xk))
+    cache_before = _rollout_jit._cache_size()
+    out, first_s = timed()
+    compiled = _rollout_jit._cache_size() > cache_before
+    warm_s = timed()[1] if time_warm_run else (None if compiled else first_s)
 
-    c0 = command.init_state if stateful else None
-    (x_last, c_last), (X, U_cmd, U, obs) = jax.lax.scan(scan_step, (x0, c0), t[:-1])
-    u_cmd_last = evaluate(t[-1], x_last, c_last)[0]
-    u_last = limit(t[-1], x_last, u_cmd_last)
-    obs_last = observe(t[-1], x_last)
-
-    def append(rows, last):
-        return jnp.concatenate([rows, last[None]])
-
-    X, U_cmd, U = append(X, x_last), append(U_cmd, u_cmd_last), append(U, u_last)
-    obs = jax.tree_util.tree_map(append, obs, obs_last)
-    return t, X, U_cmd, U, obs
-
-
-def simulate(body, wheels, x0, dt, steps, command, external_torque=zero_torque):
-    """Propagate x0 through `steps` RK4 steps of size dt.
-
-    body, wheels, x0 : may be traced (differentiable).
-    dt, steps        : Python numbers (they set the loop length).
-    command(t, x)         -> wheel torque command T_w (torque of each wheel on the body),
-                             N elements. Must be JAX-traceable.
-        A stateful command (for example MPC with warm starts) instead has an `init_state`
-        attribute and is called as command(t, x, state) -> (u, new_state); see
-        simulate_plant.
-    external_torque(t, x) -> body torque, 3 elements. Must be JAX-traceable.
-    Both are evaluated at the start of each step and held for the step.
-
-    Returns a dict of arrays, one row per time t[k]: t, q, w, h, u, wheel_speed, H_inertial.
-    u[k] is the wheel torque applied over [t[k], t[k+1]], so h[k+1] = h[k] - dt * u[k].
-    The last row of u is the limited command at the final state.
-    """
-    def step(tk, xk, u_cmd):
-        return dyn.rk4_step_with_torque(xk, u_cmd, external_torque(tk, xk), dt, body, wheels)
-
-    def limit(tk, xk, u_cmd):
-        return dyn.limit_wheel_torque(u_cmd, xk[7:], wheels)
-
-    def observe(tk, xk):
-        return {"H": dyn.momentum_inertial(xk, body, wheels)}
-
-    t, X, _, U, obs = simulate_plant(step, limit, observe, x0, dt, steps, command)
-    H = obs["H"]
-
-    return {"t": t, "q": X[:, 0:4], "w": X[:, 4:7], "h": X[:, 7:], "u": U,
-            "wheel_speed": X[:, 7:] / wheels.rotor_inertia, "H_inertial": H}
-
-
-_simulate_jit = jax.jit(simulate, static_argnames=("dt", "steps", "command", "external_torque"))
-
-
-def run(cfg, command=None, external_torque=None):
-    """Run one simulation from the config, compiled with jax.jit.
-
-    command(t, x) -> wheel torque command, N elements. Default: the file profile.
-        Stateful commands (see simulate) are also accepted.
-    external_torque(t, x) -> body torque, 3 elements. Default: zero.
-
-    Both functions must be written with jax.numpy. Each new function object triggers
-    one compilation; reuse the same object to reuse the compiled code.
-    """
-    command = command or open_loop_command(cfg)
-    external_torque = external_torque or zero_torque
-    return _simulate_jit(cfg.body, cfg.wheels, cfg.sim.x0, dt=cfg.sim.dt,
-                         steps=cfg.sim.steps, command=command,
-                         external_torque=external_torque)
+    diag = {f"diag/{k}": np.asarray(v) for k, v in out.pop("diag").items()}
+    arrays = {k: np.asarray(v) for k, v in out.items()}
+    ref = scenario.reference
+    arrays["p_ref"] = np.full_like(arrays["t"], ref.position)
+    arrays["v_ref"] = np.full_like(arrays["t"], ref.velocity)
+    arrays.update(diag)
+    n_updates = int(arrays["t_update"].size)
+    meta = {
+        "scenario": scenario.name,
+        "controller": {"name": controller.name, "update_interval_s": controller.interval_s,
+                       "hold_steps": hold, "evaluations": n_updates, "seed": controller.seed,
+                       "design": controller.design},
+        "nominal_plant": plant_model.plant_to_dict(scenario.nominal_plant),
+        "true_plant": plant_model.plant_to_dict(scenario.true_plant),
+        "initial_state": {"position_m": float(scenario.x0[0]),
+                          "velocity_m_s": float(scenario.x0[1])},
+        "reference": {"position_m": ref.position, "velocity_m_s": ref.velocity},
+        "simulation": {"dt_s": scenario.dt, "duration_s": scenario.duration_s,
+                       "steps": scenario.steps},
+        "disturbance": scenario.raw.get("disturbance"),
+        "measurement": scenario.raw.get("measurement"),
+        "seeds": dict(scenario.seeds),
+        "metrics_settings": dict(scenario.metrics),
+        "timing": {"first_call_s": first_s, "first_call_included_compilation": compiled,
+                   "warm_run_s": warm_s,
+                   "note": "wall time of the whole compiled simulation, not a controller "
+                           "update latency"},
+    }
+    return SimResult(arrays, meta)

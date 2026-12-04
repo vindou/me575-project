@@ -1,0 +1,25 @@
+# The scalar tuning objective shared by all controllers (cubesat_sim/tuning.py).
+# Each term is metric / scale, so it equals 1 when the metric equals its scale.
+# [BENCHMARK] marks an engineering benchmark objective of this project, not a mission
+# requirement (docs/tuning_methodology.md).
+description: nominal 1 m step, objective of Phase 1
+
+weights:
+  tracking: 1.0      # error throughout the maneuver
+  steady: 1.0        # steady-state accuracy
+  velocity: 1.0      # residual velocity
+  overshoot: 1.0
+  settling: 1.0
+  actuation: 0.5     # no performance objective is attached to actuation, so half weight
+
+scales:
+  iae_m_s: 60.0                 # IAE of a constant-rate 1 m approach lasting 120 s
+  ss_rms_error_m: 0.010         # [BENCHMARK] 10 mm steady-state RMS position error
+  ss_rms_velocity_m_s: 0.001    # [BENCHMARK] 1 mm/s steady-state RMS velocity
+  overshoot_fraction: 0.05      # [BENCHMARK] 5 % overshoot
+  settling_time_s: 120.0        # [BENCHMARK] 120 s settling time
+  control_energy_N2_s: 0.3      # F_max * 3 N s: the 300 s hold impulse delivered on/off at F_max
+  control_variation_N: 1.0      # five full off-on-off thrust cycles (5 * 2 * F_max)
+
+unsettled_penalty: 5.0          # settling term of a run that never settles (a settled run is at most 2.4)
+divergence_error_m: 10.0        # |position error| beyond this marks a diverged, infeasible run

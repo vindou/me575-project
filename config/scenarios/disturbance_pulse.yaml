@@ -1,0 +1,20 @@
+# Example of a separate disturbance scenario: the nominal step plus a force pulse during
+# the hold (the pulse that used to be part of the default plant file).
+name: disturbance_pulse
+description: nominal step, then a -20 mN pulse from 200 s to 210 s
+
+nominal_plant: config/plant/cubesat_6u.yaml
+true_plant: config/plant/cubesat_6u.yaml
+initial_state: {position_m: 0.0, velocity_m_s: 0.0}
+reference: {position_m: 1.0, velocity_m_s: 0.0}
+simulation: {dt_s: 0.05, duration_s: 300.0}
+
+disturbance:
+  components:
+    - {type: constant, force_N: -0.01}                                      # [HYPOTHETICAL]
+    - {type: piecewise, segments: [{t_start_s: 200.0, t_end_s: 210.0, force_N: -0.02}]}
+
+measurement: {type: identity}
+seeds: {controller: 0, measurement: 1, disturbance: 2}
+controllers: config/control/matched.yaml
+output: {dir: results/disturbance_pulse}

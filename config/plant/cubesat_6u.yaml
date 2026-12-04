@@ -1,0 +1,6 @@
+# Baseline physical parameters of the 1D translational model (SI units).
+# Tags: [ASSUMPTION] project engineering assumption; see docs/physical_model.md and
+# docs/literature_review.md for the literature assessment and candidate alternatives.
+description: 6U CubeSat, single throttled thruster along +p
+mass_kg: 11.0        # [ASSUMPTION] within the 6U range (CDS limit 12 kg)
+F_max_N: 0.1         # [ASSUMPTION] 100 mN thrust at duty cycle D = 1

@@ -1,0 +1,80 @@
+{
+  "scenario": "nominal_multirate",
+  "controller": {
+    "name": "pid",
+    "update_interval_s": 0.05,
+    "hold_steps": 1,
+    "evaluations": 6000,
+    "seed": 0,
+    "design": {
+      "law": "u = Kp e + Ki I + Kd e_dot; I += Tc e (conditional integration)",
+      "mode": "manual",
+      "Kp_N_per_m": 1.227827366300495,
+      "Ki_N_per_m_s": 0.0005718698545644131,
+      "Kd_N_s_per_m": 27.274622007259172,
+      "pole_rad_s": null,
+      "anti_windup": true,
+      "update_interval_s": 0.05,
+      "characteristic_polynomial": [
+        11.0,
+        27.274622007259172,
+        1.227827366300495,
+        0.0005718698545644131
+      ],
+      "routh_hurwitz_stable": true
+    }
+  },
+  "nominal_plant": {
+    "mass_kg": 11.0,
+    "F_max_N": 0.1,
+    "effectiveness": 1.0
+  },
+  "true_plant": {
+    "mass_kg": 11.0,
+    "F_max_N": 0.1,
+    "effectiveness": 1.0
+  },
+  "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0
+  },
+  "reference": {
+    "position_m": 1.0,
+    "velocity_m_s": 0.0
+  },
+  "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0,
+    "steps": 6000
+  },
+  "disturbance": {
+    "components": [
+      {
+        "type": "constant",
+        "force_N": -0.01
+      }
+    ]
+  },
+  "measurement": {
+    "type": "identity"
+  },
+  "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+  },
+  "metrics_settings": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9
+  },
+  "timing": {
+    "first_call_s": 0.10822050017304718,
+    "first_call_included_compilation": true,
+    "warm_run_s": 0.00040941592305898666,
+    "note": "wall time of the whole compiled simulation, not a controller update latency"
+  }
+}

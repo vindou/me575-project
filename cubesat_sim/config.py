@@ -1,253 +1,200 @@
-"""Load the YAML configuration file, check it, and calculate derived values.
+"""Scenario files: load, check and build everything one experiment needs.
 
-The `model:` key selects the plant: `attitude` (the default when the key is missing,
-load_config) or `thruster_1d` (load_thruster_config). load_plant() dispatches on it.
+A scenario separates
+  nominal_plant   the model the controllers are designed for
+  true_plant      the plant the simulator propagates (defaults to the nominal plant)
+  initial_state, reference, simulation (dt_s, duration_s)
+  disturbance     external force on the true plant (disturbances.from_config)
+  measurement     measurement model (measurements.from_config)
+  seeds           controller, measurement and disturbance random streams
+  controllers     a control file path, or an inline mapping {name: settings}
+  metrics         evaluation settings (metrics.DEFAULT_SETTINGS)
+  output          result folder
 
-BodyParams, WheelParams and SimParams are JAX pytrees, so they can be passed through
-jax.jit, jax.grad and jax.vmap. Float fields that set array shapes or loop lengths
-(dt, t_end) are static metadata, not traced values.
+`nominal_plant`, `true_plant` and `controllers` may be given inline or as a path to
+another YAML file (relative to the project root or to the scenario file).
+
+A Scenario is a frozen dataclass: build variants for sweeps with dataclasses.replace, for
+example replace(scenario, true_plant=make_plant(12.0, 0.1)); the controllers are not
+redesigned because they are built from scenario.nominal_plant.
 """
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
-import jax
-import jax.numpy as jnp
 import numpy as np
 import yaml
 
+from . import disturbances, measurements
+from .controllers import Reference, build_controller, hold_steps
+from .metrics import metric_settings
+from .thruster1d import PlantParams, make_plant
 
-@jax.tree_util.register_dataclass
+ROOT = Path(__file__).resolve().parents[1]
+TOP_KEYS = {"name", "description", "nominal_plant", "true_plant", "initial_state",
+            "reference", "simulation", "disturbance", "measurement", "seeds", "controllers",
+            "metrics", "output"}
+SEED_KEYS = ("controller", "measurement", "disturbance")
+
+
 @dataclass(frozen=True)
-class BodyParams:
-    mass: jax.Array
-    J: jax.Array         # 3x3 inertia, body frame (paper: I_S)
-
-    @property
-    def J_inv(self):
-        return jnp.linalg.inv(self.J)
-
-
-@jax.tree_util.register_dataclass
-@dataclass(frozen=True)
-class WheelParams:
-    A: jax.Array         # 3xN, column i = spin axis of wheel i in the body frame (paper: L)
-    u_max: jax.Array
-    h_max: jax.Array
-    rotor_inertia: jax.Array
-
-    @property
-    def count(self):
-        return self.A.shape[1]
-
-
-@jax.tree_util.register_dataclass
-@dataclass(frozen=True)
-class SimParams:
-    dt: float = field(metadata=dict(static=True))
-    t_end: float = field(metadata=dict(static=True))
-    q0: jax.Array
-    w0: jax.Array
-    h0: jax.Array
+class Scenario:
+    name: str
+    nominal_plant: PlantParams
+    true_plant: PlantParams
+    x0: tuple                      # (position m, velocity m/s)
+    reference: Reference
+    dt: float
+    duration_s: float
+    disturbance: Any               # disturbance pytree
+    measurement: Any               # measurement model pytree
+    seeds: dict
+    controllers: dict              # {name: settings}
+    metrics: dict
+    output_dir: str
+    raw: dict = field(compare=False, default_factory=dict)
 
     @property
     def steps(self):
-        return int(round(self.t_end / self.dt))
+        return int(round(self.duration_s / self.dt))
 
-    @property
-    def x0(self):
-        return jnp.concatenate([self.q0, self.w0, self.h0])
-
-
-@dataclass(frozen=True)
-class CommandSegment:
-    t_start: float
-    t_end: float
-    u: jax.Array
-
-
-@dataclass(frozen=True)
-class Config:
-    body: BodyParams
-    wheels: WheelParams
-    sim: SimParams
-    open_loop_command: tuple
-    visualization: dict  # not used by the dynamics
-    requirements: dict   # not used by the dynamics; limits drawn by the plots
-    raw: dict            # the file contents, saved with each result
+    def controller(self, name, **overrides):
+        """Build controller `name` from this scenario's nominal plant, reference, settings
+        and controller seed. Keyword overrides replace individual settings."""
+        if name not in self.controllers:
+            raise ValueError(f"scenario {self.name!r} has no settings for controller {name!r}")
+        settings = {**self.controllers[name], **overrides}
+        controller = build_controller(name, self.nominal_plant, self.reference, settings,
+                                      seed=self.seeds["controller"])
+        hold_steps(controller.interval_s, self.dt)
+        return controller
 
 
-def wheel_axes(beta_deg, azimuth_deg):
-    """Distribution matrix L of the paper (eq. 13): column i = spin axis of wheel i.
-
-    beta is measured from the body xy plane; the paper's theta is the first azimuth.
-    """
-    b = jnp.radians(beta_deg)
-    az = jnp.radians(jnp.asarray(azimuth_deg, dtype=float))
-    return jnp.vstack([jnp.cos(b) * jnp.cos(az),
-                       jnp.cos(b) * jnp.sin(az),
-                       jnp.sin(b) * jnp.ones_like(az)])
-
-
-def _positive(value, name):
-    value = float(value)
-    if not value > 0.0:
-        raise ValueError(f"{name} must be positive")
-    return value
-
-
-MODELS = ("attitude", "thruster_1d")
-
-
-def plant_model(raw):
-    """The plant model named by a config file's contents; `attitude` when not given."""
-    model = raw.get("model", "attitude") if isinstance(raw, dict) else None
-    if model not in MODELS:
-        raise ValueError(f"model must be one of {', '.join(MODELS)}; got {model!r}")
-    return model
-
-
-def load_config(path):
-    raw = yaml.safe_load(Path(path).read_text())
-    if plant_model(raw) != "attitude":
-        raise ValueError(f"{path} is a {raw['model']} config; use load_plant() or "
-                         "load_thruster_config()")
-
-    J = np.array(raw["body"]["inertia_kg_m2"], dtype=float)
-    if J.shape != (3, 3) or not np.allclose(J, J.T):
-        raise ValueError("body.inertia_kg_m2 must be a symmetric 3x3 matrix")
-    if np.any(np.linalg.eigvalsh(J) <= 0.0):
-        raise ValueError("body.inertia_kg_m2 must be positive definite")
-    body = BodyParams(jnp.asarray(_positive(raw["body"]["mass_kg"], "body.mass_kg")),
-                      jnp.asarray(J))
-
-    w = raw["wheels"]
-    A = wheel_axes(float(w["beta_from_xy_deg"]), w["azimuth_deg"])
-    if np.linalg.matrix_rank(np.asarray(A)) < 3:
-        raise ValueError("the wheel axes do not give torque on all three body axes")
-    wheels = WheelParams(A,
-                         jnp.asarray(_positive(w["u_max_Nm"], "wheels.u_max_Nm")),
-                         jnp.asarray(_positive(w["h_max_Nms"], "wheels.h_max_Nms")),
-                         jnp.asarray(_positive(w["rotor_inertia_kg_m2"],
-                                               "wheels.rotor_inertia_kg_m2")))
-    n = wheels.count
-
-    s = raw["sim"]
-    q0 = np.array(s["q0"], dtype=float)
-    if q0.shape != (4,) or abs(np.linalg.norm(q0) - 1.0) > 1e-3:
-        raise ValueError("sim.q0 must have 4 elements and a length of 1")
-    h0 = np.array(s["h0_Nms"], dtype=float)
-    if h0.shape != (n,):
-        raise ValueError(f"sim.h0_Nms must have {n} elements")
-    if np.any(np.abs(h0) > float(wheels.h_max)):
-        raise ValueError("sim.h0_Nms is larger than wheels.h_max_Nms")
-    w0 = np.array(s["w0_rad_s"], dtype=float)
-    if w0.shape != (3,):
-        raise ValueError("sim.w0_rad_s must have 3 elements")
-    dt = _positive(s["dt_s"], "sim.dt_s")
-    t_end = _positive(s["t_end_s"], "sim.t_end_s")
-    if abs(t_end / dt - round(t_end / dt)) > 1e-9 * (t_end / dt):
-        raise ValueError("sim.t_end_s must be a whole multiple of sim.dt_s")
-    sim = SimParams(dt, t_end, jnp.asarray(q0 / np.linalg.norm(q0)),
-                    jnp.asarray(w0), jnp.asarray(h0))
-
-    segments = []
-    for seg in raw.get("open_loop_command") or []:
-        u = np.array(seg["u_Nm"], dtype=float)
-        if u.shape != (n,):
-            raise ValueError(f"each open_loop_command.u_Nm must have {n} elements")
-        if not float(seg["t_start_s"]) < float(seg["t_end_s"]):
-            raise ValueError("each open_loop_command segment needs t_start_s < t_end_s")
-        segments.append(CommandSegment(float(seg["t_start_s"]), float(seg["t_end_s"]),
-                                       jnp.asarray(u)))
-
-    return Config(body, wheels, sim, tuple(segments),
-                  raw.get("visualization", {}), raw.get("requirements") or {}, raw)
-
-
-# --- 1D thruster -------------------------------------------------------------------------
-
-@jax.tree_util.register_dataclass
-@dataclass(frozen=True)
-class ThrusterSimParams:
-    dt: float = field(metadata=dict(static=True))
-    t_end: float = field(metadata=dict(static=True))
-    position0: jax.Array
-    velocity0: jax.Array
-
-    @property
-    def steps(self):
-        return int(round(self.t_end / self.dt))
-
-    @property
-    def x0(self):
-        return jnp.stack([self.position0, self.velocity0])
-
-
-@dataclass(frozen=True)
-class ThrusterConfig:
-    params: "ThrusterParams"
-    sim: ThrusterSimParams
-    disturbance: "DisturbanceProfile"   # hashable external_force(t, x)
-    raw: dict                           # the file contents, saved with each result
-    model: str = "thruster_1d"
-
-
-def _finite(value, name):
+def _read_yaml(path):
     try:
-        value = float(value)
-    except (TypeError, ValueError):
-        raise ValueError(f"{name} must be a number") from None
+        data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    except OSError as exc:
+        raise ValueError(f"cannot read {path}: {exc}") from None
+    if not isinstance(data, dict):
+        raise ValueError(f"{path} must hold a mapping")
+    return data
+
+
+def _resolve(value, base_dir, what):
+    """An inline mapping, or a path to a YAML file (project root first, then base_dir)."""
+    if isinstance(value, dict):
+        return value
+    if isinstance(value, str):
+        for folder in (ROOT, base_dir):
+            if (folder / value).is_file():
+                return _read_yaml(folder / value)
+        raise ValueError(f"{what}: file {value!r} not found")
+    raise ValueError(f"{what} must be a mapping or a file path")
+
+
+def _number(section, key, where):
+    if not isinstance(section, dict) or key not in section:
+        raise ValueError(f"{where}.{key} is missing")
+    value = section[key]
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{where}.{key} must be a number")
     if not np.isfinite(value):
-        raise ValueError(f"{name} must be finite")
-    return value
+        raise ValueError(f"{where}.{key} must be finite")
+    return float(value)
 
 
-def _finite_positive(value, name):
-    value = _finite(value, name)
-    if not value > 0.0:
-        raise ValueError(f"{name} must be positive")
-    return value
+def _only(section, allowed, where):
+    if not isinstance(section, dict):
+        raise ValueError(f"{where} must be a mapping")
+    extra = set(section) - set(allowed)
+    if extra:
+        raise ValueError(f"{where} has unknown keys: {', '.join(sorted(extra))}")
 
 
-def load_thruster_config(path):
-    from .thruster1d import DisturbanceProfile, ThrusterParams
+def plant_from_config(section, where):
+    _only(section, ("mass_kg", "F_max_N", "effectiveness", "description"), where)
+    for key in ("mass_kg", "F_max_N"):
+        _number(section, key, where)
+    try:
+        return make_plant(section["mass_kg"], section["F_max_N"],
+                          section.get("effectiveness", 1.0))
+    except ValueError as exc:
+        raise ValueError(f"{where}.{exc}") from None
 
-    raw = yaml.safe_load(Path(path).read_text())
-    if plant_model(raw) != "thruster_1d":
-        raise ValueError(f"{path} is not a thruster_1d config (model: thruster_1d)")
-    for key in ("mass_kg", "F_max_N", "x0_m", "v0_m_s", "dt_s", "t_end_s"):
+
+def controllers_from_config(section):
+    """{name: settings} from a control file's contents or an inline mapping."""
+    section = section.get("controllers", section) if isinstance(section, dict) else section
+    if not isinstance(section, dict) or not all(isinstance(v, dict) for v in section.values()):
+        raise ValueError("controllers must map controller names to settings")
+    return {name: dict(settings) for name, settings in section.items()}
+
+
+def scenario_from_dict(raw, base_dir=ROOT, name=None):
+    """Check a scenario mapping and build the Scenario."""
+    _only(raw, TOP_KEYS, "scenario")
+    for key in ("nominal_plant", "initial_state", "reference", "simulation"):
         if key not in raw:
-            raise ValueError(f"{key} is missing")
-    params = ThrusterParams(jnp.asarray(_finite_positive(raw["mass_kg"], "mass_kg")),
-                            jnp.asarray(_finite_positive(raw["F_max_N"], "F_max_N")))
-    dt = _finite_positive(raw["dt_s"], "dt_s")
-    t_end = _finite_positive(raw["t_end_s"], "t_end_s")
-    if abs(t_end / dt - round(t_end / dt)) > 1e-9 * (t_end / dt):
-        raise ValueError("t_end_s must be a whole multiple of dt_s")
-    sim = ThrusterSimParams(dt, t_end, jnp.asarray(_finite(raw["x0_m"], "x0_m")),
-                            jnp.asarray(_finite(raw["v0_m_s"], "v0_m_s")))
+            raise ValueError(f"scenario.{key} is missing")
+    nominal_raw = _resolve(raw["nominal_plant"], base_dir, "nominal_plant")
+    nominal = plant_from_config(nominal_raw, "nominal_plant")
+    if float(nominal.effectiveness) != 1.0:
+        raise ValueError("nominal_plant.effectiveness must be 1 (it is a true-plant property)")
+    true_raw = _resolve(raw.get("true_plant", nominal_raw), base_dir, "true_plant")
+    true = plant_from_config(true_raw, "true_plant")
 
-    d = raw.get("disturbance") or {}
-    if not isinstance(d, dict):
-        raise ValueError("disturbance must be a mapping")
-    F_const = _finite(d.get("F_d_N", 0.0), "disturbance.F_d_N")
-    segments = []
-    for i, seg in enumerate(d.get("segments") or []):
-        name = f"disturbance.segments.{i}"
-        try:
-            a, b, F = seg["t_start_s"], seg["t_end_s"], seg["F_N"]
-        except (KeyError, TypeError):
-            raise ValueError(f"{name} needs t_start_s, t_end_s and F_N") from None
-        a, b = _finite(a, f"{name}.t_start_s"), _finite(b, f"{name}.t_end_s")
-        if not a < b:
-            raise ValueError(f"{name} needs t_start_s < t_end_s")
-        segments.append((a, b, _finite(F, f"{name}.F_N")))
-    return ThrusterConfig(params, sim, DisturbanceProfile(F_const, segments), raw)
+    _only(raw["initial_state"], ("position_m", "velocity_m_s"), "initial_state")
+    x0 = (_number(raw["initial_state"], "position_m", "initial_state"),
+          _number(raw["initial_state"], "velocity_m_s", "initial_state"))
+    _only(raw["reference"], ("position_m", "velocity_m_s"), "reference")
+    reference = Reference(_number(raw["reference"], "position_m", "reference"),
+                          _number(raw["reference"], "velocity_m_s", "reference"))
+
+    _only(raw["simulation"], ("dt_s", "duration_s"), "simulation")
+    dt = _number(raw["simulation"], "dt_s", "simulation")
+    duration = _number(raw["simulation"], "duration_s", "simulation")
+    if not (dt > 0.0 and duration > 0.0):
+        raise ValueError("simulation.dt_s and simulation.duration_s must be positive")
+    if abs(duration / dt - round(duration / dt)) > 1e-9 * (duration / dt):
+        raise ValueError("simulation.duration_s must be a whole multiple of simulation.dt_s")
+
+    seeds_raw = raw.get("seeds") or {}
+    _only(seeds_raw, SEED_KEYS, "seeds")
+    seeds = {}
+    for key in SEED_KEYS:
+        value = seeds_raw.get(key, 0)
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise ValueError(f"seeds.{key} must be a nonnegative integer")
+        seeds[key] = value
+
+    controllers = {}
+    if raw.get("controllers") is not None:
+        controllers = controllers_from_config(_resolve(raw["controllers"], base_dir,
+                                                       "controllers"))
+    output = raw.get("output") or {}
+    _only(output, ("dir",), "output")
+    scenario_name = str(raw.get("name") or name or "scenario")
+    return Scenario(
+        name=scenario_name, nominal_plant=nominal, true_plant=true, x0=x0,
+        reference=reference, dt=dt, duration_s=duration,
+        disturbance=disturbances.from_config(raw.get("disturbance")),
+        measurement=measurements.from_config(raw.get("measurement")),
+        seeds=seeds, controllers=controllers, metrics=metric_settings(raw.get("metrics")),
+        output_dir=str(output.get("dir", f"results/{scenario_name}")),
+        raw={**raw, "nominal_plant": nominal_raw, "true_plant": true_raw,
+             "controllers": controllers})
 
 
-def load_plant(path):
-    """Load any plant config: returns load_config(path) or load_thruster_config(path)."""
-    raw = yaml.safe_load(Path(path).read_text())
-    if plant_model(raw) == "thruster_1d":
-        return load_thruster_config(path)
-    return load_config(path)
+def load_scenario(path):
+    path = Path(path)
+    if not path.is_file() and (ROOT / path).is_file():
+        path = ROOT / path
+    return scenario_from_dict(_read_yaml(path), base_dir=path.parent, name=path.stem)
+
+
+def load_controllers(path):
+    """{name: settings} from a control file."""
+    path = Path(path)
+    if not path.is_file() and (ROOT / path).is_file():
+        path = ROOT / path
+    return controllers_from_config(_read_yaml(path))

@@ -1,0 +1,43 @@
+# Controller settings selected by experiments/tune_controllers.py
+# from config/tuning/multirate.yaml (last update 2026-12-04).
+# These are fixed designs: robustness experiments load this file and do not retune.
+# Search records: results/tuning/. Method: docs/tuning_methodology.md.
+controllers:
+  pid:
+    update_interval_s: 0.05
+    anti_windup: true
+    Kp: 1.227827366300495
+    Ki: 0.0005718698545644131
+    Kd: 27.274622007259172
+  lqr:
+    update_interval_s: 0.05
+    bryson:
+      force_N: 0.1
+      position_m: 0.015658609759404044
+      velocity_m_s: 0.0007045690319098243
+  mpc:
+    update_interval_s: 1.0
+    first_iterations: 50
+    q_position: 1.0
+    horizon_s: 20.0
+    iterations: 50
+    squash_margin: 0.1
+    q_velocity: 0.002278022523012714
+    r_control: 0.000675698462385999
+    q_terminal_position: 0.15816740593765802
+    q_terminal_velocity: 3.9383999342993414
+  mppi:
+    update_interval_s: 0.5
+    first_iterations: 40
+    q_position: 1.0
+    horizon_s: 30.0
+    samples: 512
+    iterations: 8
+    noise_knots: 4
+    noise_sigma: 0.1089159004739478
+    final_sigma_fraction: 0.07112584923421919
+    temperature: 0.005071601999187905
+    q_velocity: 0.003657742029919758
+    r_control: 0.0002962343414585895
+    q_terminal_position: 3.608380519431252
+    q_terminal_velocity: 0.2087260071424089

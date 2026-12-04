@@ -1,0 +1,296 @@
+% References for docs/literature_review.md
+% Compiled 2026-12-04. Every entry was located in the search session of that date.
+% The `note` field states the verification level:
+%   V1 = numbers read from the fetched document text (PDF text extracted locally or page fetched)
+%   V2 = fetched page, values extracted by an automated page summarizer (not re-read line by line)
+%   V3 = bibliographic record / values seen in search-result snippets only
+% No DOI is given unless it was seen in this session.
+
+@techreport{cds_rev14_1,
+  author      = {{The CubeSat Program, Cal Poly SLO}},
+  title       = {{CubeSat Design Specification (1U -- 12U), Rev. 14.1}},
+  institution = {California Polytechnic State University, San Luis Obispo},
+  number      = {CP-CDS-R14.1},
+  year        = {2022},
+  url         = {https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf},
+  note        = {V1: Table 1 (mass 6U = 12.00 kg) and notes 2.2.10, 2.2.10.1 read from extracted PDF text. Year/month (Feb 2022) taken from the file name and search record, not from the title page.}
+}
+
+@misc{nasa_soa_propulsion,
+  author       = {{NASA Small Spacecraft Systems Virtual Institute}},
+  title        = {{State-of-the-Art of Small Spacecraft Technology, Chapter 4: In-Space Propulsion}},
+  howpublished = {NASA web edition},
+  year         = {2026},
+  url          = {https://www.nasa.gov/smallsat-institute/sst-soa/in-space_propulsion},
+  note         = {V2: page fetched 2026-12-04; technology summary ranges and product-table rows extracted by an automated summarizer from the first ~200k characters of the page (last ~89k characters not read). Page date reported by the fetch tool as 7 May 2026; edition/report number not confirmed. Table numbers were reported inconsistently by the tool and are therefore not quoted. The report itself states that vendor values are reproduced as documented and not independently verified.}
+}
+
+@misc{vacco_marco_mips,
+  author       = {{VACCO Industries}},
+  title        = {{JPL MarCO -- Micro CubeSat Propulsion System}},
+  howpublished = {Datasheet X14102000-01, Rev 7/14},
+  year         = {2014},
+  url          = {https://www.cubesat-propulsion.com/wp-content/uploads/2015/11/JPL-MarCO-Micro-CubeSat-Propulsion-System-datasheet.pdf},
+  note         = {V1: read from extracted PDF text: 755 N-s total impulse, 3490 g wet mass, 4 axial and 4 RCS 25 mN thrusters, R236fa, minimum impulse bit 0.5 mN-s, valve response < 20 ms, closed-loop variable thrust control. Datasheet states values are based on customer requirements.}
+}
+
+@misc{jpl_marco_presskit,
+  author       = {{NASA Jet Propulsion Laboratory}},
+  title        = {{Mars InSight Launch Press Kit, Appendix: Mars Cube One Technology Demonstration}},
+  howpublished = {JPL press kit web page},
+  year         = {2018},
+  url          = {https://www.jpl.nasa.gov/news/press_kits/insight/launch/appendix/mars-cube-one/},
+  note         = {V2: page fetched; confirms 6U, stowed size 36.6 x 24.3 x 11.8 cm, eight cold-gas thrusters, R236FA, five TCM opportunities. The page does NOT state spacecraft mass.}
+}
+
+@misc{eoportal_marco,
+  author       = {{eoPortal (ESA)}},
+  title        = {{MarCO (Mars Cube One)}},
+  howpublished = {eoPortal satellite missions catalogue},
+  url          = {https://www.eoportal.org/satellite-missions/marco},
+  note         = {V2: page fetched; 8 thrusters (4 canted for attitude control, 4 for TCMs), R-236FA, 755 Ns total impulse, >40 m/s TCM delta-V (another section says >30 m/s). No spacecraft mass or thrust value on the page. Publication year not determined.}
+}
+
+@misc{wikipedia_marco,
+  author       = {{Wikipedia contributors}},
+  title        = {{Mars Cube One}},
+  howpublished = {Wikipedia},
+  url          = {https://en.wikipedia.org/wiki/Mars_Cube_One},
+  note         = {V3: tertiary source, search snippet only: launch mass 13.5 kg each. Not confirmed in any primary source found in this session (the JPL press kit page gives no mass).}
+}
+
+@misc{eoportal_asteria,
+  author       = {{eoPortal (ESA)}},
+  title        = {{ASTERIA (Arcsecond Space Telescope Enabling Research in Astrophysics)}},
+  howpublished = {eoPortal satellite missions catalogue},
+  url          = {https://www.eoportal.org/satellite-missions/asteria},
+  note         = {V2: page fetched; spacecraft mass 10.165 kg in the spacecraft table (other sections round to 12 kg), 6U, no propulsion, ~400 km / 51.6 deg orbit, deployed from ISS 21 Nov 2017. Publication year not determined.}
+}
+
+@misc{nasa_lunar_flashlight,
+  author       = {{NASA}},
+  title        = {{Lunar Flashlight}},
+  howpublished = {NASA Small Spacecraft Technology mission page},
+  url          = {https://www.nasa.gov/smallspacecraft/lunar-flashlight},
+  note         = {V2: page fetched; 6U CubeSat weighing about 30 pounds, ASCENT green monopropellant, launched 11 Dec 2022, propulsion unable to generate enough thrust for lunar orbit, mission ended. A figure of "approximately 14 kg after fueling" appeared in a search snippet only (V3). Publication year not determined.}
+}
+
+@misc{nasa_cpod,
+  author       = {{NASA}},
+  title        = {{CubeSat Proximity Operations Demonstration (CPOD)}},
+  howpublished = {NASA Small Spacecraft Technology project page},
+  url          = {https://www.nasa.gov/smallspacecraft/cpod-project/},
+  note         = {V2: page fetched; two 3U CubeSats (~10 x 10 x 33 cm, ~5 kg each), VACCO cold-gas system with eight thrusters, launched 25 May 2022, mission ended June 2023 after fuel depletion, docking not completed, approach to within a few hundred yards. No positioning/docking accuracy figures on the page. Publication year not determined.}
+}
+
+@inproceedings{roth2016canx45,
+  author    = {Roth, Niels H. and Risi, Ben and Grant, C. Cordell and Zee, Robert E.},
+  title     = {{Flight Results from the CanX-4 and CanX-5 Formation Flying Mission}},
+  booktitle = {The 4S Symposium 2016 (Small Satellites Systems and Services)},
+  year      = {2016},
+  url       = {https://utias-sfl.net/wp-content/uploads/4S%202016%20-S10_2_303_Roth.pdf},
+  note      = {V1: read from extracted PDF text: ~6.5 kg spacecraft, 20 cm cube; CNAPS four thrusters, 260 g SF6, Isp 45 s, 16 m/s delta-V, thrust 12.5--50 mN; LQR control period 75 s (60 s slew, 10 s thrust, max 15 s on-time); Table 1 and Table 4 control-error RMS values; 2-sigma sub-metre requirement; 5--10 cm relative-position bias; convergence times. Conference location/dates not read.}
+}
+
+@inproceedings{bonin2015canx45,
+  author    = {Bonin, Grant and Roth, Niels and Armitage, Scott and Newman, Josh and Risi, Ben and Zee, Robert E.},
+  title     = {{CanX-4 and CanX-5 Precision Formation Flight: Mission Accomplished!}},
+  booktitle = {Proceedings of the AIAA/USU Conference on Small Satellites},
+  year      = {2015},
+  url       = {https://digitalcommons.usu.edu/smallsat/2015/all2015/3},
+  note      = {V2: abstract page fetched (sub-metre control, centimetre-level relative position knowledge, 1 km to 50 m separations, launch 30 June 2014, completion Nov 2014). Paper number SSC15-I-4 seen only in a secondary reference list (V3). Full paper not read.}
+}
+
+@misc{eoportal_canx45,
+  author       = {{eoPortal (ESA)}},
+  title        = {{CanX-4 and 5 (Canadian Advanced Nanospace eXperiment-4 \& 5)}},
+  howpublished = {eoPortal satellite missions catalogue},
+  url          = {https://eoportal.org/satellite-missions/canx-4-5},
+  note         = {V2: page fetched; used only for orbit (sun-synchronous, ~660 km) and requirement statement (1 m control, 10 cm relative position determination). Propulsion and mass figures on this page are internally inconsistent (e.g. 5 vs 10 mN, 15 vs 7 kg) and were NOT used; the Roth et al. 2016 paper is used instead. Publication year not determined.}
+}
+
+@inproceedings{bualat2021astrobee,
+  author    = {Bualat, Maria G. and Barlow, Jonathan S. and Benavides, Jose V. and Coltin, Brian and Fluckiger, Lorenzo J. and Gouveia Moreira, Marina and Hamilton, Kathryn M. and Katterhagen, Aric and Soussan, Ryan and Smith, Trey},
+  title     = {{Astrobee On-Orbit Commissioning}},
+  booktitle = {16th International Conference on Space Operations (SpaceOps 2021), Cape Town, South Africa},
+  year      = {2021},
+  url       = {https://ntrs.nasa.gov/api/citations/20210014015/downloads/SpaceOps2021_ID1518_final.pdf},
+  note      = {V1: read from extracted PDF text: 32 cm cube, mass approximately 10 kg, fan-based propulsion; roughly 1 cm position accuracy needed for dock mating; dock accommodates up to about 1 cm alignment error. Paper ID SpaceOps-2021,9,x1518. Author list ends with "and The Astrobee Team".}
+}
+
+@inproceedings{daley2020astrobee_nozzle,
+  author    = {Daley, Earl},
+  title     = {{Astrobee Free-Flyer Nozzle Mechanism Summary}},
+  booktitle = {45th Aerospace Mechanisms Symposium},
+  year      = {2020},
+  url       = {https://ntrs.nasa.gov/api/citations/20200010325/downloads/20200010325.pdf},
+  note      = {V1: read from extracted PDF text: twelve nozzles, maximum 0.3 N for one nozzle, approx. 11 m/s exit velocity, 12.5-inch cube. Year inferred from the NTRS identifier and symposium number; the text itself was written in 2019.}
+}
+
+@misc{spheres_factsheet,
+  author       = {{MIT Space Systems Laboratory / NASA}},
+  title        = {{SPHERES Fact Sheet (SPHERES Specifications)}},
+  howpublished = {Specification sheet, last revision 2007-05-20},
+  year         = {2007},
+  url          = {https://www.nasa.gov/wp-content/uploads/2015/06/spheres-specifications.pdf},
+  note         = {V1: read from extracted PDF text: mass 4.16 kg wet / 3.55 kg dry, CO2 mass 0.17 kg, 12 thrusters, 0.11 N per thruster (variability 0.01 N), global metrology position accuracy "tbd (~10)" mm, position variability 2 mm, max update rate 5 Hz. Authoring organization inferred (file hosted by NASA; sheet has no explicit author line).}
+}
+
+@inproceedings{banker2019seeker,
+  author    = {Banker, Brian and Askew, Scott},
+  title     = {{Seeker 1.0: Prototype Robotic Free Flying Inspector Mission Overview}},
+  booktitle = {Proceedings of the AIAA/USU Conference on Small Satellites},
+  number    = {SSC19-XI-04},
+  year      = {2019},
+  url       = {https://ntrs.nasa.gov/api/citations/20190029188/downloads/20190029188.pdf},
+  note      = {V1: read from extracted PDF text: Table 4: 3U, 4.2 kg, 6-DOF control via 12 cold-gas thrusters, nitrogen, 5.8 m/s linear delta-V, ~1 hour operation. No per-thruster thrust value found in the extracted text.}
+}
+
+@inproceedings{gangestad2021aerocube10,
+  author    = {Gangestad, Joseph W. and Venturini, Catherine C. and Hinkley, David A. and Kinum, Garrett},
+  title     = {{A Sat-to-Sat Inspection Demonstration with the AeroCube-10 1.5U CubeSats}},
+  booktitle = {Proceedings of the AIAA/USU Conference on Small Satellites},
+  year      = {2021},
+  url       = {https://digitalcommons.usu.edu/smallsat/2021/all2021/134},
+  note      = {V2: abstract page fetched: 1.5U CubeSats, warm-gas propulsion, closed from >1000 km to <100 m, natural-motion circumnavigation imaging at 64 m, 30 m and 22 m. Paper number SSC21-I-11 inferred by the fetch tool from a file name. Full paper not read; no control-accuracy figure obtained.}
+}
+
+@techreport{idss_idd_revF,
+  author      = {{International Space Station Multilateral Coordination Board}},
+  title       = {{International Docking System Standard (IDSS) Interface Definition Document (IDD), Revision F}},
+  institution = {NASA and ISS partner agencies},
+  year        = {2022},
+  month       = jul,
+  url         = {https://ntrs.nasa.gov/api/citations/20220011643/downloads/IDSS%20IDD%20Rev%20F%20Final_07262022.pdf},
+  note        = {V1: Table 3.3.1.1-2 (Initial Contact Conditions) read from extracted PDF text: closing rate 0.05--0.10 m/s, lateral rate 0.04 m/s, lateral misalignment 0.10 m, pitch/yaw and roll rates 0.20 deg/s, misalignments 4.0 deg. Corporate author name assumed; not read from the title page.}
+}
+
+@techreport{ecss_e_st_10_04c,
+  author      = {{European Cooperation for Space Standardization}},
+  title       = {{Space engineering: Space environment}},
+  institution = {ECSS Secretariat, ESA-ESTEC, Noordwijk},
+  number      = {ECSS-E-ST-10-04C},
+  year        = {2008},
+  month       = nov,
+  url         = {https://ecss.nl/wp-content/uploads/standards/ecss-e/ECSS-E-ST-10-04C15November2008.pdf},
+  note        = {V1: Table G-4 (JB-2006 total density vs altitude for low / moderate / high long-term / high short-term activity) read from extracted PDF text. Activity definitions (F10.7 = 65/140/250, Ap = 0/15/45) and the +/-100 percent variability statement at 400--500 km read via the SPENVIS HTML mirror of the same standard (V2). A 2020 Rev. 1 exists and was not read.}
+}
+
+@misc{orekit_srp,
+  author       = {{CS GROUP (Orekit project)}},
+  title        = {{Orekit API documentation: class SolarRadiationPressure}},
+  howpublished = {Software documentation, Orekit 9.3},
+  url          = {https://www.orekit.org/site-orekit-9.3/apidocs/org/orekit/forces/radiation/SolarRadiationPressure.html},
+  note         = {V3: search snippet only: reference solar radiation pressure at 1 AU = 4.56e-6 N/m^2 (solar flux 1367 W/m^2 divided by c). Software documentation, not a primary physical reference; the value is reproduced independently in the review as S/c. Author attribution assumed.}
+}
+
+@article{clohessy1960terminal,
+  author  = {Clohessy, W. H. and Wiltshire, R. S.},
+  title   = {{Terminal Guidance System for Satellite Rendezvous}},
+  journal = {Journal of the Aerospace Sciences},
+  volume  = {27},
+  number  = {9},
+  pages   = {653--658},
+  year    = {1960},
+  doi     = {10.2514/8.8704},
+  url     = {https://doi.org/10.2514/8.8704},
+  note    = {V3: not read. Bibliographic record and DOI seen in a search snippet of the Wikipedia reference list for the Clohessy-Wiltshire equations. Cited for background as the origin of the linearized relative-motion equations; the 3 n^2 x term used in the review is the standard textbook form and was not checked against the original paper.}
+}
+
+@misc{banerjee2021slider,
+  author        = {Banerjee, Avijit and Haluska, Jakub and Satpute, Sumeet G. and Kominiak, Dariusz and Nikolakopoulos, George},
+  title         = {{Slider: On the Design and Modeling of a 2D Floating Satellite Platform}},
+  year          = {2021},
+  eprint        = {2101.06335},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2101.06335},
+  note          = {V1: introduction read from extracted PDF text: planar air-bearing platforms on an epoxy-topped 4 x 4 m flat table; statement that in-plane gravity components are treated as negligible and that "there is usually no thorough characterization of the test beds in the literature". No residual-acceleration or tilt number obtained.}
+}
+
+@misc{uspatent10297168,
+  title        = {{Dynamically tilting flat table to impart a time-varying gravity-induced acceleration on a floating spacecraft simulator}},
+  howpublished = {United States Patent 10,297,168},
+  url          = {https://patents.justia.com/patent/10297168},
+  note         = {V3: search snippet only; inventors, assignee and year not read. Used only for the qualitative statement that tilting an air-bearing test-bed surface away from level imparts a gravitational acceleration to the test vehicle and that residual gravity depends on flatness and horizontality.}
+}
+
+% ---------------------------------------------------------------------------------------
+% Control-theory references for docs/controller_derivations.md.
+% These are standard texts and papers cited from memory. They were NOT fetched or checked
+% in the session that wrote the derivations: confirm edition, pages and DOI before the
+% final report.
+% ---------------------------------------------------------------------------------------
+
+@book{astrom2008feedback,
+  author    = {{\AA}str{\"o}m, Karl Johan and Murray, Richard M.},
+  title     = {Feedback Systems: An Introduction for Scientists and Engineers},
+  publisher = {Princeton University Press},
+  year      = {2008},
+  note      = {PID control, integrator windup, Routh--Hurwitz. Not verified in this session.}
+}
+
+@book{franklin2015feedback,
+  author    = {Franklin, Gene F. and Powell, J. David and Emami-Naeini, Abbas},
+  title     = {Feedback Control of Dynamic Systems},
+  publisher = {Pearson},
+  edition   = {7},
+  year      = {2015},
+  note      = {Pole placement, zero-order-hold discretization, anti-windup. Not verified in this session.}
+}
+
+@book{anderson1990optimal,
+  author    = {Anderson, Brian D. O. and Moore, John B.},
+  title     = {Optimal Control: Linear Quadratic Methods},
+  publisher = {Prentice Hall},
+  year      = {1990},
+  note      = {Discrete-time LQR, algebraic Riccati equation, stabilizability and detectability conditions. Not verified in this session.}
+}
+
+@book{bryson1975applied,
+  author    = {Bryson, Arthur E. and Ho, Yu-Chi},
+  title     = {Applied Optimal Control: Optimization, Estimation, and Control},
+  publisher = {Hemisphere},
+  year      = {1975},
+  note      = {Bryson's rule for choosing quadratic weights. Not verified in this session.}
+}
+
+@book{rawlings2017mpc,
+  author    = {Rawlings, James B. and Mayne, David Q. and Diehl, Moritz M.},
+  title     = {Model Predictive Control: Theory, Computation, and Design},
+  publisher = {Nob Hill Publishing},
+  edition   = {2},
+  year      = {2017},
+  note      = {Receding-horizon control, terminal cost and constraint conditions for stability and recursive feasibility, offset-free MPC. Not verified in this session.}
+}
+
+@book{nocedal2006numerical,
+  author    = {Nocedal, Jorge and Wright, Stephen J.},
+  title     = {Numerical Optimization},
+  publisher = {Springer},
+  edition   = {2},
+  year      = {2006},
+  note      = {L-BFGS and line-search methods. Not verified in this session.}
+}
+
+@article{williams2017mppi,
+  author  = {Williams, Grady and Aldrich, Andrew and Theodorou, Evangelos A.},
+  title   = {Model Predictive Path Integral Control: From Theory to Parallel Computation},
+  journal = {Journal of Guidance, Control, and Dynamics},
+  volume  = {40},
+  number  = {2},
+  pages   = {344--357},
+  year    = {2017},
+  note    = {Canonical MPPI. Not verified in this session.}
+}
+
+@article{williams2018information,
+  author  = {Williams, Grady and Drews, Paul and Goldfain, Brian and Rehg, James M. and Theodorou, Evangelos A.},
+  title   = {Information-Theoretic Model Predictive Control: Theory and Applications to Autonomous Driving},
+  journal = {IEEE Transactions on Robotics},
+  volume  = {34},
+  number  = {6},
+  pages   = {1603--1622},
+  year    = {2018},
+  note    = {Information-theoretic MPPI with the control-cost term in the weights. Not verified in this session.}
+}

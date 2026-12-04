@@ -1,0 +1,85 @@
+{
+  "scenario": "nominal_multirate",
+  "controller": {
+    "name": "mpc",
+    "update_interval_s": 1.0,
+    "hold_steps": 20,
+    "evaluations": 300,
+    "seed": 0,
+    "design": {
+      "solver": "optax.lbfgs over an exact zero-order-hold rollout of the nominal model",
+      "parameterization": "d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1), u = F_max d",
+      "prediction_model": "nominal mass and F_max, no external force",
+      "update_interval_s": 1.0,
+      "horizon_s": 20.0,
+      "horizon_steps": 20,
+      "iterations": 50,
+      "first_iterations": 50,
+      "squash_margin": 0.1,
+      "z_limit": 1.1749686836712017,
+      "initial_duty": 0.5,
+      "gradient_tolerance": 0.0,
+      "q_position": 1.0,
+      "q_velocity": 0.002278022523012714,
+      "r_control": 0.000675698462385999,
+      "r_control_rate": 0.0,
+      "q_terminal_position": 0.15816740593765802,
+      "q_terminal_velocity": 3.9383999342993414,
+      "position_scale_m": 1.0,
+      "velocity_scale_m_s": 0.05
+    }
+  },
+  "nominal_plant": {
+    "mass_kg": 11.0,
+    "F_max_N": 0.1,
+    "effectiveness": 1.0
+  },
+  "true_plant": {
+    "mass_kg": 11.0,
+    "F_max_N": 0.1,
+    "effectiveness": 1.0
+  },
+  "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0
+  },
+  "reference": {
+    "position_m": 1.0,
+    "velocity_m_s": 0.0
+  },
+  "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0,
+    "steps": 6000
+  },
+  "disturbance": {
+    "components": [
+      {
+        "type": "constant",
+        "force_N": -0.01
+      }
+    ]
+  },
+  "measurement": {
+    "type": "identity"
+  },
+  "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+  },
+  "metrics_settings": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9
+  },
+  "timing": {
+    "first_call_s": 0.9958949589636177,
+    "first_call_included_compilation": true,
+    "warm_run_s": 0.33747091703116894,
+    "note": "wall time of the whole compiled simulation, not a controller update latency"
+  }
+}

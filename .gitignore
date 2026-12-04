@@ -1,5 +1,13 @@
 .venv/
 __pycache__/
 .pytest_cache/
-results/
 __marimo__/
+.DS_Store
+
+# Results are generated. Only the Phase 1 records listed below are kept in the repository.
+results/*
+!results/tuning/
+!results/nominal_matched/
+!results/nominal_multirate/
+!results/investigations/
+results/tuning/*.log

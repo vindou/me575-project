@@ -1,0 +1,127 @@
+{
+  "scenario": "nominal_multirate",
+  "controller": {
+    "name": "lqr",
+    "update_interval_s": 0.05,
+    "hold_steps": 1,
+    "evaluations": 6000,
+    "seed": 0,
+    "design": {
+      "law": "u_cmd = -K (y - x_ref); the plant applies clip(u_cmd, 0, F_max)",
+      "update_interval_s": 0.05,
+      "Q": [
+        [
+          4078.4354992668664,
+          0.0
+        ],
+        [
+          0.0,
+          2014433.3313151845
+        ]
+      ],
+      "R": 99.99999999999999,
+      "bryson": {
+        "force_N": 0.1,
+        "position_m": 0.015658609759404044,
+        "velocity_m_s": 0.0007045690319098243
+      },
+      "Ad": [
+        [
+          1.0,
+          0.05
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "Bd": [
+        0.00011363636363636366,
+        0.004545454545454546
+      ],
+      "P": [
+        [
+          1821484.7697107638,
+          147626.4268984305
+        ],
+        [
+          147626.4268984305,
+          4300124.519912265
+        ]
+      ],
+      "K": [
+        4.64505766105192,
+        103.72729672384634
+      ],
+      "K_position_N_per_m": 4.64505766105192,
+      "K_velocity_N_s_per_m": 103.72729672384634,
+      "closed_loop_eigenvalues": [
+        [
+          0.9977527326988054,
+          0.0
+        ],
+        [
+          0.5302317074585916,
+          0.0
+        ]
+      ],
+      "spectral_radius": 0.9977527326988054,
+      "riccati_residual": 4.3316074699831255e-16,
+      "controllability_rank": 2,
+      "steady_state_offset_m_per_N": 0.21528258053389587
+    }
+  },
+  "nominal_plant": {
+    "mass_kg": 11.0,
+    "F_max_N": 0.1,
+    "effectiveness": 1.0
+  },
+  "true_plant": {
+    "mass_kg": 11.0,
+    "F_max_N": 0.1,
+    "effectiveness": 1.0
+  },
+  "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0
+  },
+  "reference": {
+    "position_m": 1.0,
+    "velocity_m_s": 0.0
+  },
+  "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0,
+    "steps": 6000
+  },
+  "disturbance": {
+    "components": [
+      {
+        "type": "constant",
+        "force_N": -0.01
+      }
+    ]
+  },
+  "measurement": {
+    "type": "identity"
+  },
+  "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+  },
+  "metrics_settings": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9
+  },
+  "timing": {
+    "first_call_s": 0.0928824171423912,
+    "first_call_included_compilation": true,
+    "warm_run_s": 0.0004174578934907913,
+    "note": "wall time of the whole compiled simulation, not a controller update latency"
+  }
+}

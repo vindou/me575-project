@@ -1,458 +1,396 @@
-"""Plotly figures for simulation results.
+"""Static, publication-quality figures (matplotlib) for the IEEE two-column report.
 
-time_series()        linked plots of attitude, body rate, wheel momentum and wheel torque,
-                     with the requirement limits from the config. Pass several runs to
-                     compare them (for example, two controllers).
-attitude_animation() 3D animation of the body in the inertial frame.
+Every function takes standardized inputs only: SimResult objects (results.py), metric
+dicts (metrics.py) or benchmark dicts (benchmarking.py), or plain arrays for the generic
+experiment figures. Nothing here runs a simulation or a controller.
 
-Both take result dicts from run() / simulate() and the Config, and return a plotly Figure.
-Nothing here changes the dynamics.
+Style: ieee_style() sets fonts and sizes; figure() gives single-column (3.5 in) or
+double-column (7.16 in) figures; save() writes vector PDF and 300 dpi PNG. Each
+controller has one fixed color AND one fixed line style / marker (STYLE), so curves
+stay distinguishable in grayscale and for color-vision deficiencies. The four colors
+pass the dataviz palette validator (adjacent CVD separation and normal-vision floor).
+
+Nominal comparison:  plot_response, plot_actuation, plot_steady_state, plot_metrics,
+                     plot_computation
+Later experiments:   plot_heatmap, plot_sensitivity, plot_tradeoff, plot_distribution
 """
-import jax
-import jax.numpy as jnp
-import numpy as np
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
+from contextlib import contextmanager
+from pathlib import Path
 
-from . import quaternion as quat
+import matplotlib
 
-AXIS_COLORS = ("#d62728", "#2ca02c", "#1f77b4")                  # x, y, z
-WHEEL_COLORS = ("#9467bd", "#ff7f0e", "#17becf", "#8c564b")
-RUN_COLORS = ("#1f77b4", "#d62728", "#2ca02c", "#9467bd", "#ff7f0e", "#17becf", "#8c564b")
-LIMIT = dict(color="rgba(0,0,0,0.5)", dash="dash", width=1)
-WARNING = dict(color="rgba(0,0,0,0.35)", dash="dot", width=1)
-MAX_POINTS = 20000                                               # per time-series trace
-# Wheel momentum h / h_max: blue negative, grey zero, red positive.
-MOMENTUM_COLORS = [[0.0, "#2166ac"], [0.5, "#b0b0b0"], [1.0, "#b2182b"]]
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 
-_rotations = jax.jit(jax.vmap(quat.rotation_matrix))
-_angles_to_fixed = jax.jit(jax.vmap(quat.angle_between, in_axes=(None, 0)))
-_angles_pairwise = jax.jit(jax.vmap(quat.angle_between))
+WIDTH_IN = {"single": 3.5, "double": 7.16}
+STYLE = {
+    "pid": dict(color="#2a78d6", linestyle="-", marker="o", label="PID"),
+    "lqr": dict(color="#eb6834", linestyle="--", marker="s", label="LQR"),
+    "mpc": dict(color="#1baf7a", linestyle="-.", marker="^", label="MPC"),
+    "mppi": dict(color="#8a5cd6", linestyle=":", marker="D", label="MPPI"),
+}
+FALLBACK_COLORS = ("#666666", "#b8860b", "#444444", "#999999")
+REFERENCE = dict(color="0.25", linewidth=0.7, linestyle=(0, (4, 2)))
+BAND = dict(color="0.85", linewidth=0)
 
-
-def rotation_matrices(q):
-    """Body-to-inertial rotation matrix for each row of q, shape (N, 3, 3)."""
-    return np.asarray(_rotations(jnp.asarray(q)))
-
-
-def attitude_angle(q, q_ref):
-    """Angle (rad) from q_ref to each row of q. q_ref is one quaternion or one per row."""
-    q, q_ref = jnp.asarray(q), jnp.asarray(q_ref)
-    f = _angles_pairwise if q_ref.ndim == 2 else _angles_to_fixed
-    return np.asarray(f(q_ref, q))
-
-
-def _numpy(res):
-    return {k: np.asarray(v) for k, v in res.items()}
+RC = {
+    "font.family": "serif",
+    "font.serif": ["Times New Roman", "Times", "STIXGeneral", "DejaVu Serif"],
+    "mathtext.fontset": "stix",
+    "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "legend.fontsize": 7,
+    "xtick.labelsize": 7, "ytick.labelsize": 7,
+    "axes.linewidth": 0.6, "lines.linewidth": 1.2, "lines.markersize": 3.5,
+    "axes.grid": True, "grid.linewidth": 0.4, "grid.color": "0.88", "axes.axisbelow": True,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "legend.frameon": False, "legend.handlelength": 2.6,
+    "figure.dpi": 150, "savefig.dpi": 300, "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
+    "pdf.fonttype": 42, "ps.fonttype": 42,
+}
 
 
-def summary(res, cfg):
-    """Key numbers of one run, as a dict (one table row)."""
-    r = _numpy(res)
-    rate = np.degrees(np.linalg.norm(r["w"], axis=1))
-    cap = cfg.requirements.get("max_slew_rate_deg_s", np.inf)
-    dt = float(r["t"][1] - r["t"][0]) if len(r["t"]) > 1 else 0.0
-    H = r["H_inertial"]
-    return {
-        "final rotation [deg]": round(float(np.degrees(attitude_angle(r["q"][-1:], r["q"][0])[0])), 4),
-        "peak rate [deg/s]": round(float(rate.max()), 4),
-        "time above rate limit [s]": round(float((rate > cap).sum() * dt), 2),
-        "final rate [deg/s]": float(f"{rate[-1]:.3g}"),
-        "peak |h| [% h_max]": round(float(100 * np.abs(r["h"]).max() / float(cfg.wheels.h_max)), 1),
-        "peak |u| [mN·m]": round(float(1e3 * np.abs(r["u"]).max()), 3),
-        "momentum drift [N·m·s]": float(f"{np.linalg.norm(H - H[0], axis=1).max():.2e}"),
-    }
+@contextmanager
+def ieee_style():
+    with matplotlib.rc_context(RC):
+        yield
 
 
-def performance(res, cfg, q_target):
-    """Closed-loop performance of one run against a fixed target, as a dict.
+def style(name, index=0):
+    """Line style of a controller; unknown names get a gray fallback."""
+    if name in STYLE:
+        return dict(STYLE[name])
+    return dict(color=FALLBACK_COLORS[index % len(FALLBACK_COLORS)], linestyle="-",
+                marker="x", label=str(name))
 
-    Settling time: the first time after which the pointing error stays inside
-    requirements.settle_band_arcsec and the body rate below settle_rate_deg_s until the
-    end of the run (None if never). The hold statistics use the samples after settling:
-    RMS and the 99.73th percentile (the "3 sigma" level) of the pointing error.
-    Torque effort is the integral of sum_i |u_i| dt over the run.
+
+def line_style(name, index=0):
+    s = style(name, index)
+    s.pop("marker")
+    return s
+
+
+def figure(rows=1, cols=1, width="single", height=None, **kwargs):
+    """A figure of IEEE column width with a grid of axes (always a 2D array)."""
+    w = WIDTH_IN[width]
+    height = height or (1.55 * rows + 0.35)
+    fig, axes = plt.subplots(rows, cols, figsize=(w, height), squeeze=False,
+                             constrained_layout=True, **kwargs)
+    return fig, axes
+
+
+def save(fig, stem, formats=("pdf", "png")):
+    """Write the figure as <stem>.<format> for each format; returns the paths."""
+    stem = Path(stem)
+    stem.parent.mkdir(parents=True, exist_ok=True)
+    paths = [stem.with_suffix(f".{fmt}") for fmt in formats]
+    for path in paths:
+        fig.savefig(path)
+    plt.close(fig)
+    return paths
+
+
+def _legend(fig, ax, ncol=4):
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside upper center", ncol=ncol)
+
+
+def _interval_time(result):
+    """Time and values for a step plot of an interval quantity."""
+    return result["t"][:-1]
+
+
+# --- nominal comparison ---------------------------------------------------------------------
+
+def plot_response(results, settings=None, width="double", t_max=None):
+    """Position, position error and velocity of every controller on common axes.
+
+    results  : {name: SimResult}
+    settings : metric settings; draws the settling tolerance bands if given.
     """
-    r = _numpy(res)
-    req = cfg.requirements
-    t = r["t"]
-    dt = float(t[1] - t[0]) if len(t) > 1 else 0.0
-    err = np.degrees(attitude_angle(r["q"], q_target)) * 3600.0
-    rate = np.degrees(np.linalg.norm(r["w"], axis=1))
-    band = req.get("settle_band_arcsec", np.inf)
-    rate_band = req.get("settle_rate_deg_s", np.inf)
-    cap = req.get("max_slew_rate_deg_s", np.inf)
-    outside = np.flatnonzero((err > band) | (rate > rate_band))
-    if len(outside) == 0:
-        k_settle = 0
-    elif outside[-1] + 1 < len(t):
-        k_settle = outside[-1] + 1
-    else:
-        k_settle = None
-    hold = err[k_settle:] if k_settle is not None else np.array([])
-    return {
-        "initial error [deg]": float(err[0] / 3600.0),
-        "final error [arcsec]": float(err[-1]),
-        "settling time [s]": None if k_settle is None else float(t[k_settle]),
-        "hold RMS [arcsec]": float(np.sqrt(np.mean(hold**2))) if len(hold) else None,
-        "hold 3σ [arcsec]": float(np.percentile(hold, 99.73)) if len(hold) else None,
-        "peak rate [deg/s]": float(rate.max()),
-        "time above rate limit [s]": float((rate > cap).sum() * dt),
-        "peak |h| [% h_max]": float(100.0 * np.abs(r["h"]).max() / float(cfg.wheels.h_max)),
-        "peak |u| [mN·m]": float(1e3 * np.abs(r["u"]).max()),
-        "torque effort [mN·m·s]": float(1e3 * np.abs(r["u"][:-1]).sum() * dt),
-    }
+    with ieee_style():
+        fig, axes = figure(3, 1, width, sharex=True)
+        ax_p, ax_e, ax_v = axes[:, 0]
+        first = next(iter(results.values()))
+        t = first["t"]
+        ax_p.plot(t, first["p_ref"], label="Reference", **REFERENCE)
+        ax_v.plot(t, 1e3 * first["v_ref"], **REFERENCE)
+        ax_e.axhline(0.0, **REFERENCE)
+        if settings:
+            tol_p, tol_v = settings["position_tolerance_m"], settings["velocity_tolerance_m_s"]
+            ax_p.fill_between(t, first["p_ref"] - tol_p, first["p_ref"] + tol_p,
+                              label="Settling band", **BAND)
+            ax_e.axhspan(-tol_p, tol_p, **BAND)
+            ax_v.fill_between(t, 1e3 * (first["v_ref"] - tol_v), 1e3 * (first["v_ref"] + tol_v),
+                              **BAND)
+        for i, (name, r) in enumerate(results.items()):
+            ls = line_style(name, i)
+            ax_p.plot(r["t"], r["p"], **ls)
+            ax_e.plot(r["t"], r["p_ref"] - r["p"], **ls)
+            ax_v.plot(r["t"], 1e3 * r["v"], **ls)
+        ax_p.set_ylabel("Position $p$ (m)")
+        ax_e.set_ylabel("Error $p_{ref}-p$ (m)")
+        ax_v.set_ylabel("Velocity $v$ (mm/s)")
+        ax_v.set_xlabel("Time (s)")
+        ax_v.set_xlim(0.0, t_max or t[-1])
+        _legend(fig, ax_p, ncol=6)
+    return fig
 
 
-def requirement_checks(perf, cfg):
-    """PASS/FAIL (or "not settled") of a performance() dict against cfg.requirements."""
-    req = cfg.requirements
+def plot_actuation(results, width="double", t_max=None, zoom_s=20.0):
+    """Requested and applied thrust per controller (one panel each), duty cycle with
+    saturation marks, the first `zoom_s` seconds with controller update markers, and the
+    external force."""
+    names = list(results)
+    with ieee_style():
+        n = len(names)
+        fig = plt.figure(figsize=(WIDTH_IN[width], 1.35 * (n + 3) + 0.3),
+                         constrained_layout=True)
+        grid = fig.add_gridspec(n + 3, 1)
+        axes = [fig.add_subplot(grid[0])]
+        axes += [fig.add_subplot(grid[i], sharex=axes[0]) for i in range(1, n + 1)]
+        ax_zoom, ax_dist = fig.add_subplot(grid[n + 1]), fig.add_subplot(grid[n + 2])
+        for i, name in enumerate(names):
+            r, ax, s = results[name], axes[i], style(name, i)
+            t = _interval_time(r)
+            F_max = r.meta["true_plant"]["F_max_N"]
+            ax.step(t, 1e3 * r["u_cmd"], where="post", color="0.6", linewidth=0.8)
+            ax.step(t, 1e3 * r["F_applied"], where="post", color=s["color"], linewidth=1.0)
+            ax.axhline(1e3 * F_max, **REFERENCE)
+            ax.axhline(0.0, **REFERENCE)
+            ax.set_ylim(-0.25e3 * F_max, 1.35e3 * F_max)
+            ax.set_ylabel(f"{s['label']}\nthrust (mN)")
+            ax.tick_params(labelbottom=False)
+        ax_duty = axes[n]
+        for i, name in enumerate(names):
+            r = results[name]
+            t = _interval_time(r)
+            ax_duty.step(t, r["duty"], where="post", **line_style(name, i))
+            saturated = r["sat_upper"] | r["sat_lower"]
+            ax_duty.plot(t[saturated], np.full(saturated.sum(), -0.12 - 0.07 * i), "|",
+                         color=style(name, i)["color"], markersize=3, markeredgewidth=0.4)
+            window = t <= zoom_s
+            ax_zoom.step(t[window], r["duty"][window], where="post", **line_style(name, i))
+            updates = window & r["update"]
+            ax_zoom.plot(t[updates], r["duty"][updates], linestyle="none",
+                         marker=style(name, i)["marker"], color=style(name, i)["color"],
+                         markersize=2.2)
+            ax_dist.step(t, 1e3 * r["F_dist"], where="post", **line_style(name, i))
+        ax_duty.set_ylabel("Duty cycle $D$")
+        ax_duty.set_ylim(-0.45, 1.08)
+        ax_duty.text(0.995, 0.03, "ticks below 0: intervals at an actuator limit",
+                     transform=ax_duty.transAxes, ha="right", va="bottom", fontsize=6)
+        ax_duty.set_xlabel("Time (s)")
+        ax_duty.set_xlim(0.0, t_max or results[names[0]]["t"][-1])
+        ax_zoom.set_ylabel("Duty cycle $D$")
+        ax_zoom.set_xlabel(f"Time (s), first {zoom_s:g} s; markers = controller updates")
+        ax_zoom.set_xlim(0.0, zoom_s)
+        ax_dist.set_ylabel("External\nforce (mN)")
+        ax_dist.set_xlabel("Time (s)")
+        ax_dist.set_xlim(0.0, results[names[0]]["t"][-1])
+        handles, labels = ax_duty.get_legend_handles_labels()
+        proxies = [plt.Line2D([], [], color="0.6", linewidth=0.8),
+                   plt.Line2D([], [], color="0.15", linewidth=1.0)]
+        fig.legend(proxies + handles, ["Requested (thrust panels)", "Applied (thrust panels)"]
+                   + labels, loc="outside upper center", ncol=3)
+    return fig
 
-    def check(value, limit):
-        if limit is None:
-            return None
-        if value is None:
-            return "FAIL (not settled)"
-        return "PASS" if value <= limit else "FAIL"
 
-    return {
-        "hold RMS": check(perf["hold RMS [arcsec]"], req.get("pointing_error_arcsec_rms")),
-        "hold 3σ": check(perf["hold 3σ [arcsec]"], req.get("pointing_error_arcsec_3sigma")),
-        "slew rate": check(perf["peak rate [deg/s]"], req.get("max_slew_rate_deg_s")),
-        "wheel momentum": check(perf["peak |h| [% h_max]"] / 100.0,
-                                req.get("wheel_momentum_warning_frac")),
-    }
+def plot_steady_state(results, settings, width="single"):
+    """Position error (mm) and velocity (mm/s) over the steady-state window."""
+    with ieee_style():
+        fig, axes = figure(2, 1, width, sharex=True)
+        ax_e, ax_v = axes[:, 0]
+        for i, (name, r) in enumerate(results.items()):
+            t = r["t"]
+            window = t >= t[-1] - settings["steady_window_s"]
+            ax_e.plot(t[window], 1e3 * (r["p_ref"] - r["p"])[window], **line_style(name, i))
+            ax_v.plot(t[window], 1e3 * (r["v"] - r["v_ref"])[window], **line_style(name, i))
+        for ax in (ax_e, ax_v):
+            ax.axhline(0.0, **REFERENCE)
+        ax_e.set_ylabel("Error $p_{ref}-p$ (mm)")
+        ax_v.set_ylabel("Velocity $v$ (mm/s)")
+        ax_v.set_xlabel("Time (s)")
+        _legend(fig, ax_e, ncol=4)
+    return fig
 
 
-# --- time series -----------------------------------------------------------------------
+METRIC_PANELS = (
+    ("settling_time_s", "Settling time (s)", 1.0, "settling_time_s"),
+    ("overshoot_fraction", "Overshoot (%)", 100.0, "overshoot_fraction"),
+    ("ss_rms_error_m", "SS RMS error (mm)", 1e3, "ss_rms_error_m"),
+    ("ss_rms_velocity_m_s", "SS RMS velocity (mm/s)", 1e3, "ss_rms_velocity_m_s"),
+    ("iae_m_s", "IAE (m s)", 1.0, None),
+    ("control_variation_N", "Thrust variation (N)", 1.0, None),
+)
 
-def time_series(runs, cfg, q_target=None, height=900, colors=None):
-    """Linked time series for one run or several.
 
-    runs     : a result dict, or {name: result dict} to compare runs.
-    q_target : target attitude (one quaternion, or one per sample). If given, the top plot
-               is the pointing error in arcsec on a log scale, with the settling band.
-               If not, it is the rotation from the initial attitude in degrees.
+def plot_metrics(metrics, objectives=None, width="double", panels=METRIC_PANELS):
+    """Small multiples, one bar per controller and one panel per metric.
 
-    One run: each plot shows the components (x, y, z or wheels 1-4).
-    Several runs: each plot shows one line per run (vector norm or the largest wheel),
-    and clicking a run in the legend hides it in every plot.
-    colors   : optional {run name: color}, so a run keeps its color when others are
-               added or removed. Runs not in it use RUN_COLORS by position.
+    metrics    : {name: metric dict}
+    objectives : {metric key: objective value}; drawn as a dashed line.
+    A metric that is undefined (for example the settling time of a run that never
+    settles) is shown as a hatched placeholder labelled "n/a".
     """
-    if "t" in runs:
-        runs = {"run": runs}
-    runs = {name: _numpy(r) for name, r in runs.items()}
-    single = len(runs) == 1
-    req = cfg.requirements
-    h_max = float(cfg.wheels.h_max)
-    u_max = 1e3 * float(cfg.wheels.u_max)
-    n_wheels = cfg.wheels.count
-    pointing = q_target is not None
+    names = list(metrics)
+    with ieee_style():
+        cols = 3 if width == "double" else 2
+        rows = -(-len(panels) // cols)
+        fig, axes = figure(rows, cols, width, height=1.5 * rows + 0.2)
+        for ax, (key, label, scale, objective_key) in zip(axes.flat, panels):
+            values = np.array([metrics[n][key] for n in names], dtype=float) * scale
+            top = np.nanmax(values) if np.any(np.isfinite(values)) else 1.0
+            objective = (objectives or {}).get(objective_key)
+            if objective is not None:
+                ax.axhline(objective * scale, **REFERENCE)
+                top = max(top, objective * scale)
+            for i, (name, value) in enumerate(zip(names, values)):
+                s = style(name, i)
+                if np.isfinite(value):
+                    ax.bar(i, value, width=0.62, color=s["color"])
+                    ax.annotate(f"{value:.3g}", (i, value), ha="center", va="bottom",
+                                fontsize=6, xytext=(0, 1), textcoords="offset points")
+                else:
+                    ax.bar(i, top, width=0.62, facecolor="none", edgecolor="0.6",
+                           hatch="////", linewidth=0.5)
+                    ax.annotate("n/a", (i, top / 2), ha="center", va="center", fontsize=6)
+            ax.set_xticks(range(len(names)), [style(n, i)["label"] for i, n in enumerate(names)])
+            ax.set_ylim(0.0, 1.22 * top if top > 0 else 1.0)
+            ax.set_title(label)
+            ax.grid(axis="x", visible=False)
+        for ax in axes.flat[len(panels):]:
+            ax.set_visible(False)
+    return fig
 
-    titles = ("Pointing error [arcsec]" if pointing else "Rotation from start [deg]",
-              "Body rate [deg/s]" if single else "Body rate |ω| [deg/s]",
-              "Wheel momentum [% of h_max]" if single else "Largest wheel momentum [% of h_max]",
-              "Wheel torque [mN·m]" if single else "Largest wheel torque [mN·m]")
-    fig = make_subplots(rows=4, cols=1, shared_xaxes=True, vertical_spacing=0.05,
-                        subplot_titles=titles)
 
-    def add(row, x, y, name, color, dash=None, show=True, group=None):
-        stride = max(1, len(x) // MAX_POINTS)
-        fig.add_trace(go.Scatter(
-            x=x[::stride], y=y[::stride], name=name, mode="lines",
-            line=dict(color=color, width=1.6, dash=dash),
-            legend="legend" if not single else ("legend" if row == 1 else f"legend{row}"),
-            legendgroup=group or name, showlegend=show), row=row, col=1)
+def plot_computation(benchmarks, width="single"):
+    """Controller update latency (log scale): median as a marker, 5th-95th percentile as
+    a bar, the cold-start update as a hollow marker, and each controller's update
+    interval (its real-time deadline) as a horizontal tick.
 
-    for n, (name, r) in enumerate(runs.items()):
-        t = r["t"]
-        color = (colors or {}).get(name, RUN_COLORS[n % len(RUN_COLORS)])
-        ref = r["q"][0] if q_target is None else q_target
-        angle = attitude_angle(r["q"], ref)
-        error = np.degrees(angle) * 3600.0 if pointing else np.degrees(angle)
-        w = np.degrees(r["w"])
-        h_pct = 100.0 * r["h"] / h_max
-        u = 1e3 * r["u"]
+    benchmarks : {name: dict from benchmarking.benchmark_controller}
+    """
+    with ieee_style():
+        fig, axes = figure(1, 1, width, height=2.3)
+        ax = axes[0, 0]
+        for i, (name, b) in enumerate(benchmarks.items()):
+            s = style(name, i)
+            lat = 1e3 * np.asarray(b["latencies_s"])
+            lo, med, hi = np.percentile(lat, [5, 50, 95])
+            ax.plot([i, i], [lo, hi], color=s["color"], linewidth=3, solid_capstyle="round")
+            ax.plot(i, med, marker=s["marker"], color="white", markeredgecolor=s["color"],
+                    markersize=5, label="Median, 5-95 %" if i == 0 else None)
+            ax.plot(i + 0.22, 1e3 * b["cold_update_s"], marker="o", markerfacecolor="none",
+                    markeredgecolor="0.3", markersize=4, linestyle="none",
+                    label="Cold-start update" if i == 0 else None)
+            ax.plot([i - 0.3, i + 0.3], [1e3 * b["warm"]["update_interval_s"]] * 2,
+                    label="Update interval $T_c$" if i == 0 else None, **REFERENCE)
+        ax.set_yscale("log")
+        ax.set_xticks(range(len(benchmarks)),
+                      [style(n, i)["label"] for i, n in enumerate(benchmarks)])
+        ax.set_ylabel("Update latency (ms)")
+        ax.grid(axis="x", visible=False)
+        fig.legend(loc="outside upper center", ncol=2, fontsize=6)
+    return fig
 
-        if single:
-            add(1, t, error, "error" if pointing else "angle", "black")
-            for i in range(3):
-                add(2, t, w[:, i], f"ω{'xyz'[i]}", AXIS_COLORS[i])
-            add(2, t, np.linalg.norm(w, axis=1), "|ω|", "black", dash="dot")
-            for i in range(n_wheels):
-                add(3, t, h_pct[:, i], f"wheel {i + 1}", WHEEL_COLORS[i % 4])
-                add(4, t, u[:, i], f"wheel {i + 1}", WHEEL_COLORS[i % 4],
-                    show=False, group=f"wheel {i + 1}")
+
+# --- generic figures for later experiments ----------------------------------------------------
+
+def plot_heatmap(x, y, Z, xlabel, ylabel, zlabel, width="single", log_x=False, log_y=False,
+                 diverging=False, mask=None, ax=None):
+    """Z[i, j] at (y[i], x[j]): e.g. a metric over disturbance amplitude and frequency, or
+    an actuator feasibility map. `mask` (bool, same shape) hatches infeasible cells.
+    Sequential data use one hue; `diverging=True` uses two hues around zero."""
+    with ieee_style():
+        fig = None
+        if ax is None:
+            fig, axes = figure(1, 1, width, height=2.6)
+            ax = axes[0, 0]
+        Z = np.asarray(Z, dtype=float)
+        if diverging:
+            limit = np.nanmax(np.abs(Z))
+            mesh = ax.pcolormesh(x, y, Z, cmap="RdBu_r", vmin=-limit, vmax=limit, shading="nearest")
         else:
-            add(1, t, error, name, color)
-            add(2, t, np.linalg.norm(w, axis=1), name, color, show=False)
-            add(3, t, np.abs(h_pct).max(axis=1), name, color, show=False)
-            add(4, t, np.abs(u).max(axis=1), name, color, show=False)
+            mesh = ax.pcolormesh(x, y, Z, cmap="Blues", shading="nearest")
+        if mask is not None:
+            ax.contourf(x, y, np.asarray(mask, dtype=float), levels=[0.5, 1.5], colors="none",
+                        hatches=["////"])
+        ax.set_xscale("log" if log_x else "linear")
+        ax.set_yscale("log" if log_y else "linear")
+        ax.set_xlabel(xlabel)
+        ax.set_ylabel(ylabel)
+        ax.grid(False)
+        ax.figure.colorbar(mesh, ax=ax, label=zlabel)
+    return fig or ax.figure
 
-    def limit(row, y, text, style=LIMIT, both_signs=single):
-        fig.add_hline(y=y, row=row, col=1, line=style, annotation_text=text,
-                      annotation_position="top left", annotation_font_size=10)
-        if both_signs:
-            fig.add_hline(y=-y, row=row, col=1, line=style)
 
-    if pointing and "settle_band_arcsec" in req:
-        limit(1, req["settle_band_arcsec"], "settling band", both_signs=False)
-    if pointing and "pointing_error_arcsec_rms" in req:
-        limit(1, req["pointing_error_arcsec_rms"], "RMS requirement", WARNING, both_signs=False)
-    if "max_slew_rate_deg_s" in req:
-        limit(2, req["max_slew_rate_deg_s"], "slew rate limit")
-    limit(3, 100.0, "h_max")
-    if "wheel_momentum_warning_frac" in req:
-        limit(3, 100.0 * req["wheel_momentum_warning_frac"], "warning", WARNING)
-    limit(4, u_max, "u_max")
+def plot_sensitivity(x, series, xlabel, ylabel, width="single", log_x=False, log_y=False,
+                     band=(5.0, 95.0)):
+    """A metric against a swept parameter, one curve per controller.
 
-    if pointing:
-        fig.update_yaxes(type="log", row=1, col=1)
-        # Log-axis annotations use log10 coordinates; shape positions use data values.
-        # Keeping a threshold label at y=60 would otherwise stretch the axis to 1e60.
-        for annotation in fig.layout.annotations:
-            if annotation.yref == "y" and annotation.y is not None:
-                annotation.y = float(np.log10(annotation.y))
-    fig.update_xaxes(title_text="Time [s]", row=4, col=1)
-
-    # One legend per plot for a single run; one shared legend for several runs.
-    legends = {}
-    for row in range(1, 5 if single else 2):
-        top = fig.layout[f"yaxis{'' if row == 1 else row}"].domain[1]
-        legends["legend" if row == 1 else f"legend{row}"] = dict(
-            x=1.01, y=top, xanchor="left", yanchor="top", tracegroupgap=2, font_size=11)
-    fig.update_layout(height=height, template="plotly_white", hovermode="x unified",
-                      margin=dict(l=60, r=20, t=40, b=40), uirevision="keep", **legends)
+    series : {name: array}. A 1D array (len(x),) is one curve. A 2D array
+             (len(x), runs) is a Monte Carlo set: the curve is the median and the shaded
+             band the `band` percentiles. Use for noise, plant-uncertainty, horizon and
+             sample-count sweeps.
+    """
+    with ieee_style():
+        fig, axes = figure(1, 1, width, height=2.3)
+        ax = axes[0, 0]
+        for i, (name, values) in enumerate(series.items()):
+            values = np.asarray(values, dtype=float)
+            s = style(name, i)
+            if values.ndim == 2:
+                lo, hi = np.nanpercentile(values, band, axis=1)
+                ax.fill_between(x, lo, hi, color=s["color"], alpha=0.18, linewidth=0)
+                values = np.nanmedian(values, axis=1)
+            ax.plot(x, values, markersize=3, **s)
+        ax.set_xscale("log" if log_x else "linear")
+        ax.set_yscale("log" if log_y else "linear")
+        ax.set_xlabel(xlabel)
+        ax.set_ylabel(ylabel)
+        _legend(fig, ax, ncol=4)
     return fig
 
 
-# --- 3D animation ----------------------------------------------------------------------
-
-def _box(size):
-    """Vertices, triangles and edge polyline of a box centered at the origin."""
-    half = np.asarray(size, dtype=float) / 2.0
-    V = np.array([[sx, sy, sz] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]) * half
-    quads = [(0, 1, 3, 2), (4, 5, 7, 6), (0, 1, 5, 4), (2, 3, 7, 6), (0, 2, 6, 4), (1, 3, 7, 5)]
-    tri = np.array([t for a, b, c, d in quads for t in ((a, b, c), (a, c, d))])
-    edges = [(i, j) for i in range(8) for j in range(i + 1, 8) if bin(i ^ j).count("1") == 1]
-    E = np.concatenate([np.vstack([V[i], V[j], [np.nan] * 3]) for i, j in edges])
-    return V, tri, E
-
-
-def _cylinder(center, axis, radius, thickness, n=20):
-    """Vertices and triangles of a closed cylinder (a wheel)."""
-    axis = np.asarray(axis, dtype=float) / np.linalg.norm(axis)
-    e1 = np.cross(axis, [1.0, 0.0, 0.0] if abs(axis[0]) < 0.9 else [0.0, 1.0, 0.0])
-    e1 /= np.linalg.norm(e1)
-    e2 = np.cross(axis, e1)
-    a = 2 * np.pi * np.arange(n) / n
-    ring = radius * (np.outer(np.cos(a), e1) + np.outer(np.sin(a), e2))
-    bottom = center - 0.5 * thickness * axis
-    top = center + 0.5 * thickness * axis
-    V = np.vstack([bottom + ring, top + ring, bottom, top])
-    k = np.arange(n)
-    k1 = (k + 1) % n
-    cb, ct = 2 * n, 2 * n + 1
-    tri = np.vstack([np.column_stack([k, k1, n + k]),
-                     np.column_stack([n + k, k1, n + k1]),
-                     np.column_stack([np.full(n, cb), k1, k]),
-                     np.column_stack([np.full(n, ct), n + k, n + k1])])
-    return V, tri
-
-
-def _xyz(P):
-    P = np.asarray(P, dtype=np.float32)
-    return dict(x=P[:, 0], y=P[:, 1], z=P[:, 2])
-
-
-def attitude_animation(res, cfg, q_target=None, max_frames=600, height=700):
-    """3D animation of the body in the inertial frame.
-
-    Shows the body box, the body axes (x red, y green, z blue), the four wheels colored by
-    stored momentum (h / h_max, blue negative, red positive) and a trail of the body z axis.
-    If q_target is given (one quaternion), the target body axes are drawn as dotted lines.
-
-    Playback speed and frame rate come from cfg.visualization. Long runs are shown with at
-    most max_frames frames, each held longer, so the playback speed stays the same.
-    """
-    r = _numpy(res)
-    v = cfg.visualization
-    t, q, h = r["t"], r["q"], r["h"]
-    fps = float(v.get("fps", 30))
-    speed = float(v.get("playback_speed", 1.0))
-    L = float(v.get("axis_length_m", 0.25))
-    h_max = float(cfg.wheels.h_max)
-    A = np.asarray(cfg.wheels.A)
-
-    # Frame samples: one per 1/fps s of playback, at most max_frames, always the last one.
-    dt = float(t[1] - t[0]) if len(t) > 1 else 1.0
-    stride = max(1, int(round(speed / fps / dt)), int(np.ceil((len(t) - 1) / max_frames)))
-    idx = np.arange(0, len(t), stride)
-    if idx[-1] != len(t) - 1:
-        idx = np.append(idx, len(t) - 1)
-    frame_ms = 1000.0 * stride * dt / speed
-
-    # Geometry in the body frame.
-    box_V, box_tri, box_E = _box(v.get("body_size_m", (0.1, 0.2, 0.3)))
-    wheel_V, wheel_tri, wheel_of_vertex = [], [], []
-    center = np.asarray(v.get("wheel_cluster_center_m", (0.0, 0.0, 0.0)), dtype=float)
-    for i in range(A.shape[1]):
-        Vi, Ti = _cylinder(center + float(v.get("wheel_offset_m", 0.03)) * A[:, i], A[:, i],
-                           float(v.get("wheel_radius_m", 0.02)),
-                           float(v.get("wheel_thickness_m", 0.01)))
-        wheel_tri.append(Ti + sum(len(x) for x in wheel_V))
-        wheel_V.append(Vi)
-        wheel_of_vertex.append(np.full(len(Vi), i))
-    wheel_V, wheel_tri = np.vstack(wheel_V), np.vstack(wheel_tri)
-    wheel_of_vertex = np.concatenate(wheel_of_vertex)
-
-    R = rotation_matrices(q[idx])                                  # (F, 3, 3)
-    angle = np.degrees(attitude_angle(q[idx], q[0] if q_target is None else q_target))
-    rate = np.degrees(np.linalg.norm(r["w"][idx], axis=1))
-    h_frac = h[idx] / h_max                                        # (F, N)
-    z_tip = L * R[:, :, 2]                                         # (F, 3)
-    trail_frames = max(1, int(round(float(v.get("trail_length_s", 10.0)) / (stride * dt))))
-    angle_name = "error" if q_target is not None else "rotation"
-
-    def moving(f):
-        """Traces that change from frame to frame, in a fixed order."""
-        Rf = R[f]
-        tips = L * Rf.T                                            # rows: body axes
-        traces = [
-            go.Mesh3d(**_xyz(box_V @ Rf.T)),
-            go.Scatter3d(**_xyz(box_E @ Rf.T)),
-            *[go.Scatter3d(**_xyz(np.vstack([np.zeros(3), tips[i]]))) for i in range(3)],
-            go.Mesh3d(**_xyz(wheel_V @ Rf.T),
-                      intensity=h_frac[f, wheel_of_vertex].astype(np.float32)),
-            go.Scatter3d(**_xyz(z_tip[max(0, f - trail_frames):f + 1])),
-            go.Bar(y=(100 * h_frac[f]).astype(np.float32),
-                   marker=dict(color=h_frac[f].astype(np.float32))),
-        ]
-        return traces
-
-    def title(f):
-        return (f"t = {t[idx[f]]:7.2f} s    {angle_name} {angle[f]:7.3f}°    "
-                f"|ω| {rate[f]:.3f}°/s    largest |h| {100 * np.abs(h_frac[f]).max():.0f}% of h_max")
-
-    # Initial traces with their styles; frames only update coordinates and colors.
-    first = moving(0)
-    first[0].update(i=box_tri[:, 0], j=box_tri[:, 1], k=box_tri[:, 2], color="lightgray",
-                    opacity=0.08, flatshading=True, hoverinfo="skip", name="body")
-    first[1].update(mode="lines", line=dict(color="#444", width=3), hoverinfo="skip",
-                    name="body edges")
-    for i in range(3):
-        first[2 + i].update(mode="lines+text", text=["", f"{'xyz'[i]}<sub>b</sub>"],
-                            textfont=dict(color=AXIS_COLORS[i], size=14),
-                            line=dict(color=AXIS_COLORS[i], width=7), hoverinfo="skip",
-                            name=f"body {'xyz'[i]}")
-    first[5].update(i=wheel_tri[:, 0], j=wheel_tri[:, 1], k=wheel_tri[:, 2],
-                    intensitymode="vertex", colorscale=MOMENTUM_COLORS, cmin=-1.0, cmax=1.0,
-                    showscale=False, flatshading=True, hoverinfo="skip", name="wheels")
-    first[6].update(mode="lines", line=dict(color=AXIS_COLORS[2], width=3),
-                    opacity=0.6, hoverinfo="skip", name="z trail")
-    wheel_names = [str(i + 1) for i in range(A.shape[1])]
-    first[7].update(x=wheel_names, marker=dict(colorscale=MOMENTUM_COLORS, cmin=-1.0, cmax=1.0,
-                                               line=dict(color="#444", width=1)),
-                    hovertemplate="wheel %{x}: %{y:.1f}% of h_max<extra></extra>", name="wheels")
-
-    static = []
-    for i in range(3):                                            # inertial axes
-        e = np.zeros(3)
-        e[i] = 1.2 * L
-        static.append(go.Scatter3d(**_xyz(np.vstack([np.zeros(3), e])), mode="lines+text",
-                                   text=["", f"{'XYZ'[i]}<sub>I</sub>"],
-                                   line=dict(color="#999", width=2, dash="dash"),
-                                   textfont=dict(color="#777"), hoverinfo="skip",
-                                   name=f"inertial {'XYZ'[i]}"))
-    if q_target is not None:                                      # target body axes
-        Rt = np.asarray(quat.rotation_matrix(jnp.asarray(q_target)))
-        for i in range(3):
-            static.append(go.Scatter3d(**_xyz(np.vstack([np.zeros(3), L * Rt[:, i]])),
-                                       mode="lines", hoverinfo="skip",
-                                       line=dict(color=AXIS_COLORS[i], width=3, dash="dot"),
-                                       name=f"target {'xyz'[i]}"))
-
-    moving_ids = list(range(len(first)))
-    frames = [go.Frame(name=str(f), data=moving(f), traces=moving_ids,
-                       layout=dict(title_text=title(f))) for f in range(len(idx))]
-
-    extent = 1.15 * max(L * 1.2, np.linalg.norm(box_V, axis=1).max(),
-                        np.linalg.norm(wheel_V, axis=1).max())
-    axis = dict(range=[-extent, extent], autorange=False, showbackground=False,
-                zerolinecolor="#ddd", gridcolor="#eee")
-    play = dict(frame=dict(duration=frame_ms, redraw=True), fromcurrent=True,
-                transition=dict(duration=0), mode="immediate")
-    jump = dict(frame=dict(duration=0, redraw=True), transition=dict(duration=0),
-                mode="immediate")
-    label_every = max(1, len(idx) // 12)
-
-    fig = make_subplots(rows=1, cols=2, column_widths=[0.8, 0.2], horizontal_spacing=0.06,
-                        specs=[[{"type": "scene"}, {"type": "xy"}]])
-    for trace in first + static:
-        fig.add_trace(trace, row=1, col=2 if isinstance(trace, go.Bar) else 1)
-    fig.frames = frames
-    warn = cfg.requirements.get("wheel_momentum_warning_frac")
-    for y, style in [(100, LIMIT), (-100, LIMIT)] + ([(100 * warn, WARNING), (-100 * warn, WARNING)]
-                                                     if warn else []):
-        # add_hline does not work in a figure that also has a 3D scene.
-        fig.add_shape(type="line", xref="x domain", x0=0, x1=1, yref="y", y0=y, y1=y,
-                      line=style)
-    fig.update_yaxes(range=[-110, 110], title_text="wheel momentum [% of h_max]",
-                     zeroline=True, zerolinecolor="#888", row=1, col=2)
-    fig.update_xaxes(title_text="wheel", type="category", row=1, col=2)
-    fig.update_layout(
-        title=dict(text=title(0), font=dict(family="monospace", size=13)),
-        height=height, template="plotly_white", showlegend=False,
-        margin=dict(l=0, r=0, t=40, b=0),
-        scene=dict(xaxis=dict(title="X_I [m]", **axis), yaxis=dict(title="Y_I [m]", **axis),
-                   zaxis=dict(title="Z_I [m]", **axis), aspectmode="cube",
-                   camera=dict(eye=dict(x=1.4, y=1.1, z=0.8))),
-        updatemenus=[dict(type="buttons", direction="left", x=0.0, y=0.0, xanchor="left",
-                          yanchor="top", pad=dict(t=10, r=10), showactive=False,
-                          buttons=[dict(label="▶ Play", method="animate", args=[None, play]),
-                                   dict(label="❚❚ Pause", method="animate",
-                                        args=[[None], dict(jump, frame=dict(duration=0,
-                                                                            redraw=False))])])],
-        sliders=[dict(active=0, x=0.16, y=0.0, len=0.6, xanchor="left", yanchor="top",
-                      pad=dict(t=10), ticklen=0, minorticklen=0, font=dict(size=10),
-                      currentvalue=dict(prefix="t = ", suffix=" s", xanchor="right"),
-                      steps=[dict(method="animate", args=[[str(f)], jump],
-                                  label=f"{t[k]:.1f}" if f % label_every == 0 else "")
-                             for f, k in enumerate(idx)])],
-    )
+def plot_tradeoff(points, xlabel, ylabel, width="single", log_x=True, log_y=False):
+    """Scatter of one quantity against another, e.g. update latency against tracking
+    error. points : {name: (x, y)} or {name: (x array, y array)}; each controller is
+    labelled directly."""
+    with ieee_style():
+        fig, axes = figure(1, 1, width, height=2.3)
+        ax = axes[0, 0]
+        for i, (name, (px, py)) in enumerate(points.items()):
+            s = style(name, i)
+            px, py = np.atleast_1d(px), np.atleast_1d(py)
+            ax.plot(px, py, linestyle="none", marker=s["marker"], color=s["color"], markersize=5)
+            ax.annotate(s["label"], (px[-1], py[-1]), xytext=(4, 3), textcoords="offset points",
+                        fontsize=7)
+        ax.set_xscale("log" if log_x else "linear")
+        ax.set_yscale("log" if log_y else "linear")
+        ax.set_xlabel(xlabel)
+        ax.set_ylabel(ylabel)
     return fig
 
 
-# --- 1D thruster -----------------------------------------------------------------------
-
-def thruster_time_series(runs, x_ref=None, height=700):
-    """Position x(t), velocity v(t) and duty cycle D(t) of one thruster run or several.
-
-    runs  : a result dict from thruster1d.run_thruster, or {name: result dict}.
-    x_ref : setpoint drawn on the position plot, if given.
-    """
-    if "t" in runs:
-        runs = {"run": runs}
-    runs = {name: _numpy(r) for name, r in runs.items()}
-    fig = make_subplots(rows=3, cols=1, shared_xaxes=True, vertical_spacing=0.06,
-                        subplot_titles=("Position x [m]", "Velocity v [m/s]",
-                                        "Duty cycle D"))
-    for n, (name, r) in enumerate(runs.items()):
-        color = RUN_COLORS[n % len(RUN_COLORS)]
-        stride = max(1, len(r["t"]) // MAX_POINTS)
-        for row, key in enumerate(("x", "v", "D"), start=1):
-            fig.add_trace(go.Scatter(
-                x=r["t"][::stride], y=r[key][::stride], name=name, mode="lines",
-                line=dict(color=color, width=1.6, shape="hv" if key == "D" else None),
-                legendgroup=name, showlegend=row == 1), row=row, col=1)
-    if x_ref is not None:
-        fig.add_hline(y=float(x_ref), row=1, col=1, line=LIMIT, annotation_text="x_ref",
-                      annotation_position="top left", annotation_font_size=10)
-    for y in (0.0, 1.0):
-        fig.add_hline(y=y, row=3, col=1, line=LIMIT)
-    fig.update_yaxes(range=[-0.05, 1.05], row=3, col=1)
-    fig.update_xaxes(title_text="Time [s]", row=3, col=1)
-    fig.update_layout(height=height, template="plotly_white", hovermode="x unified",
-                      margin=dict(l=60, r=20, t=40, b=40))
+def plot_distribution(samples, ylabel, width="single", log_y=False):
+    """Box plots of a metric over repeated runs (Monte Carlo, seeds), one per controller.
+    samples : {name: 1D array}. Individual runs are drawn as small points."""
+    with ieee_style():
+        fig, axes = figure(1, 1, width, height=2.3)
+        ax = axes[0, 0]
+        rng = np.random.default_rng(0)
+        for i, (name, values) in enumerate(samples.items()):
+            values = np.asarray(values, dtype=float)
+            values = values[np.isfinite(values)]
+            s = style(name, i)
+            ax.boxplot(values, positions=[i], widths=0.5, showfliers=False,
+                       medianprops=dict(color=s["color"], linewidth=1.4),
+                       boxprops=dict(color=s["color"]), whiskerprops=dict(color=s["color"]),
+                       capprops=dict(color=s["color"]))
+            ax.plot(i + rng.uniform(-0.15, 0.15, values.size), values, linestyle="none",
+                    marker=".", color=s["color"], markersize=2.5, alpha=0.6)
+        ax.set_xticks(range(len(samples)), [style(n, i)["label"] for i, n in enumerate(samples)])
+        ax.set_yscale("log" if log_y else "linear")
+        ax.set_ylabel(ylabel)
+        ax.grid(axis="x", visible=False)
     return fig

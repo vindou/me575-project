@@ -1,138 +1,150 @@
-"""1D thruster plant: a point mass pushed by a one-directional, throttled thruster.
+"""1D translational plant: a point mass pushed by a one-directional, throttled thruster.
 
-State x = [position (m), velocity (m/s)]. Equations:
-    m * x_ddot = F_avg + F_d
-    D     = sat(F_cmd / F_max, 0, 1)      duty cycle, one direction only
-    F_avg = D * F_max                     continuous throttle (not an on/off switch)
+State x = [p (m), v (m/s)]. Equations of motion:
 
-The command is the requested force F_cmd (N); the plant applies the [0, F_max] limit, as
-dynamics.limit_wheel_torque does for the wheels. The thruster cannot push in -x, so the
-plant cannot brake: only a negative F_d slows it down. In the full system the reaction
-wheels point the thruster.
+    p_dot = v
+    m v_dot = F_applied + F_d
+    D         = clip(u / F_max, 0, 1)          duty cycle; the thruster cannot pull
+    F_applied = effectiveness * D * F_max      continuous averaged thrust (no PWM switching)
 
-All functions are pure JAX and work under jax.jit, jax.grad and jax.vmap.
+u is the requested force (N). The plant applies the limit itself, independently of the
+controller. `effectiveness` (1 nominally) is a commanded-to-applied thrust gain: it scales
+the delivered force without moving the saturation point of the command, whereas F_max
+moves the saturation point. See docs/physical_model.md.
+
+The same PlantParams class describes the true plant (given to the simulator) and the
+nominal model (given to the controllers); they are separate objects.
+
+All functions are pure JAX and work under jax.jit, jax.grad and jax.vmap. The functions
+in the "analysis" section are closed-form results used by the documentation, the tests
+and the tuning reference scales; no controller calls them.
 """
+import math
 from dataclasses import dataclass
 
 import jax
 import jax.numpy as jnp
 
-from .sim import simulate_plant
-
 
 @jax.tree_util.register_dataclass
 @dataclass(frozen=True)
-class ThrusterParams:
-    mass: jax.Array      # kg
-    F_max: jax.Array     # N, thrust at duty cycle D = 1
+class PlantParams:
+    mass: jax.Array            # kg
+    F_max: jax.Array           # N, thrust command at which the duty cycle reaches 1
+    effectiveness: jax.Array   # -, applied thrust / commanded thrust inside the limits
 
 
-def limit_force(F_cmd, params):
-    """Applied thrust F_avg = D * F_max with D = sat(F_cmd / F_max, 0, 1)."""
-    return jnp.clip(F_cmd, 0.0, params.F_max)
+def make_plant(mass_kg, F_max_N, effectiveness=1.0):
+    """Checked PlantParams from Python numbers."""
+    values = {"mass_kg": mass_kg, "F_max_N": F_max_N, "effectiveness": effectiveness}
+    for name, value in values.items():
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"{name} must be a number")
+        if not math.isfinite(value):
+            raise ValueError(f"{name} must be finite")
+        if not value > 0.0:
+            raise ValueError(f"{name} must be positive")
+    return PlantParams(jnp.asarray(float(mass_kg)), jnp.asarray(float(F_max_N)),
+                       jnp.asarray(float(effectiveness)))
 
 
-def duty_cycle(F_cmd, params):
-    return limit_force(F_cmd, params) / params.F_max
+def plant_to_dict(plant):
+    return {"mass_kg": float(plant.mass), "F_max_N": float(plant.F_max),
+            "effectiveness": float(plant.effectiveness)}
 
 
-def state_derivative(x, F_cmd, F_ext, params):
-    F = limit_force(F_cmd, params)
-    return jnp.stack([x[1], (F + F_ext) / params.mass])
+def duty_cycle(u_cmd, plant):
+    """D = clip(u / F_max, 0, 1)."""
+    return jnp.clip(u_cmd / plant.F_max, 0.0, 1.0)
 
 
-def rk4_step_with_force(x, F_cmd, F_ext, dt, params):
-    """One fixed step. The command and the external force stay constant in the step.
+def applied_force(u_cmd, plant):
+    """F_applied = effectiveness * D * F_max."""
+    return plant.effectiveness * duty_cycle(u_cmd, plant) * plant.F_max
 
-    Returns (x_next, F_applied). The limit does not depend on the state, so the applied
-    thrust is the limited command for the whole step.
+
+def state_derivative(x, u_cmd, F_ext, plant):
+    return jnp.stack([x[1], (applied_force(u_cmd, plant) + F_ext) / plant.mass])
+
+
+def rk4_step(x, u_cmd, F_ext, dt, plant):
+    """One fixed step with the command and the external force held constant.
+
+    For constant forces the motion is a quadratic in time, which RK4 integrates exactly
+    (to rounding). The general integrator is kept so that a state-dependent force added
+    later to state_derivative is still integrated correctly.
     """
-    k1 = state_derivative(x, F_cmd, F_ext, params)
-    k2 = state_derivative(x + 0.5 * dt * k1, F_cmd, F_ext, params)
-    k3 = state_derivative(x + 0.5 * dt * k2, F_cmd, F_ext, params)
-    k4 = state_derivative(x + dt * k3, F_cmd, F_ext, params)
-    x_next = x + dt * (k1 + 2.0 * k2 + 2.0 * k3 + k4) / 6.0
-    return x_next, limit_force(F_cmd, params)
+    k1 = state_derivative(x, u_cmd, F_ext, plant)
+    k2 = state_derivative(x + 0.5 * dt * k1, u_cmd, F_ext, plant)
+    k3 = state_derivative(x + 0.5 * dt * k2, u_cmd, F_ext, plant)
+    k4 = state_derivative(x + dt * k3, u_cmd, F_ext, plant)
+    return x + dt * (k1 + 2.0 * k2 + 2.0 * k3 + k4) / 6.0
 
 
-def rk4_step(x, F_cmd, F_ext, dt, params):
-    return rk4_step_with_force(x, F_cmd, F_ext, dt, params)[0]
+# --- linear model (used by controller synthesis and prediction) -----------------------------
+
+def continuous_matrices(mass):
+    """x_dot = A x + B u for the unconstrained double integrator."""
+    A = jnp.array([[0.0, 1.0], [0.0, 0.0]])
+    B = jnp.stack([jnp.zeros_like(jnp.asarray(mass, dtype=float)), 1.0 / mass])[:, None]
+    return A, B
 
 
-class DisturbanceProfile:
-    """External force F_d(t): a constant plus piecewise-constant segments [t_start, t_end).
+def zoh_matrices(mass, T):
+    """Exact zero-order-hold discretization: x[k+1] = Ad x[k] + Bd u[k] for hold time T."""
+    Ad = jnp.array([[1.0, T], [0.0, 1.0]])
+    Bd = jnp.stack([T**2 / (2.0 * mass), T / mass])[:, None]
+    return Ad, Bd
 
-    Equal and hashable by value (like sim.OpenLoopCommand), so run() reuses the compiled
-    code for the same profile. Evaluated at the start of each step and held for the step.
+
+def zoh_step(x, force, mass, T):
+    """Exact motion of the point mass over T under a constant total force."""
+    a = force / mass
+    return jnp.stack([x[0] + T * x[1] + 0.5 * T**2 * a, x[1] + T * a])
+
+
+# --- analysis: equilibrium and feasibility (plain floats) -----------------------------------
+
+def equilibrium(plant, F_d):
+    """Stationary hold against a constant external force F_d.
+
+    Returns a dict: F_eq = -F_d (applied thrust at rest), the command u_eq that produces
+    it, the duty cycle, `feasible` (0 <= F_eq <= effectiveness * F_max) and `interior`
+    (strict inequalities: net acceleration is available in both directions).
     """
-
-    def __init__(self, F_const, segments=()):
-        self.F_const = float(F_const)
-        self.segments = tuple((float(a), float(b), float(F)) for a, b, F in segments)
-
-    def _key(self):
-        return (self.F_const, self.segments)
-
-    def __hash__(self):
-        return hash(self._key())
-
-    def __eq__(self, other):
-        return isinstance(other, DisturbanceProfile) and self._key() == other._key()
-
-    def __repr__(self):
-        return f"DisturbanceProfile(F_const={self.F_const}, segments={self.segments})"
-
-    def __call__(self, t, x):
-        F = jnp.asarray(self.F_const, dtype=jnp.result_type(float))
-        if self.segments:
-            t_start = jnp.array([s[0] for s in self.segments])
-            t_end = jnp.array([s[1] for s in self.segments])
-            F_seg = jnp.array([s[2] for s in self.segments])
-            active = (t_start <= t) & (t < t_end)
-            F = F + active.astype(F.dtype) @ F_seg
-        return F
+    F_cap = float(plant.effectiveness) * float(plant.F_max)
+    F_eq = -float(F_d)
+    return {"F_eq_N": F_eq, "u_eq_N": F_eq / float(plant.effectiveness),
+            "duty_eq": F_eq / F_cap, "feasible": 0.0 <= F_eq <= F_cap,
+            "interior": 0.0 < F_eq < F_cap}
 
 
-def zero_force_command(t, x):
-    return jnp.asarray(0.0)
+def acceleration_authority(plant, F_d):
+    """Net acceleration at full thrust (a_fwd) and at zero thrust (a_brake, as a positive
+    deceleration when F_d < 0), and their ratio."""
+    m = float(plant.mass)
+    a_fwd = (float(plant.effectiveness) * float(plant.F_max) + float(F_d)) / m
+    a_brake = -float(F_d) / m
+    return {"a_forward_m_s2": a_fwd, "a_brake_m_s2": a_brake,
+            "asymmetry": a_fwd / a_brake if a_brake > 0.0 else math.inf}
 
 
-def simulate_thruster(params, x0, dt, steps, command, external_force):
-    """Propagate x0 = [position, velocity] through `steps` RK4 steps of size dt.
+def stopping_distance(v, plant, F_d):
+    """Distance travelled before stopping from speed v > 0 with zero thrust: v^2 / (2 a_brake).
+    Infinite when F_d >= 0 (nothing brakes the mass)."""
+    a_brake = acceleration_authority(plant, F_d)["a_brake_m_s2"]
+    return v**2 / (2.0 * a_brake) if a_brake > 0.0 else math.inf
 
-    command(t, x) -> requested force F_cmd (N), or a stateful command (see
-        sim.simulate_plant). external_force(t, x) -> F_d (N). Both are evaluated at the
-        start of each step and held for the step.
 
-    Returns a dict of arrays, one row per time t[k]: t, x, v, F_cmd, F (applied thrust),
-    D (duty cycle), F_d. F[k] and F_d[k] act over [t[k], t[k+1]]; the last row is the
-    command at the final state.
+def minimum_time_maneuver(distance, plant, F_d):
+    """Rest-to-rest time-optimal move over `distance` > 0: full thrust, then coast.
+
+    Returns the switch time, total time and peak speed. Requires an interior equilibrium.
     """
-    def step(tk, xk, F_cmd):
-        return rk4_step_with_force(xk, F_cmd, external_force(tk, xk), dt, params)
-
-    def limit(tk, xk, F_cmd):
-        return limit_force(F_cmd, params)
-
-    def observe(tk, xk):
-        return {"F_d": jnp.asarray(external_force(tk, xk), dtype=xk.dtype)}
-
-    t, X, F_cmd, F, obs = simulate_plant(step, limit, observe, x0, dt, steps, command)
-    return {"t": t, "x": X[:, 0], "v": X[:, 1], "F_cmd": F_cmd, "F": F,
-            "D": F / params.F_max, "F_d": obs["F_d"]}
-
-
-_simulate_thruster_jit = jax.jit(simulate_thruster,
-                                 static_argnames=("dt", "steps", "command", "external_force"))
-
-
-def run_thruster(cfg, command=None, external_force=None):
-    """Run one thruster simulation from a ThrusterConfig, compiled with jax.jit.
-
-    command: default zero thrust (coast). external_force: default cfg.disturbance.
-    """
-    command = command or zero_force_command
-    external_force = external_force or cfg.disturbance
-    return _simulate_thruster_jit(cfg.params, cfg.sim.x0, dt=cfg.sim.dt,
-                                  steps=cfg.sim.steps, command=command,
-                                  external_force=external_force)
+    a = acceleration_authority(plant, F_d)
+    a_f, a_b = a["a_forward_m_s2"], a["a_brake_m_s2"]
+    if not (a_f > 0.0 and a_b > 0.0):
+        raise ValueError("a rest-to-rest move needs -F_max < F_d < 0")
+    v_peak = math.sqrt(2.0 * distance / (1.0 / a_f + 1.0 / a_b))
+    return {"t_switch_s": v_peak / a_f, "t_total_s": v_peak / a_f + v_peak / a_b,
+            "v_peak_m_s": v_peak}
