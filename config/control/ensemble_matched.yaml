@@ -1,0 +1,28 @@
+# Controller settings selected by experiments/tune_controllers.py
+# from config/tuning/ensemble_matched.yaml (last update 2026-12-04).
+# These are fixed designs: robustness experiments load this file and do not retune.
+# Search records: results/tuning/. Method: docs/tuning_methodology.md.
+controllers:
+  pid:
+    update_interval_s: 0.5
+    anti_windup: true
+    Kp: 0.3706686847559379
+    Ki: 0.0002539431254093368
+    Kd: 12.795935666696085
+  lqr:
+    update_interval_s: 0.5
+    bryson:
+      force_N: 0.1
+      position_m: 0.006719640128110807
+      velocity_m_s: 0.00020348745236537416
+  mpc:
+    update_interval_s: 0.5
+    first_iterations: 50
+    q_position: 1.0
+    horizon_s: 40.0
+    iterations: 50
+    squash_margin: 0.02
+    q_velocity: 0.02428698264095503
+    r_control: 0.0001212382712954598
+    q_terminal_position: 16.93023779395399
+    q_terminal_velocity: 0.09403516847794388

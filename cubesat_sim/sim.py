@@ -97,18 +97,8 @@ def stream_keys(seeds):
             stream_key(seeds.get("disturbance", 0), "disturbance"))
 
 
-def simulate(scenario, controller, *, controller_state=None, time_warm_run=False):
-    """Run one scenario with one controller and return a SimResult.
-
-    scenario         : config.Scenario; only its TRUE plant, initial state, timing,
-                       disturbance, measurement model and seeds are used here.
-    controller       : controllers.Controller, already built from the nominal model.
-    controller_state : initial internal state; default controller.init_state.
-    time_warm_run    : run a second time to measure the run time without compilation.
-
-    Timing (result.meta["timing"]) covers the whole compiled simulation. It is not a
-    controller latency; see benchmarking.py for that.
-    """
+def _arguments(scenario, controller, controller_state=None):
+    """(traced arguments, static arguments) of rollout for one scenario and controller."""
     hold = hold_steps(controller.interval_s, scenario.dt)
     cstate = controller.init_state if controller_state is None else controller_state
     args = (scenario.true_plant, jnp.asarray(scenario.x0, dtype=float), controller.params,
@@ -116,28 +106,22 @@ def simulate(scenario, controller, *, controller_state=None, time_warm_run=False
             scenario.measurement or meas.identity(), stream_keys(scenario.seeds))
     static = dict(update=controller.update, spec=controller.spec, dt=scenario.dt,
                   steps=scenario.steps, hold=hold)
+    return args, static
 
-    def timed():
-        start = time.perf_counter()
-        out = jax.block_until_ready(_rollout_jit(*args, **static))
-        return out, time.perf_counter() - start
 
-    cache_before = _rollout_jit._cache_size()
-    out, first_s = timed()
-    compiled = _rollout_jit._cache_size() > cache_before
-    warm_s = timed()[1] if time_warm_run else (None if compiled else first_s)
-
-    diag = {f"diag/{k}": np.asarray(v) for k, v in out.pop("diag").items()}
-    arrays = {k: np.asarray(v) for k, v in out.items()}
+def _result(scenario, controller, out, timing):
+    """SimResult from the output of rollout (arrays already on the host)."""
+    diag = {f"diag/{k}": np.asarray(v) for k, v in out["diag"].items()}
+    arrays = {k: np.asarray(v) for k, v in out.items() if k != "diag"}
     ref = scenario.reference
     arrays["p_ref"] = np.full_like(arrays["t"], ref.position)
     arrays["v_ref"] = np.full_like(arrays["t"], ref.velocity)
     arrays.update(diag)
-    n_updates = int(arrays["t_update"].size)
     meta = {
         "scenario": scenario.name,
         "controller": {"name": controller.name, "update_interval_s": controller.interval_s,
-                       "hold_steps": hold, "evaluations": n_updates, "seed": controller.seed,
+                       "hold_steps": hold_steps(controller.interval_s, scenario.dt),
+                       "evaluations": int(arrays["t_update"].size), "seed": controller.seed,
                        "design": controller.design},
         "nominal_plant": plant_model.plant_to_dict(scenario.nominal_plant),
         "true_plant": plant_model.plant_to_dict(scenario.true_plant),
@@ -150,9 +134,90 @@ def simulate(scenario, controller, *, controller_state=None, time_warm_run=False
         "measurement": scenario.raw.get("measurement"),
         "seeds": dict(scenario.seeds),
         "metrics_settings": dict(scenario.metrics),
-        "timing": {"first_call_s": first_s, "first_call_included_compilation": compiled,
-                   "warm_run_s": warm_s,
-                   "note": "wall time of the whole compiled simulation, not a controller "
-                           "update latency"},
+        "timing": timing,
     }
     return SimResult(arrays, meta)
+
+
+def simulate(scenario, controller, *, controller_state=None, time_warm_run=False):
+    """Run one scenario with one controller and return a SimResult.
+
+    scenario         : config.Scenario; only its TRUE plant, initial state, timing,
+                       disturbance, measurement model and seeds are used here.
+    controller       : controllers.Controller, already built from the nominal model.
+    controller_state : initial internal state; default controller.init_state.
+    time_warm_run    : run a second time to measure the run time without compilation.
+
+    Timing (result.meta["timing"]) covers the whole compiled simulation. It is not a
+    controller latency; see benchmarking.py for that.
+    """
+    args, static = _arguments(scenario, controller, controller_state)
+
+    def timed():
+        start = time.perf_counter()
+        out = jax.block_until_ready(_rollout_jit(*args, **static))
+        return out, time.perf_counter() - start
+
+    cache_before = _rollout_jit._cache_size()
+    out, first_s = timed()
+    compiled = _rollout_jit._cache_size() > cache_before
+    warm_s = timed()[1] if time_warm_run else (None if compiled else first_s)
+    timing = {"first_call_s": first_s, "first_call_included_compilation": compiled,
+              "warm_run_s": warm_s,
+              "note": "wall time of the whole compiled simulation, not a controller "
+                      "update latency"}
+    return _result(scenario, controller, out, timing)
+
+
+@jax.jit(static_argnames=("update", "spec", "dt", "steps", "hold"))
+def _rollout_batch_jit(*args, update, spec, dt, steps, hold):
+    return jax.vmap(lambda *a: rollout(*a, update=update, spec=spec, dt=dt, steps=steps,
+                                       hold=hold))(*args)
+
+
+def _structure(args, static):
+    """What must be equal for two runs to share one batched, compiled simulation."""
+    leaves, treedef = jax.tree_util.tree_flatten(args)
+    return (static["update"], static["spec"], static["dt"], static["steps"], static["hold"],
+            treedef, tuple((jnp.shape(x), jnp.result_type(x)) for x in leaves))
+
+
+def simulate_batch(scenarios, controllers, *, batch_size=None):
+    """Run scenarios[i] with controllers[i] for every i; returns the SimResults in order.
+
+    Runs that share the structure of their inputs (controller type and static settings,
+    update interval, step, duration, kinds of disturbance and measurement model) are
+    stacked and simulated together with jax.vmap; values (plant parameters, forces, noise
+    levels, references, initial states, gains, seeds) may differ freely. Runs of
+    different structure are simulated in separate groups. Each run gives the same result
+    as simulate() up to floating-point rounding of the batched arithmetic.
+
+    batch_size : if given, every compiled call simulates exactly this many runs (the last
+                 chunk of a group is filled by repeating its final run), so that one
+                 compilation serves ensembles of any size.
+    """
+    if len(scenarios) != len(controllers):
+        raise ValueError("simulate_batch needs one controller per scenario")
+    prepared = [_arguments(s, c) for s, c in zip(scenarios, controllers)]
+    groups = {}
+    for i, (args, static) in enumerate(prepared):
+        groups.setdefault(_structure(args, static), []).append(i)
+    results = [None] * len(scenarios)
+    for members in groups.values():
+        static = prepared[members[0]][1]
+        size = batch_size or len(members)
+        for start in range(0, len(members), size):
+            chunk = members[start:start + size]
+            padded = chunk + [chunk[-1]] * (size - len(chunk))
+            stacked = jax.tree_util.tree_map(lambda *x: jnp.stack(x),
+                                             *[prepared[i][0] for i in padded])
+            begin = time.perf_counter()
+            out = jax.device_get(_rollout_batch_jit(*stacked, **static))
+            elapsed = time.perf_counter() - begin
+            timing = {"batch_s": elapsed, "batch_runs": len(padded),
+                      "note": "wall time of one batched call (may include compilation), "
+                              "shared by its runs"}
+            for row, i in enumerate(chunk):
+                one = jax.tree_util.tree_map(lambda x: x[row], out)
+                results[i] = _result(scenarios[i], controllers[i], one, timing)
+    return results

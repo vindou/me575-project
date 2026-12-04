@@ -136,15 +136,22 @@ def stopping_distance(v, plant, F_d):
     return v**2 / (2.0 * a_brake) if a_brake > 0.0 else math.inf
 
 
-def minimum_time_maneuver(distance, plant, F_d):
-    """Rest-to-rest time-optimal move over `distance` > 0: full thrust, then coast.
+def minimum_time_maneuver(distance, plant, F_d, v0=0.0):
+    """Time-optimal move over `distance` > 0 from velocity v0 to rest: full thrust, then
+    coast.
 
-    Returns the switch time, total time and peak speed. Requires an interior equilibrium.
+    Returns the switch time, total time and peak speed. Requires an interior equilibrium
+    and an initial velocity from which the mass can still stop within `distance`
+    (v0^2 / (2 a_brake) <= distance); v0 may be negative (moving away).
     """
     a = acceleration_authority(plant, F_d)
     a_f, a_b = a["a_forward_m_s2"], a["a_brake_m_s2"]
     if not (a_f > 0.0 and a_b > 0.0):
-        raise ValueError("a rest-to-rest move needs -F_max < F_d < 0")
-    v_peak = math.sqrt(2.0 * distance / (1.0 / a_f + 1.0 / a_b))
-    return {"t_switch_s": v_peak / a_f, "t_total_s": v_peak / a_f + v_peak / a_b,
+        raise ValueError("a move that ends at rest needs -F_max < F_d < 0")
+    if v0 > 0.0 and v0**2 / (2.0 * a_b) > distance:
+        raise ValueError("the initial velocity is too large to stop within the distance")
+    # (v_peak^2 - v0^2) / (2 a_f) + v_peak^2 / (2 a_b) = distance
+    v_peak = math.sqrt((2.0 * distance + v0**2 / a_f) / (1.0 / a_f + 1.0 / a_b))
+    t_switch = (v_peak - v0) / a_f
+    return {"t_switch_s": t_switch, "t_total_s": t_switch + v_peak / a_b,
             "v_peak_m_s": v_peak}

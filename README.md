@@ -17,9 +17,23 @@ measured state. They are **not** told the external force and have no feedforward
 MPC and MPPI predict with a disturbance-free model. Steady-state offsets that follow
 from this are reported, not hidden.
 
-This is Phase 1: model, controllers, tuning, verification and the nominal comparison.
-Robustness experiments are Phase 2; their interfaces (true-versus-nominal plant,
-disturbances, measurement models, seeds) are in place.
+Status:
+
+- **Phase 1** (done): model, controllers, single-scenario tuning, verification and the
+  nominal comparison. It showed that designs tuned on one scenario are adapted to that
+  scenario's braking force and step size.
+- **Phase 2A** (done): tuning on an ensemble of operating conditions with a
+  risk-sensitive objective, and a comparison of the two design families on validation,
+  held-out test and long-duration scenarios.
+- The disturbance, noise, plant-uncertainty and computation experiment matrices are
+  later phases; their interfaces are in place.
+
+Two design families are kept side by side, both loaded through the same factory:
+
+| Family | Control file | Tuned on |
+|---|---|---|
+| nominal (Phase 1) | `config/control/matched.yaml`, `config/control/multirate.yaml` | the nominal scenario |
+| ensemble (Phase 2A) | `config/control/ensemble_matched.yaml` | 32 training scenarios, selected on 32 validation and 8 long-duration scenarios |
 
 ## Documentation
 
@@ -29,6 +43,8 @@ disturbances, measurement models, seeds) are in place.
 | [docs/controller_derivations.md](docs/controller_derivations.md) | the four controllers as implemented; stability; complexity |
 | [docs/tuning_methodology.md](docs/tuning_methodology.md) | common objective, search, budgets, selected settings |
 | [docs/nominal_results.md](docs/nominal_results.md) | nominal comparison, metric definitions, findings, timing |
+| [docs/ensemble_tuning.md](docs/ensemble_tuning.md) | Phase 2A: scenario ensembles, risk-sensitive objective, staged search, selection |
+| [docs/phase2a_results.md](docs/phase2a_results.md) | Phase 2A: selected designs, nominal vs ensemble families on validation, test and long runs |
 | [docs/literature_review.md](docs/literature_review.md), [docs/references.bib](docs/references.bib) | sources for parameters and methods |
 | [docs/architecture.md](docs/architecture.md) | code structure and interfaces |
 | [docs/verification.md](docs/verification.md) | test suite, what it covers, last recorded run |
@@ -65,11 +81,23 @@ print(result_metrics(result)["settling_time_s"])
 
     python -m pytest                                              # fast tests
     python -m pytest -m "slow or not slow"                        # all tests
-    python experiments/tune_controllers.py config/tuning/matched.yaml     # about 1.5 h, mostly MPPI
+    python experiments/tune_controllers.py config/tuning/matched.yaml     # about 1 h, mostly MPPI
     python experiments/tune_controllers.py config/tuning/multirate.yaml
     python experiments/nominal.py                                 # results, tables, figures
     python experiments/investigate.py                             # explanatory checks
     marimo edit notebooks/compare_controllers.py                  # interactive comparison
+
+## Reproduce Phase 2A
+
+    python experiments/make_ensembles.py                          # scenario sets (recorded in config/ensembles/phase2a/)
+    python experiments/mppi_sampling_check.py                     # MPPI sampling sufficiency check
+    python experiments/tune_ensemble.py config/tuning/ensemble_matched.yaml   # hours, mostly MPPI; resumable
+    python experiments/evaluate_designs.py                        # both families: tables and figures
+
+Ensemble tuning uses worker processes (`workers` in the tuning file) and caches every
+run under `results/phase2a/tuning/`; a stopped search continues where it stopped when
+the command is run again. The scenario sets and the tuned control file are in the
+repository, so `evaluate_designs.py` can be run directly.
 
 Tuning writes `config/control/matched.yaml` and `config/control/multirate.yaml`. Those
 files are in the repository, so the tuning step can be skipped. The searches are seeded
@@ -87,6 +115,9 @@ Timing results depend on the host.
   `matched`: every controller at 2 Hz. `multirate`: PID and LQR at 20 Hz, MPPI at 2 Hz,
   MPC at 1 Hz.
 - `config/tuning/*.yaml`: the tuning objective and the search spaces.
+- `config/ensembles/phase2a.yaml` and `config/ensembles/phase2a/*.yaml`: the ranges and
+  the recorded training, validation, regulation and held-out test scenario sets.
+- `config/evaluation/phase2a.yaml`: which families and sets the comparison uses.
 
 Unknown keys and invalid values are rejected with a message naming the key.
 

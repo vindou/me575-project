@@ -394,3 +394,140 @@ def plot_distribution(samples, ylabel, width="single", log_y=False):
         ax.set_ylabel(ylabel)
         ax.grid(axis="x", visible=False)
     return fig
+
+
+# --- design families (e.g. nominally tuned and ensemble-tuned designs) ----------------------
+#
+# The controller keeps its color; the family is encoded by the fill: the first family is
+# drawn open (outline only), the second filled. Use the same family order everywhere.
+
+def _family_legend(fig, families, ncol=None):
+    from matplotlib.patches import Patch
+    handles = [Patch(facecolor="none" if i == 0 else "0.45", edgecolor="0.25",
+                     hatch="////" if i == 0 else None, linewidth=0.6, label=label)
+               for i, label in enumerate(families)]
+    fig.legend(handles=handles, loc="outside upper center", ncol=ncol or len(families))
+
+
+def plot_family_bars(values, ylabel, families, width="single", log_y=False, annotate=True):
+    """Grouped bars: one group per controller, one bar per design family.
+
+    values   : {controller: {family: number}}
+    families : family names in drawing order (first open, second filled).
+    """
+    with ieee_style():
+        fig, axes = figure(1, 1, width, height=2.3)
+        ax = axes[0, 0]
+        bar = 0.8 / len(families)
+        for i, (name, by_family) in enumerate(values.items()):
+            s = style(name, i)
+            for j, family in enumerate(families):
+                value = by_family.get(family, np.nan)
+                x = i - 0.4 + (j + 0.5) * bar
+                if not np.isfinite(value):
+                    ax.annotate("n/a", (x, 0), ha="center", va="bottom", fontsize=6)
+                    continue
+                ax.bar(x, value, width=0.9 * bar, edgecolor=s["color"], linewidth=0.8,
+                       facecolor="none" if j == 0 else s["color"],
+                       hatch="////" if j == 0 else None)
+                if annotate:
+                    ax.annotate(f"{value:.3g}", (x, value), ha="center", va="bottom",
+                                fontsize=6, xytext=(0, 1), textcoords="offset points")
+        ax.set_xticks(range(len(values)), [style(n, i)["label"] for i, n in enumerate(values)])
+        ax.set_yscale("log" if log_y else "linear")
+        ax.set_ylabel(ylabel)
+        ax.grid(axis="x", visible=False)
+        _family_legend(fig, families)
+    return fig
+
+
+def plot_family_distribution(samples, ylabel, families, width="double", log_y=False):
+    """Box plots of a per-run quantity: one group per controller, one box per family.
+
+    samples : {controller: {family: 1D array}}; runs are drawn as small points.
+    """
+    with ieee_style():
+        fig, axes = figure(1, 1, width, height=2.4)
+        ax = axes[0, 0]
+        rng = np.random.default_rng(0)
+        box = 0.8 / len(families)
+        for i, (name, by_family) in enumerate(samples.items()):
+            s = style(name, i)
+            for j, family in enumerate(families):
+                values = np.asarray(by_family.get(family, []), dtype=float)
+                values = values[np.isfinite(values)]
+                if values.size == 0:
+                    continue
+                x = i - 0.4 + (j + 0.5) * box
+                parts = ax.boxplot(values, positions=[x], widths=0.8 * box, showfliers=False,
+                                   patch_artist=True,
+                                   medianprops=dict(color="0.1" if j else s["color"],
+                                                    linewidth=1.3),
+                                   boxprops=dict(edgecolor=s["color"], linewidth=0.8,
+                                                 facecolor=s["color"] if j else "none",
+                                                 alpha=0.55 if j else 1.0),
+                                   whiskerprops=dict(color=s["color"]),
+                                   capprops=dict(color=s["color"]))
+                if j == 0:
+                    parts["boxes"][0].set_hatch("////")
+                ax.plot(x + rng.uniform(-0.25, 0.25, values.size) * box, values,
+                        linestyle="none", marker=".", color=s["color"], markersize=2.2,
+                        alpha=0.7)
+        ax.set_xticks(range(len(samples)), [style(n, i)["label"] for i, n in enumerate(samples)])
+        ax.set_yscale("log" if log_y else "linear")
+        ax.set_ylabel(ylabel)
+        ax.grid(axis="x", visible=False)
+        _family_legend(fig, families)
+    return fig
+
+
+def plot_convergence(histories, xlabel, ylabel, width="single", log_x=True, log_y=False):
+    """Best objective found so far against the search effort, one step curve per
+    controller. histories : {controller: (effort array, best-so-far array)}."""
+    with ieee_style():
+        fig, axes = figure(1, 1, width, height=2.3)
+        ax = axes[0, 0]
+        for i, (name, (effort, best)) in enumerate(histories.items()):
+            s = style(name, i)
+            ax.step(effort, best, where="post", color=s["color"], linestyle=s["linestyle"],
+                    label=s["label"])
+            ax.plot(effort[-1], best[-1], marker=s["marker"], color=s["color"], markersize=4)
+        ax.set_xscale("log" if log_x else "linear")
+        ax.set_yscale("log" if log_y else "linear")
+        ax.set_xlabel(xlabel)
+        ax.set_ylabel(ylabel)
+        _legend(fig, ax, ncol=4)
+    return fig
+
+
+def plot_family_trajectories(results, families, settings=None, width="double", t_max=None,
+                             log_t=False, error_limit_mm=None):
+    """Position error and applied thrust of every controller on one scenario, one column
+    per design family.
+
+    results : {family: {controller: SimResult}}
+    """
+    with ieee_style():
+        fig, axes = figure(2, len(families), width, height=3.6, sharex=True, sharey="row")
+        for col, family in enumerate(families):
+            ax_e, ax_f = axes[0, col], axes[1, col]
+            ax_e.axhline(0.0, **REFERENCE)
+            if settings:
+                tol = 1e3 * settings["position_tolerance_m"]
+                ax_e.axhspan(-tol, tol, **BAND)
+            for i, (name, r) in enumerate(results[family].items()):
+                ls = line_style(name, i)
+                ax_e.plot(r["t"], 1e3 * (r["p_ref"] - r["p"]), **ls)
+                ls.pop("label")
+                ax_f.step(r["t"][:-1], 1e3 * r["F_applied"], where="post", linewidth=0.8, **ls)
+            ax_e.set_title(family)
+            ax_f.set_xlabel("Time (s)")
+            if log_t:
+                ax_f.set_xscale("log")
+            ax_f.set_xlim((1.0 if log_t else 0.0), t_max or r["t"][-1])
+            if error_limit_mm:
+                ax_e.set_ylim(-error_limit_mm, error_limit_mm)
+        axes[0, 0].set_ylabel("Error $p_{ref}-p$ (mm)")
+        axes[1, 0].set_ylabel("Applied thrust (mN)")
+        _legend(fig, axes[0, 0], ncol=4)
+    return fig

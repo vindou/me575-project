@@ -1,0 +1,36 @@
+# Comparison of frozen design families (experiments/evaluate_designs.py).
+# No tuning happens here. The test sets below are read only by this evaluation.
+families:                       # drawing order: first open, second filled
+  nominal: config/control/matched.yaml            # Phase 1: tuned on the nominal scenario
+  ensemble: config/control/ensemble_matched.yaml  # Phase 2A: tuned on the training ensemble
+objective: config/tuning/ensemble_objective.yaml
+controllers: [pid, lqr, mpc, mppi]
+batch: [pid, lqr]               # controllers simulated in batches (see evaluation.py)
+workers: 6
+chunk: 8
+output: results/phase2a/evaluation
+tuning_records: results/phase2a/tuning/ensemble_matched
+
+sets:
+  nominal:                      # the original nominal scenario (anchor of the training set)
+    ensemble: config/ensembles/phase2a/train.yaml
+    anchor_only: true
+    seeds: {mppi: [2000, 2001, 2002, 2003, 2004]}
+  validation:                   # used for selection of the ensemble designs
+    ensemble: config/ensembles/phase2a/validation.yaml
+    seeds: {mppi: [1000, 1001]}
+  test:                         # held out
+    ensemble: config/ensembles/phase2a/test.yaml
+    seeds: {mppi: [2000, 2001]}
+  regulation_test:              # held out, 6000 s
+    ensemble: config/ensembles/phase2a/regulation_test.yaml
+    kind: regulation
+    windows: [[240.0, 300.0], [2700.0, 3000.0], [5700.0, 6000.0]]
+    seeds: {mppi: [2000]}
+
+distribution_sets: [test]
+trajectories:
+  - {set: nominal, scenario: train-anchor, t_max: 150.0}
+  - {set: test, scenario: test-003, t_max: 300.0}
+  - {set: test, scenario: test-010, t_max: 300.0}
+  - {set: regulation_test, scenario: regulation_test-anchor, log_t: true, error_limit_mm: 30.0}

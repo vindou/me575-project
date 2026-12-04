@@ -1,0 +1,109 @@
+# Ensemble hyperparameter search, matched controller rate (every controller at 2 Hz).
+# Run: python experiments/tune_ensemble.py config/tuning/ensemble_matched.yaml
+# Method: docs/ensemble_tuning.md. The held-out test ensembles are not listed here and
+# are never read by the tuner.
+name: ensemble_matched
+control_file: config/control/ensemble_matched.yaml     # the selected designs are written here
+objective: config/tuning/ensemble_objective.yaml
+ensembles:
+  train: config/ensembles/phase2a/train.yaml
+  validation: config/ensembles/phase2a/validation.yaml
+  regulation: config/ensembles/phase2a/regulation.yaml
+rng_seed: 0
+workers: 6          # worker processes
+chunk: 8            # runs per job; scenario subsets are multiples of this
+
+# Per controller: fixed settings, sampled space, explicit (pinned) candidates, stage
+# budgets and controller seeds. Every search space contains the Phase 1 space; the first
+# explicit candidate of each controller is its Phase 1 design (config/control/matched.yaml).
+search:
+  pid:
+    batch: true
+    fixed: {update_interval_s: 0.5, anti_windup: true}
+    candidates:
+      - {Kp: 0.8186577308798654, Ki: 0.000642812391895849, Kd: 18.38409445557808}   # Phase 1
+      - {pole_rad_s: 0.02}
+      - {pole_rad_s: 0.03}
+      - {pole_rad_s: 0.04}
+      - {pole_rad_s: 0.05}
+      - {pole_rad_s: 0.06}
+      - {pole_rad_s: 0.08}
+    space:
+      Kp: {low: 0.03, high: 5.0, scale: log}
+      Ki: {low: 1.0e-5, high: 0.1, scale: log}      # lower bound extended from 1e-4
+      Kd: {low: 0.5, high: 60.0, scale: log}
+    stages:
+      broad: {samples: 1000, scenarios: 8}
+      screen: [{keep: 200, scenarios: 16}]
+      full: {keep: 60}
+      refine: {samples: 300, shrink: 0.25, scenarios: 16, keep: 60}
+      finalists: 8
+
+  lqr:
+    batch: true
+    fixed: {update_interval_s: 0.5, "bryson.force_N": 0.1}
+    candidates:
+      - {"bryson.position_m": 0.015571051754980502, "bryson.velocity_m_s": 0.0007058114802804469}   # Phase 1
+    space:
+      bryson.position_m: {low: 0.003, high: 0.5, scale: log}
+      bryson.velocity_m_s: {low: 1.0e-4, high: 0.05, scale: log}
+    stages:
+      broad: {samples: 1000, scenarios: 8}
+      screen: [{keep: 200, scenarios: 16}]
+      full: {keep: 60}
+      refine: {samples: 300, shrink: 0.25, scenarios: 16, keep: 60}
+      finalists: 8
+
+  mpc:
+    batch: false
+    fixed: {update_interval_s: 0.5, first_iterations: 50, q_position: 1.0}
+    candidates:
+      - {horizon_s: 20.0, iterations: 50, squash_margin: 0.0, q_velocity: 0.006658216616242961,
+         r_control: 0.0010288723697696284, q_terminal_position: 0.7768000412369794,
+         q_terminal_velocity: 4.360183109981102}                                      # Phase 1
+    space:
+      horizon_s: {choices: [10.0, 15.0, 20.0, 30.0, 40.0, 60.0]}
+      iterations: {choices: [5, 10, 20, 50]}
+      squash_margin: {choices: [0.0, 0.02, 0.1]}
+      q_velocity: {low: 1.0e-3, high: 3.0, scale: log}
+      r_control: {low: 1.0e-5, high: 0.1, scale: log}
+      q_terminal_position: {low: 0.1, high: 100.0, scale: log}
+      q_terminal_velocity: {low: 0.01, high: 100.0, scale: log}
+    stages:
+      broad: {samples: 300, scenarios: 8}
+      screen: [{keep: 60, scenarios: 16}]
+      full: {keep: 20}
+      refine: {samples: 80, shrink: 0.3, scenarios: 16, keep: 12}
+      finalists: 5
+
+  mppi:
+    batch: false
+    fixed: {update_interval_s: 0.5, first_iterations: 40, q_position: 1.0}
+    candidates:
+      - {horizon_s: 30.0, samples: 512, iterations: 8, noise_knots: 4,
+         noise_sigma: 0.1089159004739478, final_sigma_fraction: 0.07112584923421919,
+         temperature: 0.005071601999187905, q_velocity: 0.003657742029919758,
+         r_control: 0.0002962343414585895, q_terminal_position: 3.608380519431252,
+         q_terminal_velocity: 0.2087260071424089}                                     # Phase 1
+    space:
+      horizon_s: {choices: [10.0, 15.0, 20.0, 30.0, 40.0, 60.0]}
+      samples: {choices: [128, 256, 512]}
+      iterations: {choices: [4, 8, 16]}              # 16 added (results/phase2a/mppi_sampling_check.md)
+      noise_knots: {choices: [2, 4, 8, 16]}          # one-per-interval noise removed, 2 and 16 added
+      noise_sigma: {low: 0.02, high: 0.5, scale: log}
+      final_sigma_fraction: {low: 0.01, high: 1.0, scale: log}    # upper bound extended from 0.5
+      temperature: {low: 0.001, high: 0.5, scale: log}            # lower bound extended from 0.005
+      q_velocity: {low: 1.0e-3, high: 3.0, scale: log}
+      r_control: {low: 1.0e-5, high: 0.1, scale: log}
+      q_terminal_position: {low: 0.1, high: 100.0, scale: log}
+      q_terminal_velocity: {low: 0.01, high: 100.0, scale: log}
+    stages:
+      broad: {samples: 96, scenarios: 8}
+      screen: [{keep: 24, scenarios: 16}]
+      full: {keep: 8}
+      refine: {samples: 32, shrink: 0.3, scenarios: 8, keep: 6}
+      finalists: 4
+    seeds:
+      search: [0]
+      finalist: [0, 1]
+      validation: [1000, 1001]      # independent of the search seeds

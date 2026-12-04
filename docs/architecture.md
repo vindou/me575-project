@@ -21,16 +21,23 @@ cubesat_sim/
   results.py           SimResult: arrays + metadata, save / load
   metrics.py           all performance metrics
   benchmarking.py      synthesis time, update latency, deadline compliance
-  tuning.py            common objective and random search
+  tuning.py            objectives (single scenario and ensemble), random-search primitives
+  ensembles.py         scenario ensembles: seeded space-filling sampling, recorded definitions
+  evaluation.py        cached, parallel evaluation of designs on scenario sets
+  ensemble_tuning.py   staged search over ensembles
   config.py            YAML scenarios and controller settings, validation
   viz.py               publication figures (matplotlib)
   viz_interactive.py   Plotly figures for the notebooks
 config/
   plant/               plant parameters
   scenarios/           one file per experiment condition
-  control/             tuned controller settings per rate configuration (written by the tuner)
-  tuning/              objective and search spaces
-experiments/           tune_controllers.py, nominal.py, investigate.py
+  control/             tuned controller settings: design families and rate configurations
+  tuning/              objectives and search spaces
+  ensembles/           ensemble specification and the recorded scenario sets
+  evaluation/          which families and sets a comparison uses
+experiments/           Phase 1: tune_controllers.py, nominal.py, investigate.py
+                       Phase 2A: make_ensembles.py, tune_ensemble.py, evaluate_designs.py,
+                       mppi_sampling_check.py
 notebooks/             marimo notebooks (compare_controllers.py, view_run.py)
 tests/                 pytest suite
 docs/                  this documentation
@@ -175,6 +182,51 @@ are reused without retuning.
 - `tuning.tune` evaluates candidates on a scenario with one objective for all
   controllers ([tuning_methodology.md](tuning_methodology.md)) and
   `experiments/tune_controllers.py` writes the selected settings to `config/control/`.
+
+## Ensembles and batch evaluation (Phase 2A)
+
+These components are independent of the tuner and are meant to be reused by later
+experiments.
+
+```
+ensemble spec ──make_ensembles──► recorded sets (YAML: one row per scenario, with seeds)
+                                        │ ensembles.scenario_definitions
+                                        ▼
+                         scenario definitions (plain mappings, scenario-file format)
+                                        │
+   Request(controller, settings, definitions, controller seed) ──► Evaluator.evaluate
+                                        │        (cache, worker processes, optional batching)
+                                        ▼
+                         per-run metrics ──► tuning.scenario_objective, tuning.aggregate
+                                        │
+              ensemble_tuning.tune_ensemble (search)   experiments/evaluate_designs.py (comparison)
+```
+
+- **`ensembles.py`** samples operating points (Sobol or Latin hypercube, seeded) and
+  turns each into an ordinary scenario mapping: true plant, constant force, reference,
+  initial velocity, measurement noise and recorded environment seeds. The nominal plant
+  is copied from the base scenario and never varied. `check_separate` verifies that sets
+  share no seed, id, operating point or noise seed.
+- **`evaluation.py`** runs designs on scenario definitions. A run is identified by plain
+  data (controller name, settings, scenario definition, controller seed), which is also
+  its cache key and what is sent to a worker process. Inside a worker the run uses the
+  ordinary path: `scenario_from_dict`, `build_controller`, `simulate` (or
+  `simulate_batch`), `result_metrics`. The evaluator returns metrics only; objectives are
+  applied afterwards.
+- **`sim.simulate_batch`** stacks runs of equal structure and simulates them with
+  `jax.vmap` over the same `rollout` as `simulate`. Values may differ freely (plant,
+  force, noise, reference, initial state, gains, seeds). Runs of different structure
+  are grouped automatically.
+- **Random numbers.** Environment seeds belong to the scenario and are recorded in the
+  set; the controller seed belongs to the evaluation request. The same scenario
+  therefore has the same noise for every controller, and MPPI sampling is varied
+  independently of it.
+- **`tuning.py`** holds the per-run objective with scenario-relative scales
+  (`scenario_scales`, `scenario_objective`), the long-duration score
+  (`regulation_terms`) and the mean–CVaR aggregate. **`ensemble_tuning.py`** is only the
+  search logic on top of these ([ensemble_tuning.md](ensemble_tuning.md)).
+- **Design families** are control files. Nothing in the simulator or the factory knows
+  which family a design belongs to.
 
 ## Figures
 

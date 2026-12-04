@@ -10,4 +10,8 @@ results/*
 !results/nominal_matched/
 !results/nominal_multirate/
 !results/investigations/
+!results/phase2a/
 results/tuning/*.log
+results/phase2a/**/*.log
+# run-level records are committed compressed (*.jsonl.gz); the evaluator reads both
+results/phase2a/**/*.jsonl

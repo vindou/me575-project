@@ -94,6 +94,130 @@ def objective_terms(metrics, objective):
     return True, "ok" if metrics["settled"] else "not settled", terms
 
 
+# --- ensemble objective: scenario-relative scales and risk-sensitive aggregation -------------
+
+NORMALIZATION = ("iae_time_factor", "settling_time_factor", "ss_rms_error_m",
+                 "ss_rms_velocity_m_s", "overshoot_fraction", "control_variation_N_per_300_s")
+
+
+def check_ensemble_objective(config):
+    """Check an ensemble objective mapping: weights, normalization, unsettled_penalty,
+    divergence_error_m, risk {lambda, tail_fraction}, optional regulation settings."""
+    if not isinstance(config, dict):
+        raise ValueError("objective must be a mapping")
+    extra = set(config) - {"weights", "normalization", "unsettled_penalty",
+                           "divergence_error_m", "risk", "regulation", "description"}
+    if extra:
+        raise ValueError(f"objective has unknown keys: {', '.join(sorted(extra))}")
+    weights, norm = config.get("weights") or {}, config.get("normalization") or {}
+    if set(weights) != set(TERMS):
+        raise ValueError(f"objective.weights needs exactly: {', '.join(TERMS)}")
+    if set(norm) != set(NORMALIZATION):
+        raise ValueError(f"objective.normalization needs exactly: {', '.join(NORMALIZATION)}")
+    for name, value in weights.items():
+        if not (isinstance(value, (int, float)) and math.isfinite(value) and value >= 0.0):
+            raise ValueError(f"objective.weights.{name} must be finite and nonnegative")
+    for name, value in norm.items():
+        if not (isinstance(value, (int, float)) and math.isfinite(value) and value > 0.0):
+            raise ValueError(f"objective.normalization.{name} must be finite and positive")
+    for name in ("unsettled_penalty", "divergence_error_m"):
+        value = config.get(name)
+        if not (isinstance(value, (int, float)) and math.isfinite(value) and value > 0.0):
+            raise ValueError(f"objective.{name} must be finite and positive")
+    risk = config.get("risk") or {}
+    if set(risk) != {"lambda", "tail_fraction"}:
+        raise ValueError("objective.risk needs exactly: lambda, tail_fraction")
+    if not 0.0 <= risk["lambda"] <= 1.0:
+        raise ValueError("objective.risk.lambda must be in [0, 1]")
+    if not 0.0 < risk["tail_fraction"] <= 1.0:
+        raise ValueError("objective.risk.tail_fraction must be in (0, 1]")
+    regulation = config.get("regulation") or {}
+    if set(regulation) - {"weight"}:
+        raise ValueError("objective.regulation accepts only: weight")
+    return config
+
+
+def scenario_scales(scenario, objective):
+    """Reference scales of the objective terms for one scenario.
+
+    The time scale is the scenario's own minimum-time maneuver T* (full thrust, then
+    coast, for the TRUE mass, effectiveness, force, displacement and initial velocity):
+
+        S_iae      = |step| * iae_time_factor * T*
+        S_settling = settling_time_factor * T*
+        S_energy   = F_max * |F_d| * T          (hold impulse delivered on/off at F_max)
+        S_variation = control_variation_N_per_300_s * T / 300 s
+
+    with T the simulated duration. Steady-state error, residual velocity and overshoot
+    fraction use fixed scales. The scales are part of the evaluation only; no controller
+    receives them.
+    """
+    from .ensembles import _constant_force
+    from .thruster1d import minimum_time_maneuver
+    norm = objective["normalization"]
+    step = scenario.reference.position - scenario.x0[0]
+    force = _constant_force(scenario)
+    direction = math.copysign(1.0, step)
+    if direction < 0.0:
+        raise ValueError("scenario_scales needs a positive displacement (the thruster "
+                         "acts in the positive direction)")
+    t_star = minimum_time_maneuver(abs(step), scenario.true_plant, force,
+                                   v0=scenario.x0[1])["t_total_s"]
+    T = scenario.duration_s
+    return {"minimum_time_s": t_star,
+            "iae_m_s": abs(step) * norm["iae_time_factor"] * t_star,
+            "ss_rms_error_m": norm["ss_rms_error_m"],
+            "ss_rms_velocity_m_s": norm["ss_rms_velocity_m_s"],
+            "overshoot_fraction": norm["overshoot_fraction"],
+            "settling_time_s": norm["settling_time_factor"] * t_star,
+            "control_energy_N2_s": float(scenario.nominal_plant.F_max) * abs(force) * T,
+            "control_variation_N": norm["control_variation_N_per_300_s"] * T / 300.0}
+
+
+def scenario_objective(metrics, scenario, objective):
+    """(feasible, status, {term: weighted value}) of one run under the ensemble objective."""
+    scales = scenario_scales(scenario, objective)
+    return objective_terms(metrics, {**objective, "scales": scales})
+
+
+def regulation_terms(metrics, objective):
+    """Long-duration regulation score of one run: steady-state RMS position error and RMS
+    velocity over the run's final window, in the objective's units, plus the unsettled
+    penalty if the settling band is not held to the end of the long run."""
+    if not metrics["finite"]:
+        return False, "non-finite", {}
+    if not metrics["constraints_ok"]:
+        return False, "actuator limits violated", {}
+    if metrics["peak_abs_error_m"] > objective["divergence_error_m"]:
+        return False, "diverged", {}
+    norm, w = objective["normalization"], objective["weights"]
+    terms = {"steady": w["steady"] * metrics["ss_rms_error_m"] / norm["ss_rms_error_m"],
+             "velocity": w["velocity"] * metrics["ss_rms_velocity_m_s"]
+             / norm["ss_rms_velocity_m_s"],
+             "settling": w["settling"] * (0.0 if metrics["settled"]
+                                          else objective["unsettled_penalty"])}
+    return True, "ok" if metrics["settled"] else "not settled", terms
+
+
+def cvar(values, tail_fraction):
+    """Empirical conditional value at risk: the mean of the worst ceil(tail_fraction * n)
+    values (largest = worst)."""
+    values = np.sort(np.asarray(values, dtype=float))[::-1]
+    if values.size == 0:
+        raise ValueError("cvar needs at least one value")
+    k = max(1, math.ceil(tail_fraction * values.size - 1e-12))
+    return float(np.mean(values[:k]))
+
+
+def aggregate(values, risk):
+    """J_ensemble = (1 - lambda) * mean + lambda * CVaR over per-run objectives.
+    Returns {"objective", "mean", "cvar", "worst", "n"}."""
+    values = np.asarray(values, dtype=float)
+    mean, tail = float(np.mean(values)), cvar(values, risk["tail_fraction"])
+    return {"objective": (1.0 - risk["lambda"]) * mean + risk["lambda"] * tail,
+            "mean": mean, "cvar": tail, "worst": float(np.max(values)), "n": int(values.size)}
+
+
 def set_nested(settings, dotted, value):
     """settings["a"]["b"] = value for dotted = "a.b"."""
     *parents, leaf = dotted.split(".")

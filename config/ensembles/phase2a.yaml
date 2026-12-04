@@ -1,0 +1,29 @@
+# Scenario ensembles of Phase 2A. Generate the recorded definitions with
+#   python experiments/make_ensembles.py config/ensembles/phase2a.yaml
+# Ranges are engineering benchmark assumptions [ASSUMPTION], not literature values
+# (docs/ensemble_tuning.md, Section 2).
+base: config/scenarios/nominal_matched.yaml
+method: sobol
+output: config/ensembles/phase2a
+
+ranges:
+  mass_kg: [9.9, 12.1]                    # true mass, nominal 11 kg +/- 10 %
+  force_N: [-0.015, -0.005]               # constant opposing force
+  step_m: [0.5, 2.0]                      # reference displacement
+  effectiveness: [0.9, 1.1]               # true thrust / commanded thrust
+  initial_velocity_m_s: [-0.01, 0.01]
+  position_noise_std_m: [0.0, 0.005]      # white, one sample per controller update
+  velocity_noise_std_m_s: [0.0, 0.0005]
+
+splits:
+  # tuning: candidates are ranked on these
+  train: {n: 32, seed: 20260101, anchor: true}
+  # selection among finalists
+  validation: {n: 32, seed: 20260202}
+  # long-duration regulation, used in selection
+  regulation: {n: 8, seed: 20260303, anchor: true, duration_s: 3000.0,
+               metrics: {steady_window_s: 300.0}}
+  # held out: evaluated only after the designs are frozen
+  test: {n: 64, seed: 20260404}
+  regulation_test: {n: 8, seed: 20260505, anchor: true, duration_s: 6000.0,
+                    metrics: {steady_window_s: 300.0}}

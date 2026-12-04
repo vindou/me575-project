@@ -160,6 +160,22 @@ def compute_metrics(arrays, settings=None, F_cap=None):
     return out
 
 
+def window_metrics(arrays, t_start, t_end):
+    """Tracking over the time window [t_start, t_end] of a run: mean, RMS and largest
+    absolute position error and RMS velocity error (true state). Used to compare a
+    finite-window accuracy with a later one in long runs."""
+    t = np.asarray(arrays["t"], dtype=float)
+    inside = (t >= t_start - 1e-9) & (t <= t_end + 1e-9)
+    if not np.any(inside):
+        raise ValueError(f"the window [{t_start}, {t_end}] s holds no samples")
+    e = (np.asarray(arrays["p_ref"], dtype=float) - np.asarray(arrays["p"], dtype=float))[inside]
+    ev = (np.asarray(arrays["v"], dtype=float) - np.asarray(arrays["v_ref"], dtype=float))[inside]
+    return {"t_start_s": float(t_start), "t_end_s": float(t_end),
+            "mean_error_m": float(np.mean(e)), "rms_error_m": float(np.sqrt(np.mean(e**2))),
+            "max_abs_error_m": float(np.max(np.abs(e))),
+            "rms_velocity_m_s": float(np.sqrt(np.mean(ev**2)))}
+
+
 def result_metrics(result, settings=None):
     """Metrics of a SimResult, with the settings and the true plant stored in its metadata."""
     plant = result.meta["true_plant"]

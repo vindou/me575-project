@@ -1,0 +1,32 @@
+# The tuning objective for scenario ensembles (cubesat_sim/tuning.py: scenario_objective,
+# aggregate). Same weights for every controller. Method: docs/ensemble_tuning.md.
+# [BENCHMARK] marks an engineering benchmark objective of this project, not a mission
+# requirement.
+description: Phase 2A ensemble objective
+
+weights:                 # as in Phase 1 (config/tuning/objective.yaml)
+  tracking: 1.0
+  steady: 1.0
+  velocity: 1.0
+  overshoot: 1.0
+  settling: 1.0
+  actuation: 0.5
+
+normalization:           # each term is metric / scale; T* = the scenario's minimum time
+  iae_time_factor: 1.2                 # S_iae = |step| * 1.2 T*   (nominal: 59.3 m s)
+  settling_time_factor: 2.5            # S_settling = 2.5 T*       (nominal: 123.6 s)
+  ss_rms_error_m: 0.010                # [BENCHMARK] 10 mm
+  ss_rms_velocity_m_s: 0.001           # [BENCHMARK] 1 mm/s
+  overshoot_fraction: 0.05             # [BENCHMARK] 5 % of the displacement
+  control_variation_N_per_300_s: 1.0   # five full off-on-off thrust cycles per 300 s
+  # control energy scale (fixed form): F_max * |F_d| * duration
+
+unsettled_penalty: 5.0       # settling term of a run that never settles
+divergence_error_m: 10.0     # |position error| beyond this marks an infeasible run
+
+risk:
+  lambda: 0.3                # weight of the tail term
+  tail_fraction: 0.2         # CVaR over the worst 20 % of runs
+
+regulation:
+  weight: 1.0                # weight of the long-duration regulation score in selection
