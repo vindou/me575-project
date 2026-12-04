@@ -1,0 +1,56 @@
+# Phase 3A, Experiment B (primary): sinusoidal force introduced during regulation.
+# Supersedes config/experiments/03_sinusoidal_disturbance.yaml (changes: the sinusoid
+# starts at 600 s, after the positioning maneuver, instead of acting from t = 0; the
+# harmonic window starts 900 s after the onset at the earliest; amplitudes up to 20 mN;
+# the zero-amplitude case is one common baseline). Methodology: docs/phase3a_methodology.md.
+name: B_sinusoid_regulation
+description: >
+  F_d(t) = -10 mN + A sin(2 pi f t) for t >= 600 s; before that the force is the nominal
+  -10 mN and the controllers complete the 1 m step. The error's fundamental is fitted
+  over the last five whole periods, which start no earlier than t = 1500 s. Amplitudes
+  below 10 mN keep braking authority at all times, 10 mN reaches zero net force once per
+  period, 20 mN makes the force positive (no braking authority) for a third of each period.
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 4000.0
+  disturbance.components:
+    - {type: constant, force_N: -0.01}
+    - {type: sinusoid, amplitude_N: 0.0, frequency_hz: 0.01, phase_rad: 0.0, t_start_s: 600.0}
+controllers: [pid, lqr, mpc, mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  amplitude:
+    path: disturbance.components.1.amplitude_N
+    values: [0.0, 0.001, 0.002, 0.005, 0.01, 0.02]
+    baseline: 0.0
+    inactive: 0.0
+    label: Amplitude
+    unit: N
+  frequency:
+    path: disturbance.components.1.frequency_hz
+    values: [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5]
+    label: Frequency
+    unit: Hz
+design: {type: grid}
+controller_seeds: {mppi: [0, 1, 2]}
+analysis:
+  harmonic: {component: 1, periods: 5, transient_s: 1500.0}
+  windows: [[540.0, 600.0]]
+summary:
+  metrics: [h_error_amplitude_m, h_gain_m_per_N, h_phase_lag_rad, h_fit_r2,
+            h_fit_residual_rms_m, h_amplitude_change, h_error_bias_m, h_error_rms_m,
+            h_sat_upper_fraction, h_sat_lower_fraction, h_no_braking_fraction,
+            w0_mean_error_m, peak_abs_error_m]
+execution:
+  workers: 12
+  chunk: 1
+  trajectories: {keep: conditions, conditions: [c0000, c0003, c0018, c0021, c0027, c0035], stride: 10}
+plots:
+  - {type: heatmap, x: frequency, y: amplitude, z: h_error_amplitude_m, log_color: true}
+  - {type: heatmap, x: frequency, y: amplitude, z: h_error_rms_m, log_color: true}
+  - {type: frequency_response, x: frequency, group: amplitude}
+  - {type: success_map, x: frequency, y: amplitude, rate: bounded}
+  - {type: heatmap, x: frequency, y: amplitude, z: h_sat_lower_fraction}
+output: results/phase3a/B_sinusoid_regulation

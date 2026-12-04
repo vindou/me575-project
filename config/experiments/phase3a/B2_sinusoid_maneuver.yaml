@@ -1,0 +1,41 @@
+# Phase 3A, Experiment B (secondary): sinusoidal force acting throughout the maneuver.
+# The same grid as B_sinusoid_regulation with the sinusoid active from t = 0. The
+# question here is the positioning maneuver (settling, overshoot), not a frequency
+# response, so no harmonic fit is made.
+name: B2_sinusoid_maneuver
+description: >
+  F_d(t) = -10 mN + A sin(2 pi f t) from t = 0, during the 1 m step and after it.
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+  disturbance.components:
+    - {type: constant, force_N: -0.01}
+    - {type: sinusoid, amplitude_N: 0.0, frequency_hz: 0.01, phase_rad: 0.0}
+controllers: [pid, lqr, mpc, mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  amplitude:
+    path: disturbance.components.1.amplitude_N
+    values: [0.0, 0.001, 0.002, 0.005, 0.01, 0.02]
+    baseline: 0.0
+    inactive: 0.0
+    label: Amplitude
+    unit: N
+  frequency:
+    path: disturbance.components.1.frequency_hz
+    values: [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5]
+    label: Frequency
+    unit: Hz
+design: {type: grid}
+controller_seeds: {mppi: [0, 1, 2]}
+summary:
+  metrics: [settling_time_s, overshoot_fraction, ss_rms_error_m, ss_mean_error_m, iae_m_s,
+            peak_abs_error_m, sat_lower_fraction, time_no_braking_s]
+execution: {workers: 12, chunk: 2}
+plots:
+  - {type: success_map, x: frequency, y: amplitude, rate: settled}
+  - {type: heatmap, x: frequency, y: amplitude, z: overshoot_fraction}
+  - {type: heatmap, x: frequency, y: amplitude, z: ss_rms_error_m, log_color: true}
+output: results/phase3a/B2_sinusoid_maneuver

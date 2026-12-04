@@ -23,6 +23,7 @@ the cache. Identical runs (same controller settings, scenario, seeds and analysi
 simulated once. A run that fails is recorded with its status and the experiment goes on.
 """
 import csv
+import hashlib
 import json
 import math
 import platform
@@ -113,7 +114,12 @@ def provenance():
         except metadata.PackageNotFoundError:
             versions[package] = None
     status = git("status", "--porcelain", "--untracked-files=no")   # tracked files only
-    return {"git_commit": git("rev-parse", "HEAD"), "git_branch": git("branch", "--show-current"),
+    commit, source = git("rev-parse", "HEAD"), "git"
+    exported = ROOT / "EXPORTED_COMMIT"       # a copy of the tree without .git (remote hosts)
+    if commit is None and exported.is_file():
+        commit, source = exported.read_text().strip(), "exported tree (EXPORTED_COMMIT)"
+    return {"git_commit": commit, "git_branch": git("branch", "--show-current"),
+            "commit_source": source,
             "git_dirty": bool(status) if status is not None else None,
             "python": sys.version.split()[0], "packages": versions,
             "platform": platform.platform(), "machine": platform.machine(),
@@ -189,6 +195,17 @@ def run_experiment(source, *, reduced=False, workers=None, output=None, echo=Non
     out.mkdir(parents=True, exist_ok=True)
     log = Log(out / "log.jsonl", echo)
     info = provenance()
+    info["control_files"] = {
+        family: {"path": str(path), "sha256": hashlib.sha256(
+            experiments._resolve_file(path).read_bytes()).hexdigest()}
+        for family, path in spec["families"].items()}
+    info["design_hashes"] = {        # the complete settings of every design that runs
+        f"{family}/{controller}" + (f"/{json.dumps(r['varied'], sort_keys=True)}"
+                                    if r["varied"] else ""):
+        hashlib.sha256(json.dumps(to_jsonable(r["settings"]), sort_keys=True)
+                       .encode()).hexdigest()[:16]
+        for family, by_controller in designs.items()
+        for controller, records in by_controller.items() for r in records}
     log("start", name=spec["name"], reduced=spec["reduced_run"], **counts)
     (out / "spec.yaml").write_text(yaml.safe_dump(to_jsonable(spec), sort_keys=False))
     (out / "conditions.json").write_text(json.dumps(to_jsonable(
@@ -221,6 +238,7 @@ def run_experiment(source, *, reduced=False, workers=None, output=None, echo=Non
             row = {**row, "status": record["status"], **metrics,
                    "wall_s": record["wall_s"], "cached": record["cached"], "key": key}
             row["failed"] = stats.is_failed(row)
+            row.update(stats.classify(row))
             if key in seen:
                 log("duplicate_run", run_id=row["run_id"], same_as=seen[key])
             seen.setdefault(key, row["run_id"])

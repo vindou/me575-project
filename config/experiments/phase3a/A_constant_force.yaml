@@ -1,0 +1,46 @@
+# Phase 3A, Experiment A: robustness to the constant opposing force.
+# Supersedes config/experiments/02_constant_force.yaml (changes: 600 s runs so that a slow
+# design is not mistaken for one that never settles; more levels; boundary and infeasible
+# forces; five MPPI seeds). Methodology: docs/phase3a_methodology.md.
+name: A_constant_force
+description: >
+  The constant external force is the only varied quantity. Levels from -30 to -1 mN keep
+  an interior equilibrium; -50 and -80 mN are far outside the tuning range but feasible;
+  0 mN (no braking), +5 mN (pushes forward), -100 mN (equilibrium at full thrust) and
+  -120 mN (beyond full thrust) are boundary or infeasible conditions and are classified
+  separately. Phase 2A training range: -15 to -5 mN.
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+controllers: [pid, lqr, mpc, mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  force:
+    path: disturbance.components.0.force_N
+    values: [-0.12, -0.1, -0.08, -0.05, -0.03, -0.025, -0.02, -0.015, -0.0125, -0.01,
+             -0.0075, -0.005, -0.0025, -0.002, -0.001, 0.0, 0.005]
+    baseline: -0.01
+    label: External force
+    unit: N
+design: {type: sweep}
+controller_seeds: {mppi: [0, 1, 2, 3, 4]}
+analysis:
+  envelope: {force: [-0.015, -0.005]}
+summary:
+  metrics: [settling_time_s, overshoot_fraction, ss_mean_error_m, ss_rms_error_m, iae_m_s,
+            peak_speed_m_s, impulse_N_s, control_energy_N2_s, control_variation_N,
+            sat_upper_fraction, sat_lower_fraction, peak_abs_error_m]
+execution: {workers: 12, chunk: 2, trajectories: {keep: conditions, stride: 4,
+                               conditions: [c0000, c0001, c0004, c0005, c0008, c0011, c0013, c0015]}}
+plots:
+  - {type: sensitivity, x: force, y: settling_time_s}
+  - {type: sensitivity, x: force, y: overshoot_fraction}
+  - {type: sensitivity, x: force, y: ss_mean_error_m}
+  - {type: sensitivity, x: force, y: ss_rms_error_m, log_y: true}
+  - {type: success, x: force, rate: settled}
+  - {type: success, x: force, rate: bounded}
+  - {type: success, x: force, rate: objectives_met}
+  - {type: saturation, x: force}
+output: results/phase3a/A_constant_force

@@ -51,6 +51,8 @@ from dataclasses import dataclass, field
 from multiprocessing import get_context
 from pathlib import Path
 
+import numpy as np
+
 from .results import to_jsonable
 
 
@@ -65,6 +67,7 @@ class Request:
     windows: tuple = ()                       # ((t_start, t_end), ...) extra window metrics
     analyses: tuple = field(default=(), hash=False)      # one mapping or None per scenario
     trajectories: tuple = field(default=(), hash=False)  # one file path or None per scenario
+    stride: int = 1                           # keep every stride-th sample in the files
 
 
 def run_key(controller, settings, definition, seed, windows=(), analysis=None):
@@ -79,7 +82,7 @@ def run_analysis(result, analysis):
 
       harmonic: {frequency_hz, amplitude_N, phase_rad, periods, transient_s}
                                                                   -> metrics.harmonic_response
-      events:   [{name, t_s}, ...]                                -> metrics.recovery_metrics
+      events:   [{name, t_s, pre_s: [t0, t1] (optional)}, ...]    -> metrics.recovery_metrics
     """
     from .metrics import harmonic_response, recovery_metrics
     out = {}
@@ -90,9 +93,35 @@ def run_analysis(result, analysis):
             h.get("periods", 5.0), t_min=h.get("transient_s", 0.0))
     if analysis.get("events"):
         settings = result.meta.get("metrics_settings")
-        out["events"] = {event["name"]: recovery_metrics(result.arrays, event["t_s"], settings)
-                         for event in analysis["events"]}
+        out["events"] = {
+            event["name"]: recovery_metrics(
+                result.arrays, event["t_s"], settings,
+                *(event["pre_s"] if event.get("pre_s") else ()))
+            for event in analysis["events"]}
     return out
+
+
+def save_trajectory(path, arrays, stride=1):
+    """Arrays of one run as a compressed .npz: the arrays of results.ARRAYS and the
+    controller's scalar per-update diagnostics (e.g. the PID integral state). With
+    stride n > 1 every n-th plant sample is kept (values at those instants, not
+    averages) and `stride` is stored; per-update arrays are thinned to about the same
+    spacing."""
+    per_update = int(np.asarray(arrays["t_update"]).size)
+    hold = max(1, round((np.asarray(arrays["t"]).size - 1) / max(per_update, 1)))
+    every = max(1, stride // hold)        # per-update arrays: about the same time spacing
+    out = {}
+    for name, value in arrays.items():
+        value = np.asarray(value)
+        if name.startswith("diag/"):
+            if value.ndim == 1 and value.size == per_update:
+                out[name] = value[::every]
+        elif name == "t_update":
+            out[name] = value[::every]
+        else:
+            out[name] = value[::stride]
+    out["stride"] = np.asarray(stride)
+    np.savez_compressed(path, **out)
 
 
 def run_job(job):
@@ -100,7 +129,8 @@ def run_job(job):
     import it. Returns one {"status", "metrics", "wall_s"} per scenario definition.
 
     job = (controller, settings, definitions, controller seed, batch, windows) and,
-    optionally, (analyses, trajectory paths) with one entry per definition."""
+    optionally, (analyses, trajectory paths) with one entry per definition and the
+    stride of the trajectory files."""
     from .config import scenario_from_dict
     from .controllers import build_controller, hold_steps
     from .metrics import result_metrics, window_metrics
@@ -109,7 +139,7 @@ def run_job(job):
     import numpy as np
 
     controller_name, settings, definitions, seed, batch, windows, *extra = job
-    analyses, paths = extra if extra else (None, None)
+    analyses, paths, stride = (*extra, 1)[:3] if extra else (None, None, 1)
     start = time.perf_counter()
 
     def failed(kind, exc):
@@ -143,8 +173,7 @@ def run_job(job):
             if paths and paths[i]:
                 path = Path(paths[i])
                 path.parent.mkdir(parents=True, exist_ok=True)
-                np.savez_compressed(path, **{k: v for k, v in result.arrays.items()
-                                             if not k.startswith("diag/")})
+                save_trajectory(path, result.arrays, stride)
             records.append({"status": "ok", "metrics": to_jsonable(metrics)})
         except Exception as exc:                  # noqa: BLE001
             records.append({"status": f"error: {type(exc).__name__}: {exc}", "metrics": {}})
@@ -244,7 +273,8 @@ class Evaluator:
                              [request.scenarios[j] for j in part], request.seed,
                              request.batch, tuple(request.windows),
                              [analysis(request, j) for j in part],
-                             [path(request, j) and str(path(request, j)) for j in part]))
+                             [path(request, j) and str(path(request, j)) for j in part],
+                             request.stride))
                 owners.append((i, part))
         fresh = set()
         total, done = sum(len(part) for _, part in owners), 0

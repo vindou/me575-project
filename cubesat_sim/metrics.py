@@ -267,6 +267,10 @@ def harmonic_response(arrays, frequency_hz, amplitude_N, phase_rad=0.0, periods=
                           the window; large values indicate a transient that has not died
                           out (NaN if a half holds less than one period)
       window_start_s, window_end_s, window_periods
+      error_rms_m         RMS of e over the window (bias and all harmonics)
+      sat_upper_fraction, sat_lower_fraction   fraction of the window with the command at
+                          or above F_max, at or below zero
+      no_braking_fraction fraction of the window with F_dist >= 0 (no braking authority)
 
     The closed loop is nonlinear (one-sided, saturating actuator), so G_d depends on the
     amplitude as well as the frequency. It is an empirical describing quantity for the
@@ -277,7 +281,8 @@ def harmonic_response(arrays, frequency_hz, amplitude_N, phase_rad=0.0, periods=
     out = {key: math.nan for key in (
         "error_amplitude_m", "gain_m_per_N", "phase_lag_rad", "error_bias_m", "fit_r2",
         "fit_residual_rms_m", "amplitude_change", "window_start_s", "window_end_s",
-        "window_periods")}
+        "window_periods", "error_rms_m", "sat_upper_fraction", "sat_lower_fraction",
+        "no_braking_fraction")}
     if not (np.all(np.isfinite(e)) and frequency_hz > 0.0):
         return out
     t_end = float(t[-1]) if t_end is None else float(t_end)
@@ -295,7 +300,14 @@ def harmonic_response(arrays, frequency_hz, amplitude_N, phase_rad=0.0, periods=
                phase_lag_rad=float(np.pi if lag == -np.pi else lag) if amplitude_N != 0.0
                else math.nan,
                fit_r2=fit["r2"], fit_residual_rms_m=fit["residual_rms"],
-               window_start_s=t_start, window_end_s=t_end, window_periods=float(n))
+               window_start_s=t_start, window_end_s=t_end, window_periods=float(n),
+               error_rms_m=float(np.sqrt(np.mean(e[inside] ** 2))))
+    steps = inside[:-1]                                   # plant intervals of the window
+    for name, key in (("sat_upper_fraction", "sat_upper"), ("sat_lower_fraction", "sat_lower")):
+        if key in arrays:
+            out[name] = float(np.mean(np.asarray(arrays[key])[steps]))
+    if "F_dist" in arrays:
+        out["no_braking_fraction"] = float(np.mean(np.asarray(arrays["F_dist"])[steps] >= 0.0))
     if n >= 2 and fit["amplitude"] > 0.0:
         middle = t_start + (n // 2) / frequency_hz
         first = harmonic_fit(t[inside & (t < middle)], e[inside & (t < middle)], frequency_hz)
@@ -305,40 +317,83 @@ def harmonic_response(arrays, frequency_hz, amplitude_N, phase_rad=0.0, periods=
     return out
 
 
-def recovery_metrics(arrays, t_event, settings=None, t_pre=None):
+def recovery_metrics(arrays, t_event, settings=None, t_pre=None, t_pre_end=None):
     """Response to a disturbance event at time t_event (its onset or its end).
 
-      recovery_time_s        time from t_event until the settling band (position and
-                             velocity tolerances) is entered and held to the end of the
-                             run, for at least settle_hold_s; NaN if that does not happen
-                             (0 if the band is never left after the event)
-      recovered              whether recovery_time_s is defined
-      peak_deviation_m       max |e - e_pre| after the event, e_pre being the mean error
-                             over [t_pre, t_event) (default: the 10 s before the event)
+    e_pre and v_pre are the mean error and velocity over [t_pre, t_pre_end) (default: the
+    10 s before the event): the controller's operating point before the disturbance. For
+    the END of a pulse the window must be given and lie before the pulse's onset. For a
+    controller with a steady offset e_pre is not zero, so two recoveries are reported.
+
+      error_before_m         e_pre (pre-disturbance tracking bias)
+      peak_deviation_m       max |e - e_pre| after the event
       peak_abs_error_after_m max |e| after the event
-      error_before_m         e_pre
+      peak_velocity_deviation_m_s   max |v - v_pre| after the event
+      recovery_time_s        to the COMMANDED REFERENCE: time from t_event until the
+                             settling band (|e| and |v - v_ref| within the tolerances) is
+                             entered and held to the end of the run, for at least
+                             settle_hold_s; NaN if that does not happen, 0 if the band is
+                             never left after the event
+      recovered              whether recovery_time_s is defined
+      return_time_s          to the PRE-DISTURBANCE OPERATING POINT: the same with the
+                             band centred on e_pre, |e - e_pre| <= position tolerance
+      returned               whether return_time_s is defined
+      rms_error_after_m      RMS of e over t >= t_event
+      residual_offset_m      (mean of e over the steady window at the end of the run)
+                             - e_pre: what the event left behind
+      time_sat_upper_after_s, time_sat_lower_after_s   saturation time after the event
+      control_energy_after_N2_s, control_variation_after_N   sum F^2 dt and sum |dF| of
+                             the applied thrust after the event
     """
     s = metric_settings(settings)
     t = np.asarray(arrays["t"], dtype=float)
     e = np.asarray(arrays["p_ref"], dtype=float) - np.asarray(arrays["p"], dtype=float)
     ev = np.asarray(arrays["v"], dtype=float) - np.asarray(arrays["v_ref"], dtype=float)
-    out = {"recovery_time_s": math.nan, "recovered": False, "peak_deviation_m": math.nan,
-           "peak_abs_error_after_m": math.nan, "error_before_m": math.nan}
+    out = {"recovery_time_s": math.nan, "recovered": False, "return_time_s": math.nan,
+           "returned": False, "peak_deviation_m": math.nan,
+           "peak_abs_error_after_m": math.nan, "peak_velocity_deviation_m_s": math.nan,
+           "error_before_m": math.nan, "rms_error_after_m": math.nan,
+           "residual_offset_m": math.nan, "time_sat_upper_after_s": math.nan,
+           "time_sat_lower_after_s": math.nan, "control_energy_after_N2_s": math.nan,
+           "control_variation_after_N": math.nan}
     after = t >= t_event - 1e-9
     if not (np.all(np.isfinite(e)) and np.any(after)):
         return out
-    before = (t >= (t_event - 10.0 if t_pre is None else t_pre) - 1e-9) & (t < t_event - 1e-9)
+    t_pre_end = t_event if t_pre_end is None else t_pre_end
+    before = (t >= (t_pre_end - 10.0 if t_pre is None else t_pre) - 1e-9) \
+        & (t < t_pre_end - 1e-9)
     e_pre = float(np.mean(e[before])) if np.any(before) else 0.0
+    v_pre = float(np.mean(ev[before])) if np.any(before) else 0.0
+    steady = t >= t[-1] - s["steady_window_s"] - 1e-9
     out.update(error_before_m=e_pre, peak_deviation_m=float(np.max(np.abs(e[after] - e_pre))),
-               peak_abs_error_after_m=float(np.max(np.abs(e[after]))))
-    outside = np.flatnonzero(after & ((np.abs(e) > s["position_tolerance_m"])
-                                      | (np.abs(ev) > s["velocity_tolerance_m_s"])))
-    if outside.size == 0:
-        t_back = float(t_event)
-    elif outside[-1] == t.size - 1:
-        return out
-    else:
-        t_back = float(t[outside[-1] + 1])
-    if t_back <= t[-1] - s["settle_hold_s"] + 1e-9:
-        out.update(recovery_time_s=t_back - float(t_event), recovered=True)
+               peak_abs_error_after_m=float(np.max(np.abs(e[after]))),
+               peak_velocity_deviation_m_s=float(np.max(np.abs(ev[after] - v_pre))),
+               rms_error_after_m=float(np.sqrt(np.mean(e[after] ** 2))),
+               residual_offset_m=float(np.mean(e[steady])) - e_pre)
+    dt = float(t[1] - t[0])
+    steps = after[:-1]
+    if "sat_upper" in arrays:
+        out["time_sat_upper_after_s"] = float(np.count_nonzero(np.asarray(arrays["sat_upper"])[steps]) * dt)
+        out["time_sat_lower_after_s"] = float(np.count_nonzero(np.asarray(arrays["sat_lower"])[steps]) * dt)
+    if "F_applied" in arrays:
+        F = np.asarray(arrays["F_applied"], dtype=float)[steps]
+        out["control_energy_after_N2_s"] = float(np.sum(F**2) * dt)
+        out["control_variation_after_N"] = float(np.sum(np.abs(np.diff(F))))
+
+    def back(centre):
+        outside = np.flatnonzero(after & ((np.abs(e - centre) > s["position_tolerance_m"])
+                                          | (np.abs(ev) > s["velocity_tolerance_m_s"])))
+        if outside.size == 0:
+            t_back = float(t_event)
+        elif outside[-1] == t.size - 1:
+            return math.nan
+        else:
+            t_back = float(t[outside[-1] + 1])
+        return t_back - float(t_event) if t_back <= t[-1] - s["settle_hold_s"] + 1e-9 \
+            else math.nan
+
+    for name, flag, centre in (("recovery_time_s", "recovered", 0.0),
+                               ("return_time_s", "returned", e_pre)):
+        value = back(centre)
+        out[name], out[flag] = value, math.isfinite(value)
     return out

@@ -1,0 +1,39 @@
+# Canonical comparison of the frozen design families (Phase 3A).
+# The Phase 2A evaluation (config/evaluation/phase2a.yaml) run again, unchanged in
+# scenarios, seeds, objective and designs, with the simulation code of Phase 2B and later
+# (time-indexed noise). results/phase2a/evaluation stays as the historical record; this
+# output is the comparison dataset for all later analysis.
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+objective: config/tuning/ensemble_objective.yaml
+controllers: [pid, lqr, mpc, mppi]
+batch: [pid, lqr]
+workers: 12
+chunk: 1
+output: results/phase3a/canonical
+tuning_records: results/phase2a/tuning/ensemble_matched
+
+sets:
+  nominal:
+    ensemble: config/ensembles/phase2a/train.yaml
+    anchor_only: true
+    seeds: {mppi: [2000, 2001, 2002, 2003, 2004]}
+  validation:
+    ensemble: config/ensembles/phase2a/validation.yaml
+    seeds: {mppi: [1000, 1001]}
+  test:
+    ensemble: config/ensembles/phase2a/test.yaml
+    seeds: {mppi: [2000, 2001]}
+  regulation_test:
+    ensemble: config/ensembles/phase2a/regulation_test.yaml
+    kind: regulation
+    windows: [[240.0, 300.0], [2700.0, 3000.0], [5700.0, 6000.0]]
+    seeds: {mppi: [2000]}
+
+distribution_sets: [test]
+trajectories:
+  - {set: nominal, scenario: train-anchor, t_max: 150.0}
+  - {set: test, scenario: test-003, t_max: 300.0}
+  - {set: test, scenario: test-010, t_max: 300.0}
+  - {set: regulation_test, scenario: regulation_test-anchor, log_t: true, error_limit_mm: 30.0}

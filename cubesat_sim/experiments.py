@@ -40,7 +40,10 @@ Factors. Each has a `path` (or a list of paths that receive the same value) and 
     levels:   [{label, set: {path: value}}]     explicit levels that set several paths
 
 and optionally `baseline` (the level that leaves the base scenario unchanged; 1 for
-relative factors), `label` and `unit` for figures.
+relative factors), `label` and `unit` for figures, and `inactive`: a level at which the
+factor switches its disturbance off (an amplitude of zero), so that the other factors
+have no effect. A grid then holds ONE condition with that level, the other factors left
+at the base scenario, instead of repeating the same physical case for each of them.
 
 Designs.
 
@@ -86,7 +89,7 @@ SPEC_KEYS = {"name", "description", "base", "overrides", "controllers", "familie
              "factors", "design", "replications", "controller_seeds", "analysis", "summary",
              "execution", "plots", "output", "reduced"}
 FACTOR_KEYS = {"path", "values", "relative", "range", "scale", "levels", "baseline", "label",
-               "unit"}
+               "unit", "inactive"}
 DESIGNS = ("grid", "sweep", "list", "random", "lhs", "sobol", "ensemble", "cross")
 SCENARIO_ROOTS = ("true_plant", "initial_state", "reference", "simulation", "disturbance",
                   "measurement", "metrics")
@@ -101,7 +104,7 @@ def is_metric(name):
 
     from .metrics import UNITS
     base = name.split("__")[0]
-    return (base in UNITS or base == "wall_s"
+    return (base in UNITS or base in ("wall_s", "valid", "objectives_met", "outcome")
             or re.match(r"(w\d+_|h_|ev_[A-Za-z0-9]+_)\w+$", base) is not None)
 
 
@@ -324,7 +327,9 @@ def check_spec(spec):
     keep = execution.setdefault("trajectories", {"keep": "none"})
     if isinstance(keep, str):
         keep = execution["trajectories"] = {"keep": keep}
-    _only(keep, ("keep", "conditions", "replicates"), "execution.trajectories")
+    _only(keep, ("keep", "conditions", "replicates", "stride"), "execution.trajectories")
+    if not (isinstance(keep.setdefault("stride", 1), int) and keep["stride"] >= 1):
+        _fail("execution.trajectories.stride must be a positive integer")
     if keep.setdefault("keep", "none") not in ("none", "all", "baseline", "conditions"):
         _fail("execution.trajectories.keep must be none, all, baseline or conditions")
     keep.setdefault("replicates", 1)
@@ -427,8 +432,18 @@ def _design_points(design, factors):
     kind = design["type"]
     names = design.get("factors", list(factors))
     if kind == "grid":
-        combos = itertools.product(*[_levels(factors[n]) for n in names])
-        return [(dict(zip(names, combo)), None) for combo in combos]
+        points, seen = [], set()
+        for combo in itertools.product(*[_levels(factors[n]) for n in names]):
+            levels = dict(zip(names, combo))
+            off = {n: v for n, v in levels.items()
+                   if _same(v, factors[n].get("inactive", _MISSING))}
+            if off:                       # the other factors are irrelevant: one condition
+                levels = off
+            identity = json.dumps(to_jsonable(levels), sort_keys=True)
+            if identity not in seen:
+                seen.add(identity)
+                points.append((levels, None))
+        return points
     if kind == "sweep":
         points = [({}, None)]
         for name in names:
@@ -659,7 +674,10 @@ def _analysis(spec, scenario):
             if event.get("edge", "start") == "end":
                 if "duration_s" not in part:
                     _fail(f"analysis.events {event['name']!r}: the component has no end")
-                t += float(part["duration_s"])
+                # the operating point before the disturbance: the 10 s before its onset
+                events.append({"name": str(event["name"]), "t_s": t + float(part["duration_s"]),
+                               "pre_s": [t - 10.0, t]})
+                continue
         events.append({"name": str(event["name"]), "t_s": t})
     if events:
         out["events"] = events
@@ -732,7 +750,8 @@ def requests(spec, conditions, output=None):
                     out_requests.append(Request(
                         controller, varied, tuple(definitions), seed=seed,
                         batch=controller in spec["execution"]["batch"], windows=windows,
-                        analyses=tuple(analyses), trajectories=tuple(paths)))
+                        analyses=tuple(analyses), trajectories=tuple(paths),
+                        stride=spec["execution"]["trajectories"]["stride"]))
                     out_runs.append(rows)
     return out_requests, out_runs
 
