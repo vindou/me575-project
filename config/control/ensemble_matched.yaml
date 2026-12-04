@@ -1,7 +1,7 @@
-# Controller settings selected by experiments/tune_controllers.py
-# from config/tuning/ensemble_matched.yaml (last update 2026-12-04).
+# Controller settings selected by experiments/tune_ensemble.py
+# from config/tuning/ensemble_matched.yaml (2026-12-04).
 # These are fixed designs: robustness experiments load this file and do not retune.
-# Search records: results/tuning/. Method: docs/tuning_methodology.md.
+# Search records: results/phase2a/tuning/ensemble_matched/. Method: docs/ensemble_tuning.md.
 controllers:
   pid:
     update_interval_s: 0.5
@@ -26,3 +26,18 @@ controllers:
     r_control: 0.0001212382712954598
     q_terminal_position: 16.93023779395399
     q_terminal_velocity: 0.09403516847794388
+  mppi:
+    update_interval_s: 0.5
+    first_iterations: 40
+    q_position: 1.0
+    horizon_s: 20.0
+    samples: 512
+    iterations: 16
+    noise_knots: 8
+    noise_sigma: 0.1948568756274122
+    final_sigma_fraction: 0.01789072065774447
+    temperature: 0.0022887162781777973
+    q_velocity: 0.1397043789187038
+    r_control: 0.00015276922218176973
+    q_terminal_position: 82.49437732456116
+    q_terminal_velocity: 51.446380513309805

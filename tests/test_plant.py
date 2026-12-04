@@ -124,7 +124,7 @@ def test_acceleration_authority_and_minimum_time():
     x = th.zoh_step(x, -0.01, PLANT.mass, mt["t_total_s"] - mt["t_switch_s"])
     np.testing.assert_allclose(x, [1.0, 0.0], atol=1e-12)
     assert mt["t_total_s"] == pytest.approx(49.4, abs=0.05)
-    with pytest.raises(ValueError, match="rest-to-rest"):
+    with pytest.raises(ValueError, match="ends at rest"):
         th.minimum_time_maneuver(1.0, PLANT, 0.0)
 
 

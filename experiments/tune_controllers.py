@@ -42,17 +42,18 @@ def load_tuning(path):
     return config
 
 
-def write_control_file(path, tuning_path, selected):
+def write_control_file(path, tuning_path, selected, script="experiments/tune_controllers.py",
+                       records="results/tuning/", method="docs/tuning_methodology.md"):
     """Replace the settings of the tuned controllers in the control file."""
     path = Path(path)
     current = yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else {}
     controllers = dict((current or {}).get("controllers") or {})
     controllers.update(selected)
     header = (
-        f"# Controller settings selected by experiments/tune_controllers.py\n"
+        f"# Controller settings selected by {script}\n"
         f"# from {Path(tuning_path).as_posix()} (last update {date.today().isoformat()}).\n"
         f"# These are fixed designs: robustness experiments load this file and do not retune.\n"
-        f"# Search records: results/tuning/. Method: docs/tuning_methodology.md.\n")
+        f"# Search records: {records}. Method: {method}.\n")
     order = [n for n in ("pid", "lqr", "mpc", "mppi") if n in controllers]
     order += [n for n in controllers if n not in order]
     body = yaml.safe_dump({"controllers": {n: controllers[n] for n in order}},

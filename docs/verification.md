@@ -18,8 +18,15 @@ default.
 
 | Command | Collected | Passed | Failed | Skipped | Time |
 |---|---|---|---|---|---|
-| `python -m pytest` | 224 (15 slow deselected) | 224 | 0 | 0 | 153 s |
-| `python -m pytest -m "slow or not slow"` | 239 | 239 | 0 | 0 | 288 s |
+| `python -m pytest` | 262 (17 slow deselected) | 262 | 0 | 0 | 92 s |
+| `python -m pytest -m "slow or not slow"` | 279 | 279 | 0 | 0 | 172 s |
+
+These are the runs for the Phase 2A commit, with all four ensemble designs in
+`config/control/ensemble_matched.yaml`. Phase 1 recorded 224 and 239 items; Phase 2A
+added 40 (`test_ensembles.py`, `test_ensemble_tuning.py`). One Phase 1 expectation was
+corrected: `test_plant.py` matched the old wording of an error message that Phase 2A
+changed when the minimum-time formula gained an initial velocity; the check itself (a
+zero external force is rejected) is unchanged.
 
 Both runs were made while other jobs used the machine, so the times are upper
 estimates. The complete run was made with the final tuned settings in
@@ -45,6 +52,8 @@ Numbers of tests are pytest items; parametrized tests count once per parameter s
 | `test_mpc.py` | 33 (2) | prediction against the plant without disturbance; the model has no disturbance and uses nominal parameters; stage and terminal cost by hand; bounded parameterization; gradient against finite differences; solver against the exact optimum; iteration budgets; first action applied and warm start shifted; non-finite measurement handled; closed-loop diagnostics and limits; holds short of the reference under the unknown force; permanent overshoot with a short horizon and no braking force; invalid settings |
 | `test_mppi.py` | 24 (1) | sample dimensions, unperturbed sample and clipping; noise knots; sample costs equal the shared cost; weights and their numerical stability; annealing schedule; sample trace; first action and warm start; seeds and reset; closed-loop diagnostics and limits; performance over several seeds; invalid settings and seeds |
 | `test_tuning.py` | 7 | objective terms; infeasible and unsettled candidates; objective validation; sampling and range shrinking; reproducible search that records every candidate; rejected and stochastic candidates; the tuning files |
+| `test_ensembles.py` | 19 | seeded and reproducible sampling; ranges; space filling; the anchor is the base scenario; recorded sets load back identically; training, validation and test sets share no seed, id, operating point or noise seed; the scenarios an ensemble builds (true plant, force, noise, seeds) with the nominal plant unchanged; minimum time with an initial velocity |
+| `test_ensemble_tuning.py` | 21 (2) | batch simulation equals single simulations for every controller; scenario-relative scales; mean–CVaR aggregate against hand values; infeasible and unsettled runs; regulation score; run keys; the evaluator's cache, resumption after a truncated file and compressed archive; worker processes; paired environment seeds across controllers; staged search with a small budget (reproducible, records every candidate, pinned designs, held-out sets never read); the two design families load through the factory |
 | `test_benchmarking_viz.py` | 10 | latency statistics; benchmark states follow the simulated loop; synthesis timing; timing metadata; fixed styles; nominal figures; generic experiment figures; interactive figure and table |
 | `test_scripts.py` | 8 (8) | `run_sim.py` for each controller and with bad input; the tuning script without writing; both notebooks run as scripts |
 

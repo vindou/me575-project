@@ -1,0 +1,182 @@
+[
+ {
+  "variant": "Phase 1 design",
+  "overrides": {},
+  "ss_mean_error_mm": 16.738025802134004,
+  "ss_rms_velocity_mm_s": 0.012482089441352671,
+  "settling_time_s": 47.150000000000006,
+  "overshoot_percent": 0.0,
+  "control_variation_N": 0.247068163098662,
+  "wall_s": 3.219666625140235
+ },
+ {
+  "variant": "noise_knots = 8",
+  "overrides": {
+   "noise_knots": 8
+  },
+  "ss_mean_error_mm": 14.947478777106168,
+  "ss_rms_velocity_mm_s": 0.028269592901438947,
+  "settling_time_s": 47.2,
+  "overshoot_percent": 0.0,
+  "control_variation_N": 0.5945451202815655,
+  "wall_s": 3.885169541928917
+ },
+ {
+  "variant": "noise_knots = 16",
+  "overrides": {
+   "noise_knots": 16
+  },
+  "ss_mean_error_mm": 18.98931626111344,
+  "ss_rms_velocity_mm_s": 0.15140373029801302,
+  "settling_time_s": 60.550000000000004,
+  "overshoot_percent": 3.7113419630729005,
+  "control_variation_N": 1.997820213021663,
+  "wall_s": 3.979519374901429
+ },
+ {
+  "variant": "noise_knots = N (independent)",
+  "overrides": {
+   "noise_knots": null
+  },
+  "ss_mean_error_mm": 51.48304659881766,
+  "ss_rms_velocity_mm_s": 0.27580943730834145,
+  "settling_time_s": NaN,
+  "overshoot_percent": 2.8102685750434286,
+  "control_variation_N": 4.0440041076653515,
+  "wall_s": 6.216736000031233
+ },
+ {
+  "variant": "iterations = 16",
+  "overrides": {
+   "iterations": 16
+  },
+  "ss_mean_error_mm": 14.297539173634513,
+  "ss_rms_velocity_mm_s": 0.009740442309230464,
+  "settling_time_s": 47.0,
+  "overshoot_percent": 0.0,
+  "control_variation_N": 0.2664025905489954,
+  "wall_s": 8.872632167069241
+ },
+ {
+  "variant": "iterations = 32",
+  "overrides": {
+   "iterations": 32
+  },
+  "ss_mean_error_mm": 12.49657782963624,
+  "ss_rms_velocity_mm_s": 0.005647127338170129,
+  "settling_time_s": 47.45,
+  "overshoot_percent": 0.7604286104867519,
+  "control_variation_N": 0.2618425766729279,
+  "wall_s": 17.051794125000015
+ },
+ {
+  "variant": "samples = 1024",
+  "overrides": {
+   "samples": 1024
+  },
+  "ss_mean_error_mm": 16.553644503385346,
+  "ss_rms_velocity_mm_s": 0.01013799267917309,
+  "settling_time_s": 47.150000000000006,
+  "overshoot_percent": 0.0,
+  "control_variation_N": 0.20383902599268236,
+  "wall_s": 5.723089332925156
+ },
+ {
+  "variant": "samples = 128",
+  "overrides": {
+   "samples": 128
+  },
+  "ss_mean_error_mm": 18.211440793357745,
+  "ss_rms_velocity_mm_s": 0.04059507220372883,
+  "settling_time_s": 47.2,
+  "overshoot_percent": 0.0,
+  "control_variation_N": 0.42777942321967044,
+  "wall_s": 1.0944712918717414
+ },
+ {
+  "variant": "final_sigma_fraction = 0.3",
+  "overrides": {
+   "final_sigma_fraction": 0.3
+  },
+  "ss_mean_error_mm": 15.323619785721746,
+  "ss_rms_velocity_mm_s": 0.010431706988598449,
+  "settling_time_s": 47.1,
+  "overshoot_percent": 0.0,
+  "control_variation_N": 0.27539774622111923,
+  "wall_s": 2.3968609168659896
+ },
+ {
+  "variant": "final_sigma_fraction = 1 (no annealing)",
+  "overrides": {
+   "final_sigma_fraction": 1.0
+  },
+  "ss_mean_error_mm": 15.50421674932225,
+  "ss_rms_velocity_mm_s": 0.017363827044807073,
+  "settling_time_s": 47.400000000000006,
+  "overshoot_percent": 0.44625212151137017,
+  "control_variation_N": 0.373339084160714,
+  "wall_s": 2.384208000032231
+ },
+ {
+  "variant": "temperature x 10",
+  "overrides": {
+   "temperature": 0.0507
+  },
+  "ss_mean_error_mm": 22.684836795562614,
+  "ss_rms_velocity_mm_s": 0.018423388878813583,
+  "settling_time_s": NaN,
+  "overshoot_percent": 0.0,
+  "control_variation_N": 0.2881345317225401,
+  "wall_s": 2.4150632498785853
+ },
+ {
+  "variant": "temperature x 100",
+  "overrides": {
+   "temperature": 0.507
+  },
+  "ss_mean_error_mm": 50.56879538098029,
+  "ss_rms_velocity_mm_s": 0.0386843519734415,
+  "settling_time_s": NaN,
+  "overshoot_percent": 0.0,
+  "control_variation_N": 0.3226870200477334,
+  "wall_s": 2.4143522079102695
+ },
+ {
+  "variant": "noise_sigma = 0.3",
+  "overrides": {
+   "noise_sigma": 0.3
+  },
+  "ss_mean_error_mm": 17.57299813900417,
+  "ss_rms_velocity_mm_s": 0.019992193674438063,
+  "settling_time_s": 47.300000000000004,
+  "overshoot_percent": 0.19025952142956992,
+  "control_variation_N": 0.47232833740463365,
+  "wall_s": 2.4563085408881307
+ },
+ {
+  "variant": "noise_knots = 16, iterations = 16",
+  "overrides": {
+   "noise_knots": 16,
+   "iterations": 16
+  },
+  "ss_mean_error_mm": 15.95724791188802,
+  "ss_rms_velocity_mm_s": 0.11521083214297106,
+  "settling_time_s": 57.75,
+  "overshoot_percent": 2.250181607686552,
+  "control_variation_N": 1.717035876302993,
+  "wall_s": 11.044385625049472
+ },
+ {
+  "variant": "noise_knots = N, iterations = 16",
+  "overrides": {
+   "noise_knots": null,
+   "iterations": 16
+  },
+  "ss_mean_error_mm": 44.946638930110936,
+  "ss_rms_velocity_mm_s": 0.27271970328541434,
+  "settling_time_s": NaN,
+  "overshoot_percent": 1.1341111425333894,
+  "control_variation_N": 4.28120618620738,
+  "wall_s": 11.005855416879058
+ }
+]

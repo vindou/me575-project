@@ -93,7 +93,10 @@ def main():
                   f"{s['cvar']:.3f}, worst {s['worst']:.3f}), settled {s['settled']}/{s['n']}")
         print(f"  selected candidate {chosen['id']} ({chosen['origin']}): {chosen['settings']}")
     if selected and not args.no_write:
-        write_control_file(ROOT / config["control_file"], args.tuning, selected)
+        write_control_file(ROOT / config["control_file"], args.tuning, selected,
+                           script="experiments/tune_ensemble.py",
+                           records=f"results/phase2a/tuning/{config['name']}/",
+                           method="docs/ensemble_tuning.md")
         print(f"wrote {config['control_file']}")
 
 

@@ -7,7 +7,7 @@ objective: config/tuning/ensemble_objective.yaml
 controllers: [pid, lqr, mpc, mppi]
 batch: [pid, lqr]               # controllers simulated in batches (see evaluation.py)
 workers: 6
-chunk: 8
+chunk: 1
 output: results/phase2a/evaluation
 tuning_records: results/phase2a/tuning/ensemble_matched
 
