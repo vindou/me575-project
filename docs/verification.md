@@ -18,15 +18,33 @@ default.
 
 | Command | Collected | Passed | Failed | Skipped | Time |
 |---|---|---|---|---|---|
-| `python -m pytest` | 262 (17 slow deselected) | 262 | 0 | 0 | 92 s |
-| `python -m pytest -m "slow or not slow"` | 279 | 279 | 0 | 0 | 172 s |
+| `python -m pytest` | 415 (20 slow deselected) | 415 | 0 | 0 | 105 s |
+| `python -m pytest -m "slow or not slow"` | 435 | 435 | 0 | 0 | 235 s |
 
-These are the runs for the Phase 2A commit, with all four ensemble designs in
-`config/control/ensemble_matched.yaml`. Phase 1 recorded 224 and 239 items; Phase 2A
-added 40 (`test_ensembles.py`, `test_ensemble_tuning.py`). One Phase 1 expectation was
-corrected: `test_plant.py` matched the old wording of an error message that Phase 2A
-changed when the minimum-time formula gained an initial velocity; the check itself (a
-zero external force is rejected) is unchanged.
+These are the runs for Phase 2B, made with the reduced experiment datasets present
+(without any dataset under `results/experiments` the notebook test for
+`explore_experiment.py` is skipped: 434 passed, 1 skipped). History of the item count:
+Phase 1 239, Phase 2A 279 (40 added in `test_ensembles.py` and
+`test_ensemble_tuning.py`), Phase 2B 435 (156 added in `test_noise_models.py`,
+`test_experiment_metrics.py`, `test_experiments.py` and `test_scripts.py`).
+
+Existing tests changed in Phase 2A and 2B, and why:
+
+- `test_plant.py`: matched the old wording of an error message that Phase 2A changed
+  when the minimum-time formula gained an initial velocity. The check itself (a zero
+  external force is rejected) is unchanged.
+- `test_ensembles.py`: "a measurement model with zero noise equals the identity" was an
+  exact comparison and is now a comparison to $10^{-12}$ m. The time-indexed noise
+  model adds `0 * sample` instead of branching, which differs from the identity by
+  rounding ($10^{-16}$).
+- `test_sim.py`: a stochastic force in a test scenario now states its sampling
+  interval, which the model requires.
+
+During Phase 2B the new tests found: a metric name in six templates that does not exist
+(`ss_error_m`), which produced empty figures and led to the validation of metric and
+factor names; a job format change that broke a direct caller of `run_job` (made
+backward compatible); and a design-family file without a controller being detected
+only at run time (now at load time).
 
 Both runs were made while other jobs used the machine, so the times are upper
 estimates. The complete run was made with the final tuned settings in
@@ -54,8 +72,11 @@ Numbers of tests are pytest items; parametrized tests count once per parameter s
 | `test_tuning.py` | 7 | objective terms; infeasible and unsettled candidates; objective validation; sampling and range shrinking; reproducible search that records every candidate; rejected and stochastic candidates; the tuning files |
 | `test_ensembles.py` | 19 | seeded and reproducible sampling; ranges; space filling; the anchor is the base scenario; recorded sets load back identically; training, validation and test sets share no seed, id, operating point or noise seed; the scenarios an ensemble builds (true plant, force, noise, seeds) with the nominal plant unchanged; minimum time with an initial velocity |
 | `test_ensemble_tuning.py` | 21 (2) | batch simulation equals single simulations for every controller; scenario-relative scales; mean–CVaR aggregate against hand values; infeasible and unsettled runs; regulation score; run keys; the evaluator's cache, resumption after a truncated file and compressed archive; worker processes; paired environment seeds across controllers; staged search with a small budget (reproducible, records every candidate, pinned designs, held-out sets never read); the two design families load through the factory |
+| `test_noise_models.py` | 31 | sinusoid magnitude, frequency and phase; constant plus sinusoid; activation windows with absolute-time phase; multisine; step and pulse timing in the recorded force history; composition; rejected components; white and Gauss–Markov force statistics (mean, standard deviation, autocorrelation against $e^{-k\Delta/\tau}$), hold and activation; reproducibility and seeding; independent sub-streams of summed components; force history independent of the plant step; intervals without braking or forward authority against the analytical duration; measurement noise distribution (bias, standard deviations, channel correlation, whiteness); temporally correlated measurement noise; percent levels with fixed scales; controllers at 2 Hz and 4 Hz receive the same perturbation at common instants; common random numbers across PID, LQR and MPPI; each of the three seeds changes its own stream only |
+| `test_experiment_metrics.py` | 24 | synthetic data with known answers: harmonic fit (amplitude, phase, bias; in noise and with a second harmonic), gain and phase sign convention, whole-period window after the transient, transient flag, zero amplitude, phase wrapping; recovery time of an exponential return, undefined recovery, deviation relative to the pre-event error; drift, bias and error statistics of a linear error; saturation fractions and thrust statistics; boundedness flag; mean, standard deviation, quantiles, CVaR and $t$ interval against closed forms; coverage of the $t$ interval by simulation; Wilson interval values; seeded bootstrap; failures counted and kept in rates; paired differences with incomplete pairs and sign test; change relative to the baseline |
+| `test_experiments.py` | 98 | grid, sweep, list, random, LHS, Sobol, anchored, crossed and recorded-ensemble designs (order, reproducibility, ranges, stratification); multi-path levels and overrides; training-envelope flag; 26 invalid specifications and 5 invalid conditions rejected with a message; invalid controller designs rejected before any run; reduced variants; true-plant factors never change the nominal model or the controller design; a varied setting leaves all others and the family file unchanged; integer settings stay integers; shared environment seeds across conditions, controllers and families; per-condition noise; complete dataset (files, types, flags, summary, provenance, log); retained trajectory equals a direct simulation; resume from a cache with a truncated line; regenerated trajectory file; identical runs simulated once and reported; duplicate conditions dropped and counted; a run that raises is recorded and the others finish; non-finite runs count as failed; CSV round trip; dry run; same metrics as a plain evaluator request (shared with the ensemble tuning); harmonic and event analysis through the runner; latency per design; every plot type drawn with the simulator disabled, in PDF, SVG and PNG; interactive figure; misspelt columns and unknown plot types; all 15 templates expand and validate in full and reduced form, with fixed settings in studies 1–12 and a declared varied parameter in 13–15 |
 | `test_benchmarking_viz.py` | 10 | latency statistics; benchmark states follow the simulated loop; synthesis timing; timing metadata; fixed styles; nominal figures; generic experiment figures; interactive figure and table |
-| `test_scripts.py` | 8 (8) | `run_sim.py` for each controller and with bad input; the tuning script without writing; both notebooks run as scripts |
+| `test_scripts.py` | 11 (11) | `run_sim.py` for each controller and with bad input; the tuning script without writing; the three notebooks run as scripts; a reduced experiment template through the command line with worker processes (dry run, run, resume, figures from the dataset); an invalid specification reported by the script |
 
 ## Independent checks used
 
@@ -71,10 +92,24 @@ Numbers of tests are pytest items; parametrized tests count once per parameter s
 - **Simulation.** Counting controller calls and comparing hold patterns sample by
   sample; analytical impulse of piecewise disturbances.
 
+## Reduced experiments (Phase 2B)
+
+Besides the tests, the reduced variant of each of the 15 experiment templates was run
+end to end (all four controllers, both families, worker processes, analysis, dataset,
+figures): `results/experiments/<name>_reduced/`. Their `provenance.json` files record
+the commit, the package versions and the counts of simulated, cached and failed runs.
+They exercise the infrastructure; they are too small to support conclusions about the
+controllers.
+
 ## Not covered
 
-- Robustness to noise, parameter error and time-varying disturbances is not evaluated
-  in this phase; the tests check only that these interfaces work.
+- Robustness to noise, parameter error and time-varying disturbances has not been
+  evaluated: the full experiment matrices of Phase 3 have not been run. The tests and
+  reduced experiments check that the infrastructure is correct.
+- Parallel execution is tested with two worker processes; behaviour after a worker
+  process is killed is not tested.
+- Statistical tests of the noise generators use fixed seeds and tolerances of a few
+  standard errors; they would not detect small deviations from normality.
 - Timing tests check structure and plausibility, not absolute values.
 - Figures are checked for successful drawing and consistent styles, not for appearance;
   appearance was inspected manually.
