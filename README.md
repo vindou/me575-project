@@ -45,6 +45,8 @@ Two design families are kept side by side, both loaded through the same factory:
 | [docs/nominal_results.md](docs/nominal_results.md) | nominal comparison, metric definitions, findings, timing |
 | [docs/ensemble_tuning.md](docs/ensemble_tuning.md) | Phase 2A: scenario ensembles, risk-sensitive objective, staged search, selection |
 | [docs/phase2a_results.md](docs/phase2a_results.md) | Phase 2A: selected designs, nominal vs ensemble families on validation, test and long runs |
+| [docs/experiments.md](docs/experiments.md) | Phase 2B: declarative experiments, specification schema, datasets, figures, the 15 study templates |
+| [docs/experiment_metrics.md](docs/experiment_metrics.md) | Phase 2B: every metric, the harmonic response estimate, statistics and their interpretation |
 | [docs/literature_review.md](docs/literature_review.md), [docs/references.bib](docs/references.bib) | sources for parameters and methods |
 | [docs/architecture.md](docs/architecture.md) | code structure and interfaces |
 | [docs/verification.md](docs/verification.md) | test suite, what it covers, last recorded run |
@@ -105,6 +107,24 @@ and the simulations are deterministic on one machine; across machines and librar
 versions, floating-point differences can change which candidate wins a close search.
 Timing results depend on the host.
 
+## Controlled experiments (Phase 2B)
+
+Robustness, sensitivity and computational studies are YAML files run by one script; the
+controller designs are fixed.
+
+    python experiments/run_experiment.py config/experiments/08_mass_uncertainty.yaml --dry-run   # expand and validate
+    python experiments/run_experiment.py config/experiments/08_mass_uncertainty.yaml --reduced   # small representative run
+    python experiments/run_experiment.py config/experiments/*.yaml --reduced --workers 12        # all 15 reduced studies (minutes)
+    python experiments/run_experiment.py config/experiments/08_mass_uncertainty.yaml --workers 12 # full study
+    python experiments/plot_experiment.py results/experiments/08_mass_uncertainty_reduced        # figures from the dataset only
+    marimo edit notebooks/explore_experiment.py                                                   # interactive inspection
+
+Each run writes a dataset (`runs.csv`, `summary.csv`, conditions, designs, provenance,
+log, optional trajectories, figures) to `results/experiments/<name>`; running the
+command again resumes it. The reduced versions of all 15 templates are in the
+repository under `results/experiments/*_reduced/`. The full Phase 3 matrices have not
+been run. See [docs/experiments.md](docs/experiments.md).
+
 ## Configuration
 
 - `config/plant/cubesat_6u.yaml`: mass, thrust limit, thrust effectiveness.
@@ -118,6 +138,9 @@ Timing results depend on the host.
 - `config/ensembles/phase2a.yaml` and `config/ensembles/phase2a/*.yaml`: the ranges and
   the recorded training, validation, regulation and held-out test scenario sets.
 - `config/evaluation/phase2a.yaml`: which families and sets the comparison uses.
+- `config/experiments/*.yaml`: experiment specifications: controllers and families, base
+  scenario, factors and their levels, design, replications and seeds, analysis,
+  execution, figures, and a `reduced` variant.
 
 Unknown keys and invalid values are rejected with a message naming the key.
 

@@ -1,0 +1,26 @@
+# Phase 3 study 1: nominal-tuned against ensemble-tuned designs on the held-out test set.
+name: 01_family_comparison
+description: >
+  Both design families on the recorded held-out operating points of Phase 2A (constant
+  force, plant, displacement, initial velocity and noise level vary together). All
+  controller settings are fixed.
+base: config/scenarios/nominal_matched.yaml
+controllers: [pid, lqr, mpc, mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+design: {type: ensemble, file: config/ensembles/phase2a/test.yaml}
+controller_seeds: {mppi: [2000, 2001]}
+summary:
+  metrics: [iae_m_s, ss_rms_error_m, settling_time_s, overshoot_fraction, impulse_N_s]
+  group_by: [controller, family]
+execution: {workers: 6, trajectories: {keep: conditions, conditions: [c0000, c0003]}}
+plots:
+  - {type: families, y: iae_m_s}
+  - {type: distribution, y: ss_rms_error_m, log_y: true}
+  - {type: distribution, y: settling_time_s, name: distribution_settling_time}
+  - {type: paired, y: iae_m_s, a: nominal, b: ensemble}
+  - {type: timeseries, condition: c0003, name: timeseries_c0003}
+reduced:
+  design: {first: 6}
+  controller_seeds: {mppi: [2000]}

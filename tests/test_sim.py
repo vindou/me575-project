@@ -205,7 +205,7 @@ def test_disturbance_acts_only_on_the_plant(scenario):
 
 
 def test_stochastic_disturbance_statistics_and_stream_independence():
-    comp = {"components": [{"type": "gaussian_noise", "std_N": 0.003}]}
+    comp = {"components": [{"type": "gaussian_noise", "std_N": 0.003, "interval_s": 0.05}]}
     sc = make_scenario(disturbance=comp, simulation={"dt_s": 0.05, "duration_s": 200.0},
                        measurement={"type": "gaussian_noise", "position_std_m": 0.01})
     r = simulate(sc, constant_controller(0.0))

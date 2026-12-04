@@ -11,6 +11,7 @@ cubesat_sim/
   thruster1d.py        plant: parameters, saturation, dynamics, RK4, exact ZOH model, analysis
   disturbances.py      external forces d(t, x, key); composable
   measurements.py      measurement models y = h(t, x, state, key)
+  noise.py             time-indexed random sequences used by both
   controllers/
     base.py            Controller container, Reference, argument checks, random streams
     pid.py  lqr.py     classical controllers
@@ -25,8 +26,12 @@ cubesat_sim/
   ensembles.py         scenario ensembles: seeded space-filling sampling, recorded definitions
   evaluation.py        cached, parallel evaluation of designs on scenario sets
   ensemble_tuning.py   staged search over ensembles
+  experiments.py       declarative experiments: specification, validation, expansion
+  runner.py            runs an experiment and writes its dataset
+  stats.py             statistics of experiment datasets
   config.py            YAML scenarios and controller settings, validation
   viz.py               publication figures (matplotlib)
+  viz_experiments.py   figures made from experiment datasets
   viz_interactive.py   Plotly figures for the notebooks
 config/
   plant/               plant parameters
@@ -35,10 +40,13 @@ config/
   tuning/              objectives and search spaces
   ensembles/           ensemble specification and the recorded scenario sets
   evaluation/          which families and sets a comparison uses
+  experiments/         experiment specifications (templates of the Phase 3 studies)
 experiments/           Phase 1: tune_controllers.py, nominal.py, investigate.py
                        Phase 2A: make_ensembles.py, tune_ensemble.py, evaluate_designs.py,
                        mppi_sampling_check.py
-notebooks/             marimo notebooks (compare_controllers.py, view_run.py)
+                       Phase 2B: run_experiment.py, plot_experiment.py
+notebooks/             marimo notebooks (compare_controllers.py, view_run.py,
+                       explore_experiment.py)
 tests/                 pytest suite
 docs/                  this documentation
 results/               saved tuning records, nominal runs, figures, investigations
@@ -66,8 +74,11 @@ scenario YAML ──load_scenario──► Scenario ──┬─ nominal plant, 
 - `true_plant` is what is simulated. Its mass, thrust limit and thrust effectiveness
   $\eta$ may differ from the nominal values.
 
-In Phase 1 the two are equal. The separation is exercised by tests that change the true
-mass, limit and effectiveness and check that the controller's design is unchanged.
+In the nominal scenario the two are equal. Plant uncertainty is expressed only through
+`true_plant`: ensembles and experiments change its mass, thrust limit and effectiveness
+(absolute values or multiples of the nominal ones) and can never address
+`nominal_plant`. Tests change the true plant and check that the controller's design
+record is unchanged.
 
 ## Controllers
 
@@ -128,8 +139,8 @@ for each controller update k = 0 .. M-1:          (outer scan, every T_c = hold 
 
 **Random streams.** `seeds: {controller, measurement, disturbance}` give three
 independent keys, `fold_in(key(seed), stream_id)`. MPPI draws from the controller
-stream, measurement noise and stochastic disturbances from theirs. Changing one seed
-leaves the other two sequences unchanged (tested).
+stream; the simulator hands the root keys of the other two to the measurement and
+disturbance models. Changing one seed leaves the other two sequences unchanged (tested).
 
 **Timing.** `simulate` reports compile-plus-run time and, on request, the time of a
 second, already compiled run. Per-update latencies are measured separately by
@@ -138,15 +149,49 @@ from a closed-loop run.
 
 ## Disturbances and measurements
 
-A disturbance is a callable `d(t, x, key) -> force` built from the scenario:
-`constant`, `piecewise` (including pulses), `sinusoid`, `gaussian_noise`, a Python
-function of $(t, x)$, and sums of these. It acts on the true plant only.
+A disturbance is a JAX pytree called as `d(t, x, key) -> force`, built from the
+`disturbance.components` list of the scenario and acting on the true plant only:
 
-A measurement model maps the true state to the measured state, with its own state and
-key: `identity` and `gaussian_noise` (standard deviations and biases per state) are
-implemented. Delay or quantization would be added here without changing a controller.
-`tests/test_sim.py` contains a synthetic model that perturbs the state and checks that
-the controller receives exactly the perturbed values.
+| `type` | Force |
+|---|---|
+| `constant` | `force_N` |
+| `step` | `force_N` for $t \ge$ `t_start_s` |
+| `pulse` | `force_N` for `t_start_s` $\le t <$ `t_start_s + duration_s` |
+| `piecewise` | sum of segments `{t_start_s, t_end_s, force_N}` |
+| `sinusoid` | `amplitude_N` $\sin(2\pi\,$`frequency_hz`$\,t +$ `phase_rad`$)$ |
+| `multisine` | sum of sinusoids (`amplitudes_N`, `frequencies_hz`, `phases_rad`) |
+| `gaussian_noise` | independent $N(0,$ `std_N`$^2)$ samples, one per `interval_s`, held |
+| `correlated_noise` | stationary Gauss–Markov force: `std_N`, `correlation_time_s`, sampled every `interval_s` |
+
+Components add up; the primary periodic disturbance $F_{d0} + A\sin(2\pi f t + \varphi)$
+is a constant plus a sinusoid. Periodic and stochastic components accept `t_start_s`
+and `duration_s`, so they can act from the start or be introduced during regulation;
+the phase always refers to the simulation time. Stochastic components need an explicit
+sampling interval. The force history is stored in every result (`F_dist`), and the
+metrics report the time during which it leaves no braking or no forward authority.
+
+A measurement model maps the true state to the measured state,
+$\hat p = p + b_p + \eta_p$, $\hat v = v + b_v + \eta_v$: `identity`, or
+`gaussian_noise` with standard deviations, constant biases, a correlation coefficient
+between the two channels and, optionally, a correlation time (`correlation_time_s`,
+`interval_s`). Levels are absolute or a percentage of a fixed scale stated next to it
+(`position_std_percent` with `position_scale_m`); see
+[experiment_metrics.md](experiment_metrics.md). A model with its own dynamics (delay,
+filter, quantization) is a new class with a carried state; `tests/test_sim.py` has an
+example.
+
+**Time-indexed noise** (`noise.py`). A stochastic model carries no state: the sample
+used at time $t$ is drawn from a key derived from the stream's root key and the index
+$\lfloor t/\Delta\rfloor$ of its sampling interval. Temporally correlated noise is a
+normalized moving average of that white sequence (unit variance, autocorrelation
+$\rho^{|k|}$ up to a truncation below $e^{-6}$). A realization therefore depends only
+on the seed and on time:
+
+- two controllers, two design families or two update rates on the same scenario
+  receive the same measurement perturbation at the same instant (common random
+  numbers; shared noise for multi-rate comparisons);
+- a stochastic force is the same sequence for every plant step that divides its
+  sampling interval.
 
 ## Scenarios
 
@@ -227,6 +272,41 @@ ensemble spec ──make_ensembles──► recorded sets (YAML: one row per sce
   search logic on top of these ([ensemble_tuning.md](ensemble_tuning.md)).
 - **Design families** are control files. Nothing in the simulator or the factory knows
   which family a design belongs to.
+
+## Experiments (Phase 2B)
+
+```
+experiment YAML ──load_spec──► specification ──expand──► conditions (scenario definitions,
+                                    │                      controller changes, flags)
+                                    │ check_designs: every controller design is built once
+                                    ▼
+                    requests(spec, conditions) ──► evaluation.Request list + run table
+                                    │
+                                    ▼
+                           Evaluator.evaluate  (the same cache, workers and batching
+                                    │           as the ensemble tuning)
+                                    ▼
+          runs.csv, summary.csv, conditions.json, designs.json, provenance.json,
+          log.jsonl, trajectories/      ──load_dataset──►  stats.py, viz_experiments.py,
+                                                           notebooks/explore_experiment.py
+```
+
+- **`experiments.py`** turns a specification into conditions. A condition is a scenario
+  definition (the base scenario with dotted-path changes) plus the controller settings
+  it intentionally varies. Generators: grid, one-factor sweep, explicit list, random,
+  Latin hypercube, Sobol, recorded ensemble sets, and crosses of these. It contains no
+  simulation code.
+- **`evaluation.py`** is shared with the ensemble tuning. For experiments it gained
+  per-run analysis (harmonic fit, recovery after events), trajectory files, exception
+  capture, and cache writes after every job. A run without analysis has the cache key
+  it had in Phase 2A.
+- **`runner.py`** writes the dataset and its provenance and is the only place that
+  knows the file layout.
+- **`stats.py`** and **`viz_experiments.py`** work on run rows and never simulate.
+
+The complete schema, the dataset and the templates are described in
+[experiments.md](experiments.md); metrics and statistics in
+[experiment_metrics.md](experiment_metrics.md).
 
 ## Figures
 

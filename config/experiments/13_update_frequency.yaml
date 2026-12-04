@@ -1,0 +1,40 @@
+# Phase 3 study 13: controller update frequency.
+name: 13_update_frequency
+description: >
+  The update interval of every controller is varied (intentionally varied design
+  parameter: update_interval_s). All other settings are fixed: no gain or weight is
+  searched again. What changes with the interval is only the necessary re-discretization:
+  the PID difference equations use the new interval, the LQR gain is recomputed from the
+  same Bryson weights for the new zero-order-hold model, and the horizons of MPC and
+  MPPI (fixed in seconds) span another number of steps. designs.json records each
+  resulting design. The plant step (0.05 s) is the same in all conditions.
+  Intervals above 2 s are not included: the ensemble MPPI design (20 s horizon, 8 noise
+  knots) cannot be built with fewer than 8 horizon steps, and the validation rejects it.
+base: config/scenarios/nominal_matched.yaml
+controllers: [pid, lqr, mpc, mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  update_interval:
+    path: controller.*.update_interval_s
+    values: [0.1, 0.25, 0.5, 1.0, 2.0]
+    baseline: 0.5
+    label: Update interval
+    unit: s
+design: {type: sweep}
+controller_seeds: {mppi: [0, 1, 2]}
+summary:
+  metrics: [iae_m_s, ss_mean_error_m, ss_rms_error_m, settling_time_s, overshoot_fraction,
+            control_variation_N]
+execution: {workers: 6, latency: {updates: 100}}
+plots:
+  - {type: sensitivity, x: update_interval, y: iae_m_s, log_x: true}
+  - {type: sensitivity, x: update_interval, y: ss_mean_error_m, log_x: true}
+  - {type: sensitivity, x: update_interval, y: settling_time_s, log_x: true}
+  - {type: success, x: update_interval, rate: settled, log_x: true}
+  - {type: tradeoff, x: latency_median_s, y: iae_m_s}
+reduced:
+  factors: {update_interval: {values: [0.25, 0.5, 1.0]}}
+  controller_seeds: {mppi: [0]}
+  execution: {latency: {updates: 30}}

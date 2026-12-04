@@ -1,0 +1,39 @@
+# Phase 3 study 14: MPC prediction horizon and optimization budget.
+name: 14_mpc_horizon_budget
+description: >
+  Two intentionally varied MPC design parameters: the prediction horizon (as a multiple
+  of each family's tuned horizon: 20 s nominal, 40 s ensemble) and the L-BFGS iterations
+  per update (both families were tuned to 50). Weights, update interval and every other
+  setting are fixed.
+base: config/scenarios/nominal_matched.yaml
+controllers: [mpc]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  horizon:
+    path: controller.mpc.horizon_s
+    relative: [0.25, 0.5, 1.0, 1.5, 2.0, 3.0]
+    label: Horizon / tuned horizon
+    unit: "-"
+  iterations:
+    path: controller.mpc.iterations
+    values: [2, 5, 10, 20, 50, 100]
+    baseline: 50
+    label: Iterations per update
+    unit: "-"
+design: {type: grid}
+summary:
+  metrics: [iae_m_s, ss_mean_error_m, settling_time_s, overshoot_fraction, impulse_N_s]
+execution: {workers: 6, latency: {updates: 100}}
+plots:
+  - {type: heatmap, x: horizon, y: iterations, z: iae_m_s}
+  - {type: heatmap, x: horizon, y: iterations, z: ss_mean_error_m}
+  - {type: sensitivity, x: horizon, y: iae_m_s, where: {x_iterations: 50}}
+  - {type: sensitivity, x: iterations, y: iae_m_s, where: {x_horizon: 1.0}, log_x: true}
+  - {type: tradeoff, x: latency_median_s, y: iae_m_s}
+reduced:
+  factors:
+    horizon: {relative: [0.5, 1.0, 2.0]}
+    iterations: {values: [5, 50]}
+  execution: {latency: {updates: 30}}

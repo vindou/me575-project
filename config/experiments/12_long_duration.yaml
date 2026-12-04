@@ -1,0 +1,32 @@
+# Phase 3 study 12: long-duration regulation.
+name: 12_long_duration
+description: >
+  6000 s runs on the recorded held-out regulation set of Phase 2A. Tracking is compared
+  between an early window, a middle window and the final window; the residual drift is
+  the slope of the error over the final 60 s steady-state window.
+base: config/scenarios/nominal_matched.yaml
+controllers: [pid, lqr, mpc, mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+design: {type: ensemble, file: config/ensembles/phase2a/regulation_test.yaml}
+controller_seeds: {mppi: [2000]}
+analysis:
+  windows: [[240.0, 300.0], [2700.0, 3000.0], [5700.0, 6000.0]]
+summary:
+  metrics: [w0_rms_error_m, w1_rms_error_m, w2_rms_error_m, w2_max_abs_error_m,
+            ss_drift_m_s, impulse_N_s]
+  group_by: [controller, family]
+execution: {workers: 6, trajectories: {keep: conditions, conditions: [c0000]}}
+plots:
+  - {type: families, y: w2_rms_error_m, label: Final-window RMS error (mm), scale: 1000.0}
+  - {type: distribution, y: w2_rms_error_m, log_y: true,
+     label: Final-window RMS error (mm), scale: 1000.0}
+  - {type: paired, y: w2_rms_error_m, a: nominal, b: ensemble, log: true,
+     label: Final-window RMS error (mm), scale: 1000.0}
+  - {type: distribution, y: ss_drift_m_s, name: distribution_drift}
+  - {type: timeseries, condition: c0000}
+reduced:
+  overrides: {simulation.duration_s: 1500.0}
+  design: {first: 2}
+  analysis: {windows: [[240.0, 300.0], [700.0, 800.0], [1200.0, 1500.0]]}

@@ -57,7 +57,8 @@ def test_anchor_is_the_base_scenario_without_noise():
     scenario = ensembles.scenarios_of(ensemble)[0]
     result = simulate(dataclass_with_controllers(scenario, base), base.controller("pid"))
     reference = simulate(base, base.controller("pid"))
-    np.testing.assert_array_equal(result["p"], reference["p"])     # zero noise = identity
+    # zero noise is the identity model up to rounding
+    np.testing.assert_allclose(result["p"], reference["p"], rtol=0, atol=1e-12)
 
 
 def dataclass_with_controllers(scenario, base):

@@ -6,9 +6,12 @@ F_applied etc. for the N intervals [t[k], t[k+1]). With e_k = p_ref - p_k,
 step = p_ref - p_0, dt the plant step and T = t[N]:
 
   final_position_error_m      e_N
+  mean_error_m, rms_error_m   mean and RMS of e over the whole run
   ss_mean_error_m             mean of e over the steady window  t >= T - steady_window_s
   ss_rms_error_m              sqrt(mean e^2) over the steady window
   ss_rms_velocity_m_s         sqrt(mean (v - v_ref)^2) over the steady window
+  ss_max_abs_error_m          max |e| over the steady window
+  ss_drift_m_s                residual drift: least-squares slope of e over the steady window
   peak_abs_error_m            max |e_k|
   overshoot_m                 max(0, max_k sign(step) (p_k - p_ref))
   overshoot_fraction          overshoot_m / |step|                       (NaN if step = 0)
@@ -28,6 +31,16 @@ step = p_ref - p_0, dt the plant step and T = t[N]:
   control_variation_N         sum |F_applied[k] - F_applied[k-1]|, k = 1..N-1
   time_sat_upper_s            dt * number of intervals with u_cmd >= F_max (true plant)
   time_sat_lower_s            dt * number of intervals with u_cmd <= 0
+  sat_upper_fraction, sat_lower_fraction   the two saturation times divided by T
+  thrust_mean_N, thrust_std_N, thrust_max_N   statistics of F_applied over the intervals
+  time_no_braking_s           dt * number of intervals with F_dist >= 0: the external force
+                              does not decelerate the mass, so nothing can brake it
+  time_no_forward_s           dt * number of intervals with F_dist <= -F_cap: full thrust
+                              cannot accelerate the mass forward (needs F_cap)
+  bounded                     empirical boundedness over the simulated time only:
+                              finite, max |e| <= bound_error_m over the run and
+                              max |e| <= bound_final_error_m over the steady window.
+                              Not a stability statement
   controller_evaluations      number of controller updates
   finite                      every state and force sample is finite
   constraints_ok              0 <= F_applied <= effectiveness * F_max in every interval
@@ -46,6 +59,8 @@ DEFAULT_SETTINGS = {
     "steady_window_s": 60.0,
     "rise_low": 0.1,
     "rise_high": 0.9,
+    "bound_error_m": 10.0,          # boundedness: largest |e| allowed at any time
+    "bound_final_error_m": 0.1,     # boundedness: largest |e| allowed in the steady window
 }
 
 UNITS = {
@@ -56,6 +71,10 @@ UNITS = {
     "control_energy_N2_s": "N^2 s", "control_variation_N": "N", "time_sat_upper_s": "s",
     "time_sat_lower_s": "s", "controller_evaluations": "-", "finite": "bool",
     "constraints_ok": "bool",
+    "mean_error_m": "m", "rms_error_m": "m", "ss_max_abs_error_m": "m", "ss_drift_m_s": "m/s",
+    "sat_upper_fraction": "-", "sat_lower_fraction": "-", "thrust_mean_N": "N",
+    "thrust_std_N": "N", "thrust_max_N": "N", "time_no_braking_s": "s",
+    "time_no_forward_s": "s", "bounded": "bool",
 }
 
 
@@ -114,7 +133,7 @@ def compute_metrics(arrays, settings=None, F_cap=None):
     ev = v - v_ref
     step = float(p_ref[0] - p[0])
     out = {name: math.nan for name in UNITS}
-    out.update(finite=finite, settled=False,
+    out.update(finite=finite, settled=False, bounded=False,
                controller_evaluations=int(np.count_nonzero(arrays["update"])),
                constraints_ok=bool(finite and np.all(F >= 0.0)
                                    and (F_cap is None or np.all(F <= F_cap * (1 + 1e-12)))))
@@ -126,7 +145,14 @@ def compute_metrics(arrays, settings=None, F_cap=None):
     out["ss_mean_error_m"] = float(np.mean(e[window]))
     out["ss_rms_error_m"] = float(np.sqrt(np.mean(e[window] ** 2)))
     out["ss_rms_velocity_m_s"] = float(np.sqrt(np.mean(ev[window] ** 2)))
+    out["mean_error_m"] = float(np.mean(e))
+    out["rms_error_m"] = float(np.sqrt(np.mean(e**2)))
+    out["ss_max_abs_error_m"] = float(np.max(np.abs(e[window])))
+    tw = t[window] - np.mean(t[window])
+    out["ss_drift_m_s"] = float(np.sum(tw * e[window]) / np.sum(tw**2)) if tw.size > 1 else 0.0
     out["peak_abs_error_m"] = float(np.max(np.abs(e)))
+    out["bounded"] = bool(out["peak_abs_error_m"] <= s["bound_error_m"]
+                          and out["ss_max_abs_error_m"] <= s["bound_final_error_m"])
     out["peak_speed_m_s"] = float(np.max(np.abs(v)))
     out["iae_m_s"] = _trapezoid(np.abs(e), dt)
     out["ise_m2_s"] = _trapezoid(e**2, dt)
@@ -157,6 +183,16 @@ def compute_metrics(arrays, settings=None, F_cap=None):
     out["control_variation_N"] = float(np.sum(np.abs(np.diff(F))))
     out["time_sat_upper_s"] = float(np.count_nonzero(arrays["sat_upper"]) * dt)
     out["time_sat_lower_s"] = float(np.count_nonzero(arrays["sat_lower"]) * dt)
+    out["sat_upper_fraction"] = out["time_sat_upper_s"] / T
+    out["sat_lower_fraction"] = out["time_sat_lower_s"] / T
+    out["thrust_mean_N"] = float(np.mean(F))
+    out["thrust_std_N"] = float(np.std(F))
+    out["thrust_max_N"] = float(np.max(F))
+    if "F_dist" in arrays:
+        F_dist = np.asarray(arrays["F_dist"], dtype=float)
+        out["time_no_braking_s"] = float(np.count_nonzero(F_dist >= 0.0) * dt)
+        if F_cap is not None:
+            out["time_no_forward_s"] = float(np.count_nonzero(F_dist <= -F_cap) * dt)
     return out
 
 
@@ -183,3 +219,126 @@ def result_metrics(result, settings=None):
         settings = result.meta.get("metrics_settings")
     return compute_metrics(result.arrays, settings,
                            F_cap=plant["effectiveness"] * plant["F_max_N"])
+
+
+# --- response to a periodic disturbance -----------------------------------------------------
+
+def harmonic_fit(t, signal, frequency_hz):
+    """Least-squares fit  signal(t) ~ b + a_s sin(2 pi f t) + a_c cos(2 pi f t).
+
+    Returns bias b, a_s, a_c, amplitude A = sqrt(a_s^2 + a_c^2), phase phi = atan2(a_c, a_s)
+    (so that the fit is b + A sin(2 pi f t + phi)), the RMS of the residual, r2 (the
+    fraction of the signal's variance about its mean that the harmonic explains; NaN for a
+    constant signal) and the number of periods in the data.
+    """
+    t, signal = np.asarray(t, dtype=float), np.asarray(signal, dtype=float)
+    if t.size < 4 or not frequency_hz > 0.0:
+        raise ValueError("harmonic_fit needs at least 4 samples and a positive frequency")
+    w = 2.0 * np.pi * frequency_hz
+    basis = np.column_stack([np.ones_like(t), np.sin(w * t), np.cos(w * t)])
+    (b, a_s, a_c), *_ = np.linalg.lstsq(basis, signal, rcond=None)
+    residual = signal - basis @ np.array([b, a_s, a_c])
+    variance = float(np.var(signal))
+    return {"bias": float(b), "a_s": float(a_s), "a_c": float(a_c),
+            "amplitude": float(np.hypot(a_s, a_c)), "phase_rad": float(np.arctan2(a_c, a_s)),
+            "residual_rms": float(np.sqrt(np.mean(residual**2))),
+            "r2": float(1.0 - np.var(residual) / variance) if variance > 0.0 else math.nan,
+            "periods": float((t[-1] - t[0]) * frequency_hz)}
+
+
+def harmonic_response(arrays, frequency_hz, amplitude_N, phase_rad=0.0, periods=5.0,
+                      t_end=None, t_min=0.0):
+    """Empirical response of the tracking error e = p_ref - p to the periodic force
+    A_d sin(2 pi f t + phi_d), from a harmonic fit over the last whole number of periods.
+
+    The window ends at t_end (default: the end of the run) and spans floor(periods)
+    periods, or as many whole periods as fit after t_min (the time allowed for the
+    transient) if that is fewer. With less than one whole period after t_min every
+    result is NaN.
+
+      error_amplitude_m   A_e, amplitude of the fundamental of e
+      gain_m_per_N        G_d = A_e / A_d; NaN if A_d = 0 (reported separately, never
+                          divided)
+      phase_lag_rad       phi_e - phi_d wrapped to (-pi, pi]: phase of the error relative
+                          to the force
+      error_bias_m        mean offset b of the fit
+      fit_r2, fit_residual_rms_m   quality of the fit
+      amplitude_change    |A_e(second half) - A_e(first half)| / A_e over the two halves of
+                          the window; large values indicate a transient that has not died
+                          out (NaN if a half holds less than one period)
+      window_start_s, window_end_s, window_periods
+
+    The closed loop is nonlinear (one-sided, saturating actuator), so G_d depends on the
+    amplitude as well as the frequency. It is an empirical describing quantity for the
+    fundamental, not a transfer function.
+    """
+    t = np.asarray(arrays["t"], dtype=float)
+    e = np.asarray(arrays["p_ref"], dtype=float) - np.asarray(arrays["p"], dtype=float)
+    out = {key: math.nan for key in (
+        "error_amplitude_m", "gain_m_per_N", "phase_lag_rad", "error_bias_m", "fit_r2",
+        "fit_residual_rms_m", "amplitude_change", "window_start_s", "window_end_s",
+        "window_periods")}
+    if not (np.all(np.isfinite(e)) and frequency_hz > 0.0):
+        return out
+    t_end = float(t[-1]) if t_end is None else float(t_end)
+    available = math.floor((t_end - max(float(t[0]), t_min)) * frequency_hz + 1e-9)
+    n = min(math.floor(periods + 1e-9), available)
+    if n < 1:
+        return out
+    t_start = t_end - n / frequency_hz
+    inside = (t >= t_start - 1e-9) & (t < t_end - 1e-9)       # whole periods, end excluded
+    fit = harmonic_fit(t[inside], e[inside], frequency_hz)
+    lag = (fit["phase_rad"] - phase_rad + np.pi) % (2.0 * np.pi) - np.pi
+    out.update(error_amplitude_m=fit["amplitude"], error_bias_m=fit["bias"],
+               gain_m_per_N=fit["amplitude"] / abs(amplitude_N) if amplitude_N != 0.0
+               else math.nan,
+               phase_lag_rad=float(np.pi if lag == -np.pi else lag) if amplitude_N != 0.0
+               else math.nan,
+               fit_r2=fit["r2"], fit_residual_rms_m=fit["residual_rms"],
+               window_start_s=t_start, window_end_s=t_end, window_periods=float(n))
+    if n >= 2 and fit["amplitude"] > 0.0:
+        middle = t_start + (n // 2) / frequency_hz
+        first = harmonic_fit(t[inside & (t < middle)], e[inside & (t < middle)], frequency_hz)
+        second = harmonic_fit(t[inside & (t >= middle)], e[inside & (t >= middle)],
+                              frequency_hz)
+        out["amplitude_change"] = abs(second["amplitude"] - first["amplitude"]) / fit["amplitude"]
+    return out
+
+
+def recovery_metrics(arrays, t_event, settings=None, t_pre=None):
+    """Response to a disturbance event at time t_event (its onset or its end).
+
+      recovery_time_s        time from t_event until the settling band (position and
+                             velocity tolerances) is entered and held to the end of the
+                             run, for at least settle_hold_s; NaN if that does not happen
+                             (0 if the band is never left after the event)
+      recovered              whether recovery_time_s is defined
+      peak_deviation_m       max |e - e_pre| after the event, e_pre being the mean error
+                             over [t_pre, t_event) (default: the 10 s before the event)
+      peak_abs_error_after_m max |e| after the event
+      error_before_m         e_pre
+    """
+    s = metric_settings(settings)
+    t = np.asarray(arrays["t"], dtype=float)
+    e = np.asarray(arrays["p_ref"], dtype=float) - np.asarray(arrays["p"], dtype=float)
+    ev = np.asarray(arrays["v"], dtype=float) - np.asarray(arrays["v_ref"], dtype=float)
+    out = {"recovery_time_s": math.nan, "recovered": False, "peak_deviation_m": math.nan,
+           "peak_abs_error_after_m": math.nan, "error_before_m": math.nan}
+    after = t >= t_event - 1e-9
+    if not (np.all(np.isfinite(e)) and np.any(after)):
+        return out
+    before = (t >= (t_event - 10.0 if t_pre is None else t_pre) - 1e-9) & (t < t_event - 1e-9)
+    e_pre = float(np.mean(e[before])) if np.any(before) else 0.0
+    out.update(error_before_m=e_pre, peak_deviation_m=float(np.max(np.abs(e[after] - e_pre))),
+               peak_abs_error_after_m=float(np.max(np.abs(e[after]))))
+    outside = np.flatnonzero(after & ((np.abs(e) > s["position_tolerance_m"])
+                                      | (np.abs(ev) > s["velocity_tolerance_m_s"])))
+    if outside.size == 0:
+        t_back = float(t_event)
+    elif outside[-1] == t.size - 1:
+        return out
+    else:
+        t_back = float(t[outside[-1] + 1])
+    if t_back <= t[-1] - s["settle_hold_s"] + 1e-9:
+        out.update(recovery_time_s=t_back - float(t_event), recovered=True)
+    return out

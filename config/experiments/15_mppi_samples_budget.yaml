@@ -1,0 +1,42 @@
+# Phase 3 study 15: MPPI sample count and optimization budget.
+name: 15_mppi_samples_budget
+description: >
+  Two intentionally varied MPPI design parameters: the number of sampled plans per
+  iteration (both families were tuned with 512) and the refinement iterations per update
+  (as a multiple of each family's tuned value: 8 nominal, 16 ensemble). Weights, noise
+  shape, temperature and every other setting are fixed. Several controller seeds
+  separate the effect of the budget from sampling variation.
+base: config/scenarios/nominal_matched.yaml
+controllers: [mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  samples:
+    path: controller.mppi.samples
+    values: [32, 64, 128, 256, 512, 1024, 2048]
+    baseline: 512
+    label: Samples per iteration
+    unit: "-"
+  iterations:
+    path: controller.mppi.iterations
+    relative: [0.25, 0.5, 1.0, 2.0]
+    label: Iterations / tuned iterations
+    unit: "-"
+design: {type: grid}
+controller_seeds: {mppi: [0, 1, 2, 3, 4]}
+summary:
+  metrics: [iae_m_s, ss_mean_error_m, ss_rms_error_m, settling_time_s, impulse_N_s]
+execution: {workers: 6, latency: {updates: 100}}
+plots:
+  - {type: sensitivity, x: samples, y: ss_mean_error_m, where: {x_iterations: 1.0}, log_x: true}
+  - {type: sensitivity, x: samples, y: iae_m_s, where: {x_iterations: 1.0}, log_x: true}
+  - {type: heatmap, x: samples, y: iterations, z: ss_mean_error_m}
+  - {type: success_map, x: samples, y: iterations, rate: settled}
+  - {type: tradeoff, x: latency_median_s, y: ss_mean_error_m}
+reduced:
+  factors:
+    samples: {values: [64, 512]}
+    iterations: {relative: [0.5, 1.0]}
+  controller_seeds: {mppi: [0, 1]}
+  execution: {latency: {updates: 30}}

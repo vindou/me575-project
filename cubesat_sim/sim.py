@@ -5,15 +5,17 @@ Schedule. The plant advances with step dt. The controller runs every `hold` plan
 mechanism serves every controller; controllers do not implement their own hold. At
 controller update j (plant step k = j * hold, time t = k * dt):
 
-    y, mstate  = measurement(t, x_true, mstate, key_m(j))     measured state
+    y, mstate  = measurement(t, x_true, mstate, key_m)        measured state
     u, cstate  = controller(t, y, cstate)                     only place the controller runs
     for each of the next `hold` plant steps:
-        F_d    = disturbance(t_k, x_true, key_d(k))           held for the step
+        F_d    = disturbance(t_k, x_true, key_d)              held for the step
         x_true = plant step with command u and force F_d
 
 The loop is two nested jax.lax.scan calls without conditionals, so the controller is
-evaluated exactly ceil(steps / hold) times and never for logging. key_m and key_d are
-derived from separate random streams; a controller that samples carries its own key.
+evaluated exactly ceil(steps / hold) times and never for logging. key_m and key_d are the
+root keys of separate random streams. The stochastic models index their samples by time
+(noise.py), so the noise at a given instant does not depend on the plant step, on the
+update rate or on the controller; a controller that samples carries its own key.
 
 rollout() is the pure function: use it inside jax.jit / jax.vmap / jax.grad (for example
 to batch over seeds, plant parameters or disturbance amplitudes). simulate() runs one
@@ -57,14 +59,14 @@ def rollout(plant, x0, cparams, cstate0, disturbance, measurement, keys, *, upda
     dtype = x0.dtype
 
     def plant_step(x, k, u_cmd):
-        F_d = jnp.asarray(disturbance(k * dt, x, jax.random.fold_in(key_d, k)), dtype=dtype)
+        F_d = jnp.asarray(disturbance(k * dt, x, key_d), dtype=dtype)
         x_next = plant_model.rk4_step(x, u_cmd, F_d, dt, plant)
         return x_next, (x, F_d)
 
     def update_step(carry, j):
         x, cstate, mstate = carry
         k0 = j * hold
-        y, mstate = measurement(k0 * dt, x, mstate, jax.random.fold_in(key_m, j))
+        y, mstate = measurement(k0 * dt, x, mstate, key_m)
         u_cmd, cstate, diag = update(spec, cparams, k0 * dt, y, cstate)
         u_cmd = jnp.asarray(u_cmd, dtype=dtype)
         x, (X, F_d) = jax.lax.scan(lambda x, k: plant_step(x, k, u_cmd), x, k0 + jnp.arange(hold))

@@ -1,0 +1,35 @@
+# Phase 3 study 2: robustness to the constant opposing force.
+name: 02_constant_force
+description: >
+  The constant external force is varied; everything else is nominal. The force is the
+  only way to decelerate, so a weak force removes braking authority and a force of zero
+  removes it completely. The training envelope of Phase 2A is -15 to -5 mN.
+base: config/scenarios/nominal_matched.yaml
+controllers: [pid, lqr, mpc, mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  force:
+    path: disturbance.components.0.force_N
+    values: [-0.03, -0.02, -0.015, -0.0125, -0.01, -0.0075, -0.005, -0.0025, -0.001, 0.0]
+    baseline: -0.01
+    label: External force
+    unit: N
+design: {type: sweep}
+controller_seeds: {mppi: [0, 1, 2]}
+analysis:
+  envelope: {force: [-0.015, -0.005]}
+summary:
+  metrics: [iae_m_s, ss_mean_error_m, ss_rms_error_m, settling_time_s, overshoot_fraction,
+            impulse_N_s, peak_abs_error_m]
+execution: {workers: 6, trajectories: baseline}
+plots:
+  - {type: sensitivity, x: force, y: ss_mean_error_m}
+  - {type: sensitivity, x: force, y: iae_m_s}
+  - {type: sensitivity, x: force, y: overshoot_fraction}
+  - {type: success, x: force, rate: settled}
+  - {type: saturation, x: force}
+reduced:
+  factors: {force: {values: [-0.02, -0.01, -0.005, 0.0]}}
+  controller_seeds: {mppi: [0]}

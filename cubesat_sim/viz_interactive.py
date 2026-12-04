@@ -81,3 +81,49 @@ def metrics_rows(metrics):
         "time at D=0 [s]": fmt(m["time_sat_lower_s"], 1, 2),
         "updates": m["controller_evaluations"],
     } for name, m in metrics.items()]
+
+
+# --- experiment datasets (runner.load_dataset) ----------------------------------------------
+
+def experiment_curves(rows, x, y, scale=1.0, log_x=False, log_y=False, height=480):
+    """Metric y against column x of an experiment dataset: one panel per design family,
+    one mean curve per controller, every run as a point (hover shows the run id). Failed
+    runs and undefined values are left out; their number is in the title."""
+    from . import stats
+
+    families = list(dict.fromkeys(row["family"] for row in rows))
+    controllers = list(dict.fromkeys(row["controller"] for row in rows))
+    fig = make_subplots(rows=1, cols=max(1, len(families)), shared_yaxes=True,
+                        subplot_titles=[str(f) for f in families])
+    left_out = 0
+    for col, family in enumerate(families, start=1):
+        for i, controller in enumerate(controllers):
+            mine = [r for r in rows if r["family"] == family and r["controller"] == controller]
+            points = [(r[x], scale * stats.number(r.get(y)), r["run_id"]) for r in mine
+                      if not stats.is_failed(r) and r.get(x) is not None
+                      and np.isfinite(stats.number(r.get(y)))]
+            left_out += len(mine) - len(points)
+            if not points:
+                continue
+            label, line = _line(controller, i)
+            numeric = all(isinstance(p[0], (int, float)) and not isinstance(p[0], bool)
+                          for p in points)
+            levels = sorted({p[0] for p in points}, key=float if numeric else str)
+            means = [float(np.mean([p[1] for p in points if p[0] == level]))
+                     for level in levels]
+            fig.add_trace(go.Scatter(
+                x=levels, y=means, mode="lines+markers", name=label,
+                legendgroup=controller, showlegend=col == 1,
+                line=line),
+                row=1, col=col)
+            fig.add_trace(go.Scatter(
+                x=[p[0] for p in points], y=[p[1] for p in points], mode="markers",
+                text=[p[2] for p in points], hovertemplate="%{text}<br>%{y:.4g}<extra></extra>",
+                marker=dict(color=line["color"], size=4, opacity=0.45),
+                legendgroup=controller, showlegend=False), row=1, col=col)
+        fig.update_xaxes(title_text=x, type="log" if log_x else "linear", row=1, col=col)
+    fig.update_yaxes(title_text=y, type="log" if log_y else "linear", row=1, col=1)
+    fig.update_layout(height=height, template="plotly_white", margin=dict(t=60),
+                      title=f"{left_out} failed or undefined run(s) not shown"
+                      if left_out else None)
+    return fig

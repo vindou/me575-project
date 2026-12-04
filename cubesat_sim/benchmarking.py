@@ -86,12 +86,12 @@ def benchmark_controller(scenario, controller, n_updates=200):
 
     @jax.jit
     def measure(j, x, mstate):
-        return measurement(j * hold * dt, x, mstate, jax.random.fold_in(key_m, j))
+        return measurement(j * hold * dt, x, mstate, key_m)
 
     @jax.jit
     def advance(j, x, u_cmd):
         def step(x, k):
-            F_d = disturbance(k * dt, x, jax.random.fold_in(key_d, k))
+            F_d = disturbance(k * dt, x, key_d)
             return plant_model.rk4_step(x, u_cmd, F_d, dt, plant), None
         return jax.lax.scan(step, x, j * hold + jnp.arange(hold))[0]
 

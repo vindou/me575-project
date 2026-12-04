@@ -1,0 +1,59 @@
+# Phase 3 study 4: transient force pulse and recovery.
+name: 04_pulse_recovery
+description: >
+  A rectangular force pulse is added after the step has settled (t = 150 s). Negative
+  pulses push against the thrust direction; positive pulses cancel the braking force
+  (above +10 mN no braking authority is left during the pulse). Recovery is measured
+  from the end of the pulse.
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 400.0
+  disturbance.components:
+    - {type: constant, force_N: -0.01}
+    - {type: pulse, force_N: 0.0, t_start_s: 150.0, duration_s: 10.0}
+controllers: [pid, lqr, mpc, mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  pulse_force:
+    path: disturbance.components.1.force_N
+    values: [-0.05, -0.02, -0.01, 0.0, 0.005, 0.01, 0.02, 0.05]
+    baseline: 0.0
+    label: Pulse force
+    unit: N
+  pulse_duration:
+    path: disturbance.components.1.duration_s
+    values: [2.0, 10.0, 30.0]
+    baseline: 10.0
+    label: Pulse duration
+    unit: s
+design: {type: grid}
+controller_seeds: {mppi: [0, 1]}
+analysis:
+  events:
+    - {name: onset, component: 1, edge: start}
+    - {name: end, component: 1, edge: end}
+summary:
+  metrics: [ev_end_recovery_time_s, ev_onset_peak_deviation_m, ss_rms_error_m,
+            time_no_braking_s]
+execution: {workers: 6, trajectories: {keep: conditions, conditions: [c0019]}}
+plots:
+  - {type: sensitivity, x: pulse_force, y: ev_end_recovery_time_s, where: {x_pulse_duration: 10.0},
+     label: Recovery time after the pulse (s)}
+  - {type: heatmap, x: pulse_force, y: pulse_duration, z: ev_onset_peak_deviation_m,
+     label: Peak deviation (mm), scale: 1000.0}
+  - {type: success_map, x: pulse_force, y: pulse_duration, rate: ev_end_recovered}
+  - {type: timeseries, condition: c0019, t_max: 400.0}
+reduced:
+  factors:
+    pulse_force: {values: [-0.02, 0.0, 0.02]}
+    pulse_duration: {values: [10.0]}
+  controller_seeds: {mppi: [0]}
+  execution: {trajectories: {keep: conditions, conditions: [c0002]}}
+  plots:
+    - {type: sensitivity, x: pulse_force, y: ev_end_recovery_time_s,
+       label: Recovery time after the pulse (s)}
+    - {type: sensitivity, x: pulse_force, y: ev_onset_peak_deviation_m,
+       label: Peak deviation (mm), scale: 1000.0}
+    - {type: timeseries, condition: c0002, t_max: 400.0}
