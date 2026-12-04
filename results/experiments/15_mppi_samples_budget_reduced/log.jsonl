@@ -1,0 +1,12 @@
+{"time_utc": "2026-12-04T23:26:19+00:00", "event": "start", "name": "15_mppi_samples_budget", "reduced": true, "conditions": 4, "duplicate_conditions_dropped": 0, "requests": 16, "runs": 16}
+{"time_utc": "2026-12-04T23:26:52+00:00", "event": "progress", "done": 13, "to_simulate": 16, "elapsed_s": 32.9}
+{"time_utc": "2026-12-04T23:27:00+00:00", "event": "progress", "done": 16, "to_simulate": 16, "elapsed_s": 40.4}
+{"time_utc": "2026-12-04T23:27:01+00:00", "event": "latency", "controller": "mppi", "family": "nominal", "varied": {"samples": 64, "iterations": 4}, "median_s": 0.0003778750542551279}
+{"time_utc": "2026-12-04T23:27:02+00:00", "event": "latency", "controller": "mppi", "family": "nominal", "varied": {"samples": 64, "iterations": 8}, "median_s": 0.0009663749951869249}
+{"time_utc": "2026-12-04T23:27:03+00:00", "event": "latency", "controller": "mppi", "family": "nominal", "varied": {"samples": 512, "iterations": 4}, "median_s": 0.002355041215196252}
+{"time_utc": "2026-12-04T23:27:03+00:00", "event": "latency", "controller": "mppi", "family": "nominal", "varied": {"samples": 512, "iterations": 8}, "median_s": 0.007188084069639444}
+{"time_utc": "2026-12-04T23:27:04+00:00", "event": "latency", "controller": "mppi", "family": "ensemble", "varied": {"samples": 64, "iterations": 8}, "median_s": 0.0006490838713943958}
+{"time_utc": "2026-12-04T23:27:05+00:00", "event": "latency", "controller": "mppi", "family": "ensemble", "varied": {"samples": 64, "iterations": 16}, "median_s": 0.0012399160768836737}
+{"time_utc": "2026-12-04T23:27:10+00:00", "event": "latency", "controller": "mppi", "family": "ensemble", "varied": {"samples": 512, "iterations": 8}, "median_s": 0.010703874984756112}
+{"time_utc": "2026-12-04T23:27:12+00:00", "event": "latency", "controller": "mppi", "family": "ensemble", "varied": {"samples": 512, "iterations": 16}, "median_s": 0.014024583157151937}
+{"time_utc": "2026-12-04T23:27:12+00:00", "event": "end", "conditions": 4, "duplicate_conditions_dropped": 0, "requests": 16, "runs": 16, "simulated_now": 16, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 53.06, "worker_s": 175.26}

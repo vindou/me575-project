@@ -1,0 +1,15 @@
+{"time_utc": "2026-12-04T23:25:50+00:00", "event": "start", "name": "14_mpc_horizon_budget", "reduced": true, "conditions": 6, "duplicate_conditions_dropped": 0, "requests": 12, "runs": 12}
+{"time_utc": "2026-12-04T23:26:07+00:00", "event": "progress", "done": 12, "to_simulate": 12, "elapsed_s": 17.1}
+{"time_utc": "2026-12-04T23:26:08+00:00", "event": "latency", "controller": "mpc", "family": "nominal", "varied": {"horizon_s": 10.0, "iterations": 5}, "median_s": 0.00021254201419651508}
+{"time_utc": "2026-12-04T23:26:09+00:00", "event": "latency", "controller": "mpc", "family": "nominal", "varied": {"horizon_s": 10.0, "iterations": 50}, "median_s": 0.0006084160413593054}
+{"time_utc": "2026-12-04T23:26:10+00:00", "event": "latency", "controller": "mpc", "family": "nominal", "varied": {"horizon_s": 20.0, "iterations": 5}, "median_s": 0.00021304097026586533}
+{"time_utc": "2026-12-04T23:26:11+00:00", "event": "latency", "controller": "mpc", "family": "nominal", "varied": {"horizon_s": 20.0, "iterations": 50}, "median_s": 0.0009472919628024101}
+{"time_utc": "2026-12-04T23:26:12+00:00", "event": "latency", "controller": "mpc", "family": "nominal", "varied": {"horizon_s": 40.0, "iterations": 5}, "median_s": 0.00024229194968938828}
+{"time_utc": "2026-12-04T23:26:13+00:00", "event": "latency", "controller": "mpc", "family": "nominal", "varied": {"horizon_s": 40.0, "iterations": 50}, "median_s": 0.001087374985218048}
+{"time_utc": "2026-12-04T23:26:13+00:00", "event": "latency", "controller": "mpc", "family": "ensemble", "varied": {"horizon_s": 20.0, "iterations": 5}, "median_s": 0.00019216607324779034}
+{"time_utc": "2026-12-04T23:26:14+00:00", "event": "latency", "controller": "mpc", "family": "ensemble", "varied": {"horizon_s": 20.0, "iterations": 50}, "median_s": 0.0002251670230180025}
+{"time_utc": "2026-12-04T23:26:15+00:00", "event": "latency", "controller": "mpc", "family": "ensemble", "varied": {"horizon_s": 40.0, "iterations": 5}, "median_s": 0.0001765838824212551}
+{"time_utc": "2026-12-04T23:26:16+00:00", "event": "latency", "controller": "mpc", "family": "ensemble", "varied": {"horizon_s": 40.0, "iterations": 50}, "median_s": 0.004245458170771599}
+{"time_utc": "2026-12-04T23:26:17+00:00", "event": "latency", "controller": "mpc", "family": "ensemble", "varied": {"horizon_s": 80.0, "iterations": 5}, "median_s": 0.00020608305931091309}
+{"time_utc": "2026-12-04T23:26:18+00:00", "event": "latency", "controller": "mpc", "family": "ensemble", "varied": {"horizon_s": 80.0, "iterations": 50}, "median_s": 0.005290125031024218}
+{"time_utc": "2026-12-04T23:26:18+00:00", "event": "end", "conditions": 6, "duplicate_conditions_dropped": 0, "requests": 12, "runs": 12, "simulated_now": 12, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 28.02, "worker_s": 76.21}

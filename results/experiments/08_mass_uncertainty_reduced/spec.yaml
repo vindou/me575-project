@@ -1,0 +1,75 @@
+name: 08_mass_uncertainty
+description: 'The true mass is scaled; the controllers keep the nominal 11 kg model.
+  The Phase 2A training envelope is 0.9 to 1.1.
+
+  '
+base: config/scenarios/nominal_matched.yaml
+controllers:
+- pid
+- lqr
+- mpc
+- mppi
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  mass:
+    path:
+    - true_plant.mass_kg
+    relative:
+    - 0.8
+    - 1.0
+    - 1.2
+    label: True mass / nominal mass
+    unit: '-'
+    baseline: 1.0
+design:
+  type: sweep
+controller_seeds:
+  mppi:
+  - 0
+analysis:
+  envelope:
+    mass:
+    - 0.9
+    - 1.1
+summary:
+  metrics:
+  - iae_m_s
+  - ss_mean_error_m
+  - ss_rms_error_m
+  - settling_time_s
+  - overshoot_fraction
+  - impulse_N_s
+execution:
+  workers: 6
+  trajectories:
+    keep: baseline
+    replicates: 1
+  chunk: 8
+  batch:
+  - pid
+  - lqr
+plots:
+- type: sensitivity
+  x: mass
+  y: iae_m_s
+- type: sensitivity
+  x: mass
+  y: settling_time_s
+- type: sensitivity
+  x: mass
+  y: overshoot_fraction
+- type: sensitivity
+  x: mass
+  y: ss_mean_error_m
+- type: success
+  x: mass
+  rate: settled
+output: results/experiments/08_mass_uncertainty_reduced
+reduced_run: true
+overrides: {}
+replications:
+  n: 1
+  seed: 0
+  vary_by_condition: false

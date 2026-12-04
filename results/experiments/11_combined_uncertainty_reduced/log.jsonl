@@ -1,0 +1,5 @@
+{"time_utc": "2026-12-04T23:21:59+00:00", "event": "start", "name": "11_combined_uncertainty", "reduced": true, "conditions": 9, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 72}
+{"time_utc": "2026-12-04T23:22:31+00:00", "event": "progress", "done": 44, "to_simulate": 72, "elapsed_s": 31.6}
+{"time_utc": "2026-12-04T23:23:21+00:00", "event": "progress", "done": 71, "to_simulate": 72, "elapsed_s": 81.8}
+{"time_utc": "2026-12-04T23:23:21+00:00", "event": "progress", "done": 72, "to_simulate": 72, "elapsed_s": 81.8}
+{"time_utc": "2026-12-04T23:23:22+00:00", "event": "end", "conditions": 9, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 72, "simulated_now": 72, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 83.23, "worker_s": 250.63}

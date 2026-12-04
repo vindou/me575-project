@@ -1,0 +1,4 @@
+{"time_utc": "2026-12-04T23:15:58+00:00", "event": "start", "name": "06_velocity_noise", "reduced": true, "conditions": 3, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 48}
+{"time_utc": "2026-12-04T23:16:31+00:00", "event": "progress", "done": 42, "to_simulate": 48, "elapsed_s": 33.8}
+{"time_utc": "2026-12-04T23:16:48+00:00", "event": "progress", "done": 48, "to_simulate": 48, "elapsed_s": 50.0}
+{"time_utc": "2026-12-04T23:16:48+00:00", "event": "end", "conditions": 3, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 48, "simulated_now": 48, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 50.76, "worker_s": 103.28}

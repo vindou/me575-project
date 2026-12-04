@@ -1,0 +1,161 @@
+name: 11_combined_uncertainty
+description: 'Mass, constant force, displacement, effectiveness, initial velocity
+  and both noise levels are sampled together over ranges wider than the Phase 2A training
+  envelope. The column in_distribution marks the conditions that lie inside the envelope
+  in every factor. Each condition has its own noise realization.
+
+  '
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  measurement:
+    type: gaussian_noise
+    position_std_percent: 0.0
+    position_scale_m: 1.0
+    velocity_std_percent: 0.0
+    velocity_scale_m_s: 0.04
+controllers:
+- pid
+- lqr
+- mpc
+- mppi
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  mass:
+    path:
+    - true_plant.mass_kg
+    range:
+    - 0.8
+    - 1.2
+    relative: true
+    label: Mass ratio
+    scale: linear
+    baseline: 1.0
+  force:
+    path:
+    - disturbance.components.0.force_N
+    range:
+    - -0.02
+    - -0.004
+    baseline: -0.01
+    label: External force
+    unit: N
+    scale: linear
+  displacement:
+    path:
+    - reference.position_m
+    range:
+    - 0.25
+    - 4.0
+    scale: log
+    baseline: 1.0
+    label: Displacement
+    unit: m
+  effectiveness:
+    path:
+    - true_plant.effectiveness
+    range:
+    - 0.8
+    - 1.2
+    baseline: 1.0
+    label: Thrust effectiveness
+    scale: linear
+  initial_velocity:
+    path:
+    - initial_state.velocity_m_s
+    range:
+    - -0.02
+    - 0.02
+    baseline: 0.0
+    label: Initial velocity
+    unit: m/s
+    scale: linear
+  position_noise:
+    path:
+    - measurement.position_std_percent
+    range:
+    - 0.0
+    - 1.0
+    baseline: 0.0
+    label: Position noise
+    unit: '% of 1 m'
+    scale: linear
+  velocity_noise:
+    path:
+    - measurement.velocity_std_percent
+    range:
+    - 0.0
+    - 2.5
+    baseline: 0.0
+    label: Velocity noise
+    unit: '% of 0.04 m/s'
+    scale: linear
+design:
+  type: sobol
+  n: 8
+  seed: 3111
+  anchor: true
+replications:
+  n: 1
+  seed: 3111
+  vary_by_condition: true
+controller_seeds:
+  mppi:
+  - 0
+analysis:
+  envelope:
+    mass:
+    - 0.9
+    - 1.1
+    force:
+    - -0.015
+    - -0.005
+    displacement:
+    - 0.5
+    - 2.0
+    effectiveness:
+    - 0.9
+    - 1.1
+    initial_velocity:
+    - -0.01
+    - 0.01
+    position_noise:
+    - 0.0
+    - 0.5
+    velocity_noise:
+    - 0.0
+    - 1.25
+summary:
+  metrics:
+  - settling_time_s
+  - ss_rms_error_m
+  - overshoot_m
+  - impulse_N_s
+  group_by:
+  - controller
+  - family
+  - in_distribution
+execution:
+  workers: 6
+  chunk: 8
+  batch:
+  - pid
+  - lqr
+  trajectories:
+    keep: none
+    replicates: 1
+plots:
+- type: distribution
+  y: ss_rms_error_m
+  log_y: true
+- type: distribution
+  y: settling_time_s
+  name: distribution_settling_time
+- type: paired
+  y: ss_rms_error_m
+  a: nominal
+  b: ensemble
+  log: true
+output: results/experiments/11_combined_uncertainty_reduced
+reduced_run: true

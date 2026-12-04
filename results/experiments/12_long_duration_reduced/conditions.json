@@ -1,0 +1,122 @@
+[
+ {
+  "id": "c0000",
+  "levels": {},
+  "scenario": {
+   "name": "regulation_test-anchor",
+   "nominal_plant": {
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "mass_kg": 11.0,
+    "F_max_N": 0.1,
+    "effectiveness": 1.0
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0
+   },
+   "reference": {
+    "position_m": 1.0,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 1500.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_m": 0.0,
+    "velocity_std_m_s": 0.0
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1129783320,
+    "disturbance": 1155340847
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 300.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": null,
+  "recorded_seeds": true,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0001",
+  "levels": {},
+  "scenario": {
+   "name": "regulation_test-001",
+   "nominal_plant": {
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "mass_kg": 12.071033582650124,
+    "F_max_N": 0.1,
+    "effectiveness": 0.9008803721517324
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": -0.009098602887243033
+   },
+   "reference": {
+    "position_m": 1.7495693555101752,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 1500.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.011965276105329395
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_m": 0.00039989913813769817,
+    "velocity_std_m_s": 3.084662836045027e-05
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 102695490,
+    "disturbance": 1639084104
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 300.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": null,
+  "recorded_seeds": true,
+  "controller_assignments": []
+ }
+]

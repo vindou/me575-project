@@ -1,0 +1,4 @@
+{"time_utc": "2026-12-04T23:12:27+00:00", "event": "start", "name": "02_constant_force", "reduced": true, "conditions": 4, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 32}
+{"time_utc": "2026-12-04T23:13:02+00:00", "event": "progress", "done": 28, "to_simulate": 32, "elapsed_s": 34.7}
+{"time_utc": "2026-12-04T23:13:13+00:00", "event": "progress", "done": 32, "to_simulate": 32, "elapsed_s": 45.6}
+{"time_utc": "2026-12-04T23:13:14+00:00", "event": "end", "conditions": 4, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 32, "simulated_now": 32, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 8, "wall_s": 46.38, "worker_s": 96.6}

@@ -1,0 +1,246 @@
+[
+ {
+  "id": "c0000",
+  "levels": {
+   "force": -0.01
+  },
+  "scenario": {
+   "name": "02_constant_force",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0
+   },
+   "reference": {
+    "position_m": 1.0,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01
+     }
+    ]
+   },
+   "measurement": {
+    "type": "identity"
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": true,
+  "in_distribution": true,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0001",
+  "levels": {
+   "force": -0.02
+  },
+  "scenario": {
+   "name": "02_constant_force",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0
+   },
+   "reference": {
+    "position_m": 1.0,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.02
+     }
+    ]
+   },
+   "measurement": {
+    "type": "identity"
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": false,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0002",
+  "levels": {
+   "force": -0.005
+  },
+  "scenario": {
+   "name": "02_constant_force",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0
+   },
+   "reference": {
+    "position_m": 1.0,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.005
+     }
+    ]
+   },
+   "measurement": {
+    "type": "identity"
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": true,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0003",
+  "levels": {
+   "force": 0.0
+  },
+  "scenario": {
+   "name": "02_constant_force",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0
+   },
+   "reference": {
+    "position_m": 1.0,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": 0.0
+     }
+    ]
+   },
+   "measurement": {
+    "type": "identity"
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": false,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ }
+]

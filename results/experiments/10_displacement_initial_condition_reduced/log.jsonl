@@ -1,0 +1,4 @@
+{"time_utc": "2026-12-04T23:20:42+00:00", "event": "start", "name": "10_displacement_initial_condition", "reduced": true, "conditions": 5, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 40}
+{"time_utc": "2026-12-04T23:21:35+00:00", "event": "progress", "done": 35, "to_simulate": 40, "elapsed_s": 52.6}
+{"time_utc": "2026-12-04T23:21:57+00:00", "event": "progress", "done": 40, "to_simulate": 40, "elapsed_s": 74.4}
+{"time_utc": "2026-12-04T23:21:57+00:00", "event": "end", "conditions": 5, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 40, "simulated_now": 40, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 74.95, "worker_s": 170.82}

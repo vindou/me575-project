@@ -1,0 +1,4 @@
+{"time_utc": "2026-12-04T23:14:57+00:00", "event": "start", "name": "05_position_noise", "reduced": true, "conditions": 3, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 48}
+{"time_utc": "2026-12-04T23:15:42+00:00", "event": "progress", "done": 42, "to_simulate": 48, "elapsed_s": 45.3}
+{"time_utc": "2026-12-04T23:15:55+00:00", "event": "progress", "done": 48, "to_simulate": 48, "elapsed_s": 58.4}
+{"time_utc": "2026-12-04T23:15:56+00:00", "event": "end", "conditions": 3, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 48, "simulated_now": 48, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 59.2, "worker_s": 128.2}

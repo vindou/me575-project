@@ -1,0 +1,4 @@
+{"time_utc": "2026-12-04T23:13:15+00:00", "event": "start", "name": "03_sinusoidal_disturbance", "reduced": true, "conditions": 4, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 32}
+{"time_utc": "2026-12-04T23:14:01+00:00", "event": "progress", "done": 28, "to_simulate": 32, "elapsed_s": 45.3}
+{"time_utc": "2026-12-04T23:14:19+00:00", "event": "progress", "done": 32, "to_simulate": 32, "elapsed_s": 63.5}
+{"time_utc": "2026-12-04T23:14:19+00:00", "event": "end", "conditions": 4, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 32, "simulated_now": 32, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 8, "wall_s": 63.96, "worker_s": 143.85}

@@ -1,0 +1,274 @@
+[
+ {
+  "id": "c0000",
+  "levels": {
+   "amplitude": 0.002,
+   "frequency": 0.01
+  },
+  "scenario": {
+   "name": "03_sinusoidal_disturbance",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0
+   },
+   "reference": {
+    "position_m": 1.0,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 600.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01
+     },
+     {
+      "type": "sinusoid",
+      "amplitude_N": 0.002,
+      "frequency_hz": 0.01,
+      "phase_rad": 0.0
+     }
+    ]
+   },
+   "measurement": {
+    "type": "identity"
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": null,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0001",
+  "levels": {
+   "amplitude": 0.002,
+   "frequency": 0.1
+  },
+  "scenario": {
+   "name": "03_sinusoidal_disturbance",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0
+   },
+   "reference": {
+    "position_m": 1.0,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 600.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01
+     },
+     {
+      "type": "sinusoid",
+      "amplitude_N": 0.002,
+      "frequency_hz": 0.1,
+      "phase_rad": 0.0
+     }
+    ]
+   },
+   "measurement": {
+    "type": "identity"
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": null,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0002",
+  "levels": {
+   "amplitude": 0.012,
+   "frequency": 0.01
+  },
+  "scenario": {
+   "name": "03_sinusoidal_disturbance",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0
+   },
+   "reference": {
+    "position_m": 1.0,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 600.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01
+     },
+     {
+      "type": "sinusoid",
+      "amplitude_N": 0.012,
+      "frequency_hz": 0.01,
+      "phase_rad": 0.0
+     }
+    ]
+   },
+   "measurement": {
+    "type": "identity"
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": null,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0003",
+  "levels": {
+   "amplitude": 0.012,
+   "frequency": 0.1
+  },
+  "scenario": {
+   "name": "03_sinusoidal_disturbance",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0
+   },
+   "reference": {
+    "position_m": 1.0,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 600.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01
+     },
+     {
+      "type": "sinusoid",
+      "amplitude_N": 0.012,
+      "frequency_hz": 0.1,
+      "phase_rad": 0.0
+     }
+    ]
+   },
+   "measurement": {
+    "type": "identity"
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": null,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ }
+]

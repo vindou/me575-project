@@ -1,0 +1,649 @@
+[
+ {
+  "id": "c0000",
+  "levels": {
+   "mass": 1.0,
+   "force": -0.01,
+   "displacement": 1.0,
+   "effectiveness": 1.0,
+   "initial_velocity": 0.0,
+   "position_noise": 0.0,
+   "velocity_noise": 0.0
+  },
+  "scenario": {
+   "name": "11_combined_uncertainty",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0
+   },
+   "reference": {
+    "position_m": 1.0,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_percent": 0.0,
+    "position_scale_m": 1.0,
+    "velocity_std_percent": 0.0,
+    "velocity_scale_m_s": 0.04
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": true,
+  "in_distribution": true,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0001",
+  "levels": {
+   "mass": 1.1024293091148138,
+   "force": -0.004074092090129853,
+   "displacement": 1.0172124840450845,
+   "effectiveness": 0.8287863560020924,
+   "initial_velocity": -0.016350925639271735,
+   "position_noise": 0.34356927312910557,
+   "velocity_noise": 1.1342078633606434
+  },
+  "scenario": {
+   "name": "11_combined_uncertainty",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 12.126722400262953,
+    "F_max_N": 0.1,
+    "effectiveness": 0.8287863560020924
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": -0.016350925639271735
+   },
+   "reference": {
+    "position_m": 1.0172124840450845,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.004074092090129853
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_percent": 0.34356927312910557,
+    "position_scale_m": 1.0,
+    "velocity_std_percent": 1.1342078633606434,
+    "velocity_scale_m_s": 0.04
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": false,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0002",
+  "levels": {
+   "mass": 0.9205375973135232,
+   "force": -0.01901773051917553,
+   "displacement": 0.6112837053807175,
+   "effectiveness": 1.080699098482728,
+   "initial_velocity": 0.015041874721646312,
+   "position_noise": 0.7146925861015916,
+   "velocity_noise": 1.4306930336169899
+  },
+  "scenario": {
+   "name": "11_combined_uncertainty",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 10.125913570448756,
+    "F_max_N": 0.1,
+    "effectiveness": 1.080699098482728
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.015041874721646312
+   },
+   "reference": {
+    "position_m": 0.6112837053807175,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01901773051917553
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_percent": 0.7146925861015916,
+    "position_scale_m": 1.0,
+    "velocity_std_percent": 1.4306930336169899,
+    "velocity_scale_m_s": 0.04
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": false,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0003",
+  "levels": {
+   "mass": 0.8931607764214278,
+   "force": -0.00889266350865364,
+   "displacement": 3.4784847442734685,
+   "effectiveness": 0.9041397236287594,
+   "initial_velocity": 0.0007261737063527091,
+   "position_noise": 0.8565358966588974,
+   "velocity_noise": 0.03095979569479823
+  },
+  "scenario": {
+   "name": "11_combined_uncertainty",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 9.824768540635706,
+    "F_max_N": 0.1,
+    "effectiveness": 0.9041397236287594
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0007261737063527091
+   },
+   "reference": {
+    "position_m": 3.4784847442734685,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.00889266350865364
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_percent": 0.8565358966588974,
+    "position_scale_m": 1.0,
+    "velocity_std_percent": 0.03095979569479823,
+    "velocity_scale_m_s": 0.04
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": false,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0004",
+  "levels": {
+   "mass": 1.0862645138055087,
+   "force": -0.01594915522634983,
+   "displacement": 0.3536639535367586,
+   "effectiveness": 1.1553689558058977,
+   "initial_velocity": -0.00191651251167059,
+   "position_noise": 0.22765921335667372,
+   "velocity_noise": 2.2418120317161083
+  },
+  "scenario": {
+   "name": "11_combined_uncertainty",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.948909651860596,
+    "F_max_N": 0.1,
+    "effectiveness": 1.1553689558058977
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": -0.00191651251167059
+   },
+   "reference": {
+    "position_m": 0.3536639535367586,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01594915522634983
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_percent": 0.22765921335667372,
+    "position_scale_m": 1.0,
+    "velocity_std_percent": 2.2418120317161083,
+    "velocity_scale_m_s": 0.04
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": false,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0005",
+  "levels": {
+   "mass": 1.0018474336713552,
+   "force": -0.011760951340198517,
+   "displacement": 0.9889824931060528,
+   "effectiveness": 1.1360019437968731,
+   "initial_velocity": -0.006911960393190385,
+   "position_noise": 0.3847554614767432,
+   "velocity_noise": 0.49365880666300654
+  },
+  "scenario": {
+   "name": "11_combined_uncertainty",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.020321770384907,
+    "F_max_N": 0.1,
+    "effectiveness": 1.1360019437968731
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": -0.006911960393190385
+   },
+   "reference": {
+    "position_m": 0.9889824931060528,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.011760951340198517
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_percent": 0.3847554614767432,
+    "position_scale_m": 1.0,
+    "velocity_std_percent": 0.49365880666300654,
+    "velocity_scale_m_s": 0.04
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": false,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0006",
+  "levels": {
+   "mass": 0.8211199555546046,
+   "force": -0.012830871269106866,
+   "displacement": 1.6438566083717696,
+   "effectiveness": 0.9855676699429751,
+   "initial_velocity": 0.005760074853897096,
+   "position_noise": 0.5136321447789669,
+   "velocity_noise": 2.0718643628060818
+  },
+  "scenario": {
+   "name": "11_combined_uncertainty",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 9.032319511100651,
+    "F_max_N": 0.1,
+    "effectiveness": 0.9855676699429751
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.005760074853897096
+   },
+   "reference": {
+    "position_m": 1.6438566083717696,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.012830871269106866
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_percent": 0.5136321447789669,
+    "position_scale_m": 1.0,
+    "velocity_std_percent": 2.0718643628060818,
+    "velocity_scale_m_s": 0.04
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": false,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0007",
+  "levels": {
+   "mass": 0.9925772737711668,
+   "force": -0.007206048876047134,
+   "displacement": 0.28605796989965443,
+   "effectiveness": 1.0121129311621189,
+   "initial_velocity": 0.010036674402654173,
+   "position_noise": 0.9328401880338788,
+   "velocity_noise": 0.6788628734648228
+  },
+  "scenario": {
+   "name": "11_combined_uncertainty",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 10.918350011482834,
+    "F_max_N": 0.1,
+    "effectiveness": 1.0121129311621189
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.010036674402654173
+   },
+   "reference": {
+    "position_m": 0.28605796989965443,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.007206048876047134
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_percent": 0.9328401880338788,
+    "position_scale_m": 1.0,
+    "velocity_std_percent": 0.6788628734648228,
+    "velocity_scale_m_s": 0.04
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": false,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0008",
+  "levels": {
+   "mass": 1.1868482965976,
+   "force": -0.016135769858956338,
+   "displacement": 2.811026219009708,
+   "effectiveness": 0.8594326946884394,
+   "initial_velocity": -0.011385399289429188,
+   "position_noise": 0.061716875061392784,
+   "velocity_noise": 1.5933105233125389
+  },
+  "scenario": {
+   "name": "11_combined_uncertainty",
+   "nominal_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "description": "6U CubeSat, single throttled thruster along +p",
+    "mass_kg": 13.055331262573599,
+    "F_max_N": 0.1,
+    "effectiveness": 0.8594326946884394
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": -0.011385399289429188
+   },
+   "reference": {
+    "position_m": 2.811026219009708,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.016135769858956338
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_percent": 0.061716875061392784,
+    "position_scale_m": 1.0,
+    "velocity_std_percent": 1.5933105233125389,
+    "velocity_scale_m_s": 0.04
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": false,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ }
+]

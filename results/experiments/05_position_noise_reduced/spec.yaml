@@ -1,0 +1,82 @@
+name: 05_position_noise
+description: 'White Gaussian position noise; the level is a percentage of the characteristic
+  position (1 m, the nominal displacement). The Phase 2A training envelope is 0 to
+  0.5 % (5 mm). Every level uses the same underlying noise realizations (common random
+  numbers), scaled.
+
+  '
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  measurement:
+    type: gaussian_noise
+    position_std_percent: 0.0
+    position_scale_m: 1.0
+    velocity_std_percent: 0.0
+    velocity_scale_m_s: 0.04
+controllers:
+- pid
+- lqr
+- mpc
+- mppi
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  position_noise:
+    path:
+    - measurement.position_std_percent
+    values:
+    - 0.0
+    - 0.5
+    - 2.0
+    baseline: 0.0
+    label: Position noise
+    unit: '% of 1 m'
+design:
+  type: sweep
+replications:
+  n: 2
+  seed: 3105
+  vary_by_condition: false
+controller_seeds:
+  mppi:
+  - 0
+analysis:
+  envelope:
+    position_noise:
+    - 0.0
+    - 0.5
+summary:
+  metrics:
+  - ss_rms_error_m
+  - ss_rms_velocity_m_s
+  - iae_m_s
+  - settling_time_s
+  - control_variation_N
+  - impulse_N_s
+execution:
+  workers: 6
+  trajectories:
+    keep: none
+    replicates: 1
+  chunk: 8
+  batch:
+  - pid
+  - lqr
+plots:
+- type: sensitivity
+  x: position_noise
+  y: ss_rms_error_m
+- type: sensitivity
+  x: position_noise
+  y: control_variation_N
+- type: sensitivity
+  x: position_noise
+  y: impulse_N_s
+- type: success
+  x: position_noise
+  rate: settled
+- type: saturation
+  x: position_noise
+output: results/experiments/05_position_noise_reduced
+reduced_run: true

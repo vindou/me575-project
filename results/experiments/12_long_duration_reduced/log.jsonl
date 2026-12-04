@@ -1,0 +1,4 @@
+{"time_utc": "2026-12-04T23:23:23+00:00", "event": "start", "name": "12_long_duration", "reduced": true, "conditions": 2, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 16}
+{"time_utc": "2026-12-04T23:24:18+00:00", "event": "progress", "done": 14, "to_simulate": 16, "elapsed_s": 54.9}
+{"time_utc": "2026-12-04T23:24:42+00:00", "event": "progress", "done": 16, "to_simulate": 16, "elapsed_s": 79.1}
+{"time_utc": "2026-12-04T23:24:43+00:00", "event": "end", "conditions": 2, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 16, "simulated_now": 16, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 8, "wall_s": 79.89, "worker_s": 170.09}

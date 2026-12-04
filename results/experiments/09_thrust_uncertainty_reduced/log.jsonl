@@ -1,0 +1,4 @@
+{"time_utc": "2026-12-04T23:19:54+00:00", "event": "start", "name": "09_thrust_uncertainty", "reduced": true, "conditions": 5, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 40}
+{"time_utc": "2026-12-04T23:20:26+00:00", "event": "progress", "done": 35, "to_simulate": 40, "elapsed_s": 32.1}
+{"time_utc": "2026-12-04T23:20:41+00:00", "event": "progress", "done": 40, "to_simulate": 40, "elapsed_s": 46.8}
+{"time_utc": "2026-12-04T23:20:41+00:00", "event": "end", "conditions": 5, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 40, "simulated_now": 40, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 47.32, "worker_s": 102.4}

@@ -1,0 +1,6 @@
+{"time_utc": "2026-12-04T23:16:50+00:00", "event": "start", "name": "07_joint_noise", "reduced": true, "conditions": 8, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 128}
+{"time_utc": "2026-12-04T23:17:42+00:00", "event": "progress", "done": 72, "to_simulate": 128, "elapsed_s": 52.4}
+{"time_utc": "2026-12-04T23:18:13+00:00", "event": "progress", "done": 88, "to_simulate": 128, "elapsed_s": 83.3}
+{"time_utc": "2026-12-04T23:19:18+00:00", "event": "progress", "done": 120, "to_simulate": 128, "elapsed_s": 148.3}
+{"time_utc": "2026-12-04T23:19:18+00:00", "event": "progress", "done": 128, "to_simulate": 128, "elapsed_s": 148.3}
+{"time_utc": "2026-12-04T23:19:19+00:00", "event": "end", "conditions": 8, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 128, "simulated_now": 128, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 149.22, "worker_s": 633.14}

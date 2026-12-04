@@ -1,0 +1,28 @@
+{"time_utc": "2026-12-04T23:24:45+00:00", "event": "start", "name": "13_update_frequency", "reduced": true, "conditions": 3, "duplicate_conditions_dropped": 0, "requests": 24, "runs": 24}
+{"time_utc": "2026-12-04T23:25:22+00:00", "event": "progress", "done": 20, "to_simulate": 24, "elapsed_s": 37.6}
+{"time_utc": "2026-12-04T23:25:34+00:00", "event": "progress", "done": 24, "to_simulate": 24, "elapsed_s": 48.8}
+{"time_utc": "2026-12-04T23:25:34+00:00", "event": "latency", "controller": "pid", "family": "nominal", "varied": {}, "median_s": 1.7666956409811974e-05}
+{"time_utc": "2026-12-04T23:25:34+00:00", "event": "latency", "controller": "pid", "family": "nominal", "varied": {"update_interval_s": 0.25}, "median_s": 1.541711390018463e-05}
+{"time_utc": "2026-12-04T23:25:35+00:00", "event": "latency", "controller": "pid", "family": "nominal", "varied": {"update_interval_s": 1.0}, "median_s": 1.5166820958256721e-05}
+{"time_utc": "2026-12-04T23:25:35+00:00", "event": "latency", "controller": "lqr", "family": "nominal", "varied": {}, "median_s": 9.708106517791748e-06}
+{"time_utc": "2026-12-04T23:25:35+00:00", "event": "latency", "controller": "lqr", "family": "nominal", "varied": {"update_interval_s": 0.25}, "median_s": 1.0291114449501038e-05}
+{"time_utc": "2026-12-04T23:25:35+00:00", "event": "latency", "controller": "lqr", "family": "nominal", "varied": {"update_interval_s": 1.0}, "median_s": 9.832903742790222e-06}
+{"time_utc": "2026-12-04T23:25:35+00:00", "event": "latency", "controller": "mpc", "family": "nominal", "varied": {}, "median_s": 0.000995999900624156}
+{"time_utc": "2026-12-04T23:25:36+00:00", "event": "latency", "controller": "mpc", "family": "nominal", "varied": {"update_interval_s": 0.25}, "median_s": 0.0013181669637560844}
+{"time_utc": "2026-12-04T23:25:37+00:00", "event": "latency", "controller": "mpc", "family": "nominal", "varied": {"update_interval_s": 1.0}, "median_s": 0.0006008748896420002}
+{"time_utc": "2026-12-04T23:25:38+00:00", "event": "latency", "controller": "mppi", "family": "nominal", "varied": {}, "median_s": 0.004679917125031352}
+{"time_utc": "2026-12-04T23:25:39+00:00", "event": "latency", "controller": "mppi", "family": "nominal", "varied": {"update_interval_s": 0.25}, "median_s": 0.006084125023335218}
+{"time_utc": "2026-12-04T23:25:39+00:00", "event": "latency", "controller": "mppi", "family": "nominal", "varied": {"update_interval_s": 1.0}, "median_s": 0.0032252499368041754}
+{"time_utc": "2026-12-04T23:25:39+00:00", "event": "latency", "controller": "pid", "family": "ensemble", "varied": {}, "median_s": 1.77919864654541e-05}
+{"time_utc": "2026-12-04T23:25:39+00:00", "event": "latency", "controller": "pid", "family": "ensemble", "varied": {"update_interval_s": 0.25}, "median_s": 1.6124919056892395e-05}
+{"time_utc": "2026-12-04T23:25:39+00:00", "event": "latency", "controller": "pid", "family": "ensemble", "varied": {"update_interval_s": 1.0}, "median_s": 1.5916069969534874e-05}
+{"time_utc": "2026-12-04T23:25:40+00:00", "event": "latency", "controller": "lqr", "family": "ensemble", "varied": {}, "median_s": 1.0624993592500687e-05}
+{"time_utc": "2026-12-04T23:25:40+00:00", "event": "latency", "controller": "lqr", "family": "ensemble", "varied": {"update_interval_s": 0.25}, "median_s": 1.1375173926353455e-05}
+{"time_utc": "2026-12-04T23:25:40+00:00", "event": "latency", "controller": "lqr", "family": "ensemble", "varied": {"update_interval_s": 1.0}, "median_s": 1.454097218811512e-05}
+{"time_utc": "2026-12-04T23:25:41+00:00", "event": "latency", "controller": "mpc", "family": "ensemble", "varied": {}, "median_s": 0.004608915885910392}
+{"time_utc": "2026-12-04T23:25:43+00:00", "event": "latency", "controller": "mpc", "family": "ensemble", "varied": {"update_interval_s": 0.25}, "median_s": 0.005997042171657085}
+{"time_utc": "2026-12-04T23:25:44+00:00", "event": "latency", "controller": "mpc", "family": "ensemble", "varied": {"update_interval_s": 1.0}, "median_s": 0.005370500031858683}
+{"time_utc": "2026-12-04T23:25:46+00:00", "event": "latency", "controller": "mppi", "family": "ensemble", "varied": {}, "median_s": 0.007565000094473362}
+{"time_utc": "2026-12-04T23:25:47+00:00", "event": "latency", "controller": "mppi", "family": "ensemble", "varied": {"update_interval_s": 0.25}, "median_s": 0.00975358416326344}
+{"time_utc": "2026-12-04T23:25:48+00:00", "event": "latency", "controller": "mppi", "family": "ensemble", "varied": {"update_interval_s": 1.0}, "median_s": 0.006017500068992376}
+{"time_utc": "2026-12-04T23:25:48+00:00", "event": "end", "conditions": 3, "duplicate_conditions_dropped": 0, "requests": 24, "runs": 24, "simulated_now": 24, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 63.13, "worker_s": 183.24}

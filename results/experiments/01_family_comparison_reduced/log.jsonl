@@ -1,0 +1,4 @@
+{"time_utc": "2026-12-04T23:11:25+00:00", "event": "start", "name": "01_family_comparison", "reduced": true, "conditions": 6, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 48}
+{"time_utc": "2026-12-04T23:12:08+00:00", "event": "progress", "done": 42, "to_simulate": 48, "elapsed_s": 42.7}
+{"time_utc": "2026-12-04T23:12:25+00:00", "event": "progress", "done": 48, "to_simulate": 48, "elapsed_s": 59.7}
+{"time_utc": "2026-12-04T23:12:26+00:00", "event": "end", "conditions": 6, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 48, "simulated_now": 48, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 16, "wall_s": 60.45, "worker_s": 135.86}

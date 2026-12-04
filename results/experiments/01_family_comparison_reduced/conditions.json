@@ -1,0 +1,362 @@
+[
+ {
+  "id": "c0000",
+  "levels": {},
+  "scenario": {
+   "name": "test-001",
+   "nominal_plant": {
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "mass_kg": 10.77276662029326,
+    "F_max_N": 0.1,
+    "effectiveness": 1.077452071942389
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0085369960218668
+   },
+   "reference": {
+    "position_m": 1.2093328470364213,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.006933524264022708
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_m": 0.0035116013279184698,
+    "velocity_std_m_s": 0.00022382742259651422
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1892445260,
+    "disturbance": 108486727
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": null,
+  "recorded_seeds": true,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0001",
+  "levels": {},
+  "scenario": {
+   "name": "test-002",
+   "nominal_plant": {
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "mass_kg": 11.766841758601368,
+    "F_max_N": 0.1,
+    "effectiveness": 0.9091206159442663
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": -0.009158883467316628
+   },
+   "reference": {
+    "position_m": 1.81913111358881,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.010083093121647835
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_m": 0.0013286926597356797,
+    "velocity_std_m_s": 0.0002719076052308083
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 2043305542,
+    "disturbance": 193574727
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": null,
+  "recorded_seeds": true,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0002",
+  "levels": {},
+  "scenario": {
+   "name": "test-003",
+   "nominal_plant": {
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "mass_kg": 11.48922665733844,
+    "F_max_N": 0.1,
+    "effectiveness": 1.0460422161966563
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": -0.0033951795659959315
+   },
+   "reference": {
+    "position_m": 0.8474925118498504,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.009736234052106739
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_m": 0.00109815732575953,
+    "velocity_std_m_s": 4.578633699566126e-05
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1448469645,
+    "disturbance": 1894310489
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": null,
+  "recorded_seeds": true,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0003",
+  "levels": {},
+  "scenario": {
+   "name": "test-004",
+   "nominal_plant": {
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "mass_kg": 9.937361392378808,
+    "F_max_N": 0.1,
+    "effectiveness": 0.9643578412011267
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.003986969087272883
+   },
+   "reference": {
+    "position_m": 1.4572900240309536,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.012905334457755088
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_m": 0.004061734233982861,
+    "velocity_std_m_s": 0.00046655052155256273
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 2067495601,
+    "disturbance": 1182054807
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": null,
+  "recorded_seeds": true,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0004",
+  "levels": {},
+  "scenario": {
+   "name": "test-005",
+   "nominal_plant": {
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "mass_kg": 10.302086500637234,
+    "F_max_N": 0.1,
+    "effectiveness": 0.9844354324042798
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": 0.0009174301847815515
+   },
+   "reference": {
+    "position_m": 1.7004142724908888,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.008214108599349856
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_m": 0.0026572848204523326,
+    "velocity_std_m_s": 0.0001238862951286137
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1405426767,
+    "disturbance": 1276759554
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": null,
+  "recorded_seeds": true,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0005",
+  "levels": {},
+  "scenario": {
+   "name": "test-006",
+   "nominal_plant": {
+    "mass_kg": 11.0,
+    "F_max_N": 0.1
+   },
+   "true_plant": {
+    "mass_kg": 11.15887145139277,
+    "F_max_N": 0.1,
+    "effectiveness": 1.003601354174316
+   },
+   "initial_state": {
+    "position_m": 0.0,
+    "velocity_m_s": -0.0015441693738102915
+   },
+   "reference": {
+    "position_m": 0.9976899637840688,
+    "velocity_m_s": 0.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 300.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.013792876675724982
+     }
+    ]
+   },
+   "measurement": {
+    "type": "gaussian_noise",
+    "position_std_m": 0.0024952418403699993,
+    "velocity_std_m_s": 0.00038819113513454794
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 262563306,
+    "disturbance": 2024100722
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": null,
+  "recorded_seeds": true,
+  "controller_assignments": []
+ }
+]

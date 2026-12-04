@@ -1,0 +1,81 @@
+name: 06_velocity_noise
+description: 'White Gaussian velocity noise; the level is a percentage of the characteristic
+  speed (0.04 m/s, the peak speed of the nominal minimum-time maneuver). The Phase
+  2A training envelope is 0 to 1.25 % (0.5 mm/s).
+
+  '
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  measurement:
+    type: gaussian_noise
+    position_std_percent: 0.0
+    position_scale_m: 1.0
+    velocity_std_percent: 0.0
+    velocity_scale_m_s: 0.04
+controllers:
+- pid
+- lqr
+- mpc
+- mppi
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  velocity_noise:
+    path:
+    - measurement.velocity_std_percent
+    values:
+    - 0.0
+    - 1.25
+    - 5.0
+    baseline: 0.0
+    label: Velocity noise
+    unit: '% of 0.04 m/s'
+design:
+  type: sweep
+replications:
+  n: 2
+  seed: 3106
+  vary_by_condition: false
+controller_seeds:
+  mppi:
+  - 0
+analysis:
+  envelope:
+    velocity_noise:
+    - 0.0
+    - 1.25
+summary:
+  metrics:
+  - ss_rms_error_m
+  - ss_rms_velocity_m_s
+  - iae_m_s
+  - settling_time_s
+  - control_variation_N
+  - impulse_N_s
+execution:
+  workers: 6
+  chunk: 8
+  batch:
+  - pid
+  - lqr
+  trajectories:
+    keep: none
+    replicates: 1
+plots:
+- type: sensitivity
+  x: velocity_noise
+  y: ss_rms_error_m
+- type: sensitivity
+  x: velocity_noise
+  y: control_variation_N
+- type: sensitivity
+  x: velocity_noise
+  y: impulse_N_s
+- type: success
+  x: velocity_noise
+  rate: settled
+- type: saturation
+  x: velocity_noise
+output: results/experiments/06_velocity_noise_reduced
+reduced_run: true
