@@ -1,0 +1,28 @@
+# Baseline physical parameters of the integrated model (SI units): a 6U CubeSat with four
+# reaction wheels and one body-fixed thruster. Recovered from the historical attitude
+# configuration (config/attitude/cubesat_6u.yaml) and the 1D plant file
+# (config/plant/cubesat_6u.yaml). Source tags:
+#   [NASA-SoA]   NASA State-of-the-Art of Small Spacecraft Technology
+#   [PAPER]      Navabi & Hosseini (wheel geometry)
+#   [CALC]       calculated from the stated assumptions
+#   [ASSUMPTION] project engineering assumption
+# docs/physical_model.md has the provenance of every value.
+description: 6U CubeSat, four reaction wheels (pyramid), one thruster along body +z
+mass_kg: 11.0                        # [ASSUMPTION] within the 6U range (CDS limit 12 kg)
+# Uniform box 0.10 m x 0.20 m x 0.30 m (body x, y, z) at 11 kg. [CALC]
+# J is the inertia of the whole spacecraft with the wheels locked.
+inertia_kg_m2:
+  - [0.1192, 0.0,    0.0]
+  - [0.0,    0.0917, 0.0]
+  - [0.0,    0.0,    0.0458]
+wheels:
+  # Spin axis i = [cos(b)cos(az_i), cos(b)sin(az_i), sin(b)], b from the body xy plane. [PAPER]
+  beta_from_xy_deg: 35.2644          # gives A A^T = (4/3) I  [CALC]
+  azimuth_deg: [45.0, 135.0, 225.0, 315.0]
+  u_max_Nm: 0.004                    # BCT RWp015 peak torque [NASA-SoA]
+  h_max_Nms: 0.015                   # BCT RWp015 momentum capacity [NASA-SoA]
+  rotor_inertia_kg_m2: 2.39e-5       # 6000 rpm at h_max; logs only [ASSUMPTION]
+thruster:
+  F_max_N: 0.1                       # [ASSUMPTION] 100 mN thrust at duty cycle D = 1
+  axis_body: [0.0, 0.0, 1.0]         # [ASSUMPTION] thrust along the long body axis
+  offset_m: [0.0, 0.0, 0.0]          # [ASSUMPTION] thrust line through the centre of mass

@@ -326,7 +326,7 @@ def optimizer_metrics(arrays, settings=None):
                                    round (MPPI)"""
     if "diag/cost" not in arrays:
         return {}
-    s = metric_settings(settings)
+    s = metric_settings({k: v for k, v in (settings or {}).items() if k in DEFAULT_SETTINGS})
     t = np.asarray(arrays["t_update"], dtype=float)
     T = float(np.asarray(arrays["t"], dtype=float)[-1])
     ss = t >= T - s["steady_window_s"] - 1e-9
@@ -363,7 +363,12 @@ def optimizer_metrics(arrays, settings=None):
 
 
 def result_metrics(result, settings=None):
-    """Metrics of a SimResult, with the settings and the true plant stored in its metadata."""
+    """Metrics of a SimResult, with the settings and the true plant stored in its metadata.
+    A result of the integrated model (meta["model"] == "cubesat") gets the metrics of
+    integrated/metrics.py."""
+    if result.meta.get("model") == "cubesat":
+        from .integrated.metrics import result_metrics as cubesat_metrics
+        return cubesat_metrics(result, settings)
     plant = result.meta["true_plant"]
     if settings is None:
         settings = result.meta.get("metrics_settings")

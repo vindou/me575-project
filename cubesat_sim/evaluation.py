@@ -116,7 +116,7 @@ def save_trajectory(path, arrays, stride=1):
         if name.startswith("diag/"):
             if value.ndim == 1 and value.size == per_update:
                 out[name] = value[::every]
-        elif name == "t_update":
+        elif name in ("t_update", "y_update"):
             out[name] = value[::every]
         else:
             out[name] = value[::stride]
@@ -168,6 +168,8 @@ def run_job(job):
             metrics = result_metrics(result)
             metrics.update(optimizer_metrics(result.arrays,
                                              result.meta.get("metrics_settings")))
+            if result.meta.get("model") == "cubesat":
+                from .integrated.metrics import window_metrics
             if windows and metrics["finite"]:
                 metrics["windows"] = [window_metrics(result.arrays, a, b,
                                                      result.meta.get("metrics_settings"))

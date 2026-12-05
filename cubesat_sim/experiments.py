@@ -102,7 +102,7 @@ def is_metric(name):
     (w<i>_), a harmonic result (h_), an event result (ev_<event>_) or the wall time."""
     import re
 
-    from .metrics import UNITS
+    from .integrated.metrics import UNITS      # includes the 1D metrics
     base = name.split("__")[0]
     return (base in UNITS or base in ("wall_s", "valid", "objectives_met", "outcome")
             or re.match(r"(w\d+_|h_|ev_[A-Za-z0-9]+_)\w+$", base) is not None)

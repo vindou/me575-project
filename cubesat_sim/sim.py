@@ -153,6 +153,10 @@ def simulate(scenario, controller, *, controller_state=None, time_warm_run=False
     Timing (result.meta["timing"]) covers the whole compiled simulation. It is not a
     controller latency; see benchmarking.py for that.
     """
+    if getattr(scenario, "model", "thruster_1d") == "cubesat":
+        from .integrated.sim import simulate as simulate_cubesat
+        return simulate_cubesat(scenario, controller, controller_state=controller_state,
+                                time_warm_run=time_warm_run)
     args, static = _arguments(scenario, controller, controller_state)
 
     def timed():
@@ -200,6 +204,9 @@ def simulate_batch(scenarios, controllers, *, batch_size=None):
     """
     if len(scenarios) != len(controllers):
         raise ValueError("simulate_batch needs one controller per scenario")
+    if scenarios and getattr(scenarios[0], "model", "thruster_1d") == "cubesat":
+        from .integrated.sim import simulate_batch as batch_cubesat
+        return batch_cubesat(scenarios, controllers, batch_size=batch_size)
     prepared = [_arguments(s, c) for s, c in zip(scenarios, controllers)]
     groups = {}
     for i, (args, static) in enumerate(prepared):

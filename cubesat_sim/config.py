@@ -31,7 +31,7 @@ from .metrics import metric_settings
 from .thruster1d import PlantParams, make_plant
 
 ROOT = Path(__file__).resolve().parents[1]
-TOP_KEYS = {"name", "description", "nominal_plant", "true_plant", "initial_state",
+TOP_KEYS = {"model", "name", "description", "nominal_plant", "true_plant", "initial_state",
             "reference", "simulation", "disturbance", "measurement", "seeds", "controllers",
             "metrics", "output"}
 SEED_KEYS = ("controller", "measurement", "disturbance")
@@ -53,6 +53,7 @@ class Scenario:
     metrics: dict
     output_dir: str
     raw: dict = field(compare=False, default_factory=dict)
+    model: str = "thruster_1d"
 
     @property
     def steps(self):
@@ -131,7 +132,17 @@ def controllers_from_config(section):
 
 
 def scenario_from_dict(raw, base_dir=ROOT, name=None):
-    """Check a scenario mapping and build the Scenario."""
+    """Check a scenario mapping and build the Scenario.
+
+    `model: cubesat` selects the integrated attitude-and-translation model
+    (integrated/scenario.py); without the key, or with `model: thruster_1d`, the mapping
+    describes the 1D translational model."""
+    model = raw.get("model", "thruster_1d") if isinstance(raw, dict) else None
+    if model == "cubesat":
+        from .integrated.scenario import scenario_from_dict as cubesat_scenario
+        return cubesat_scenario(raw, base_dir=base_dir, name=name)
+    if model != "thruster_1d":
+        raise ValueError(f"scenario.model must be thruster_1d or cubesat; got {model!r}")
     _only(raw, TOP_KEYS, "scenario")
     for key in ("nominal_plant", "initial_state", "reference", "simulation"):
         if key not in raw:
