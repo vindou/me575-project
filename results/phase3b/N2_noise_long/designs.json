@@ -1,0 +1,218 @@
+{
+ "nominal": {
+  "pid": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 0.5,
+     "anti_windup": true,
+     "Kp": 0.8186577308798654,
+     "Ki": 0.000642812391895849,
+     "Kd": 18.38409445557808
+    },
+    "design": {
+     "law": "u = Kp e + Ki I + Kd e_dot; I += Tc e (conditional integration)",
+     "mode": "manual",
+     "Kp_N_per_m": 0.8186577308798654,
+     "Ki_N_per_m_s": 0.000642812391895849,
+     "Kd_N_s_per_m": 18.38409445557808,
+     "pole_rad_s": null,
+     "anti_windup": true,
+     "update_interval_s": 0.5,
+     "characteristic_polynomial": [
+      11.0,
+      18.38409445557808,
+      0.8186577308798654,
+      0.000642812391895849
+     ],
+     "routh_hurwitz_stable": true
+    }
+   }
+  ],
+  "lqr": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 0.5,
+     "bryson": {
+      "force_N": 0.1,
+      "position_m": 0.015571051754980502,
+      "velocity_m_s": 0.0007058114802804469
+     }
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref); the plant applies clip(u_cmd, 0, F_max)",
+     "update_interval_s": 0.5,
+     "Q": [
+      [
+       4124.4315806571,
+       0.0
+      ],
+      [
+       0.0,
+       2007347.5113764405
+      ]
+     ],
+     "R": 99.99999999999999,
+     "bryson": {
+      "force_N": 0.1,
+      "position_m": 0.015571051754980502,
+      "velocity_m_s": 0.0007058114802804469
+     },
+     "Ad": [
+      [
+       1.0,
+       0.5
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.011363636363636364,
+      0.045454545454545456
+     ],
+     "P": [
+      [
+       186200.33626534286,
+       47638.370625165095
+      ],
+      [
+       47638.370625165095,
+       2067097.8733964649
+      ]
+     ],
+     "K": [
+      0.9633611154529044,
+      21.745804256235623
+     ],
+     "K_position_N_per_m": 0.9633611154529044,
+     "K_velocity_N_s_per_m": 21.745804256235623,
+     "closed_loop_eigenvalues": [
+      [
+       0.9775895984925853,
+       0.0
+      ],
+      [
+       0.023017468093830658,
+       0.0
+      ]
+     ],
+     "spectral_radius": 0.9775895984925853,
+     "riccati_residual": 6.645552758954234e-15,
+     "controllability_rank": 2,
+     "steady_state_offset_m_per_N": 1.0380323473299735
+    }
+   }
+  ]
+ },
+ "ensemble": {
+  "pid": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 0.5,
+     "anti_windup": true,
+     "Kp": 0.3706686847559379,
+     "Ki": 0.0002539431254093368,
+     "Kd": 12.795935666696085
+    },
+    "design": {
+     "law": "u = Kp e + Ki I + Kd e_dot; I += Tc e (conditional integration)",
+     "mode": "manual",
+     "Kp_N_per_m": 0.3706686847559379,
+     "Ki_N_per_m_s": 0.0002539431254093368,
+     "Kd_N_s_per_m": 12.795935666696085,
+     "pole_rad_s": null,
+     "anti_windup": true,
+     "update_interval_s": 0.5,
+     "characteristic_polynomial": [
+      11.0,
+      12.795935666696085,
+      0.3706686847559379,
+      0.0002539431254093368
+     ],
+     "routh_hurwitz_stable": true
+    }
+   }
+  ],
+  "lqr": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 0.5,
+     "bryson": {
+      "force_N": 0.1,
+      "position_m": 0.006719640128110807,
+      "velocity_m_s": 0.00020348745236537416
+     }
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref); the plant applies clip(u_cmd, 0, F_max)",
+     "update_interval_s": 0.5,
+     "Q": [
+      [
+       22146.64632345495,
+       0.0
+      ],
+      [
+       0.0,
+       24150422.391512334
+      ]
+     ],
+     "R": 99.99999999999999,
+     "bryson": {
+      "force_N": 0.1,
+      "position_m": 0.006719640128110807,
+      "velocity_m_s": 0.00020348745236537416
+     },
+     "Ad": [
+      [
+       1.0,
+       0.5
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.011363636363636364,
+      0.045454545454545456
+     ],
+     "P": [
+      [
+       1484860.5825458756,
+       367130.2405128997
+      ],
+      [
+       367130.2405128997,
+       24290872.725248534
+      ]
+     ],
+     "K": [
+      0.6598892987711656,
+      22.12171527635246
+     ],
+     "K_position_N_per_m": 0.6598892987711656,
+     "K_velocity_N_s_per_m": 22.12171527635246,
+     "closed_loop_eigenvalues": [
+      [
+       0.9849725176598004,
+       0.0
+      ],
+      [
+       0.001996227747233509,
+       0.0
+      ]
+     ],
+     "spectral_radius": 0.9849725176598004,
+     "riccati_residual": 1.9074365343390927e-15,
+     "controllability_rank": 2,
+     "steady_state_offset_m_per_N": 1.5154056928369388
+    }
+   }
+  ]
+ }
+}

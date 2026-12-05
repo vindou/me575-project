@@ -1,0 +1,7 @@
+{"time_utc": "2026-12-05T01:30:51+00:00", "event": "start", "name": "K_initial_velocity", "reduced": false, "conditions": 15, "duplicate_conditions_dropped": 0, "requests": 12, "runs": 180}
+{"time_utc": "2026-12-05T01:31:31+00:00", "event": "progress", "done": 92, "to_simulate": 180, "elapsed_s": 40.5}
+{"time_utc": "2026-12-05T01:32:02+00:00", "event": "progress", "done": 130, "to_simulate": 180, "elapsed_s": 71.3}
+{"time_utc": "2026-12-05T01:32:38+00:00", "event": "progress", "done": 137, "to_simulate": 180, "elapsed_s": 107.6}
+{"time_utc": "2026-12-05T01:33:16+00:00", "event": "progress", "done": 160, "to_simulate": 180, "elapsed_s": 145.0}
+{"time_utc": "2026-12-05T01:33:46+00:00", "event": "progress", "done": 180, "to_simulate": 180, "elapsed_s": 174.9}
+{"time_utc": "2026-12-05T01:33:47+00:00", "event": "end", "conditions": 15, "duplicate_conditions_dropped": 0, "requests": 12, "runs": 180, "simulated_now": 180, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 180, "wall_s": 175.73, "worker_s": 1950.09}

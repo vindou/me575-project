@@ -1,0 +1,255 @@
+[
+ {
+  "dataset": "G_position_noise",
+  "runs": 1600,
+  "expected_runs": 1600,
+  "conditions": 8,
+  "statuses": {
+   "ok": 1600
+  },
+  "failed": 0,
+  "outcomes": {
+   "objectives_met": 402,
+   "settled": 809,
+   "bounded": 330,
+   "unbounded": 59
+  },
+  "unsettled": 389,
+  "trajectories": 40,
+  "commit": "d21b78b8023417001febd36c97a3a3fc2edf0ba1",
+  "commit_source": "exported tree (EXPORTED_COMMIT)",
+  "dirty": null,
+  "wall_s": 1892.4,
+  "worker_s": 9417.67,
+  "simulated_now": 1600,
+  "problems": [],
+  "notes": []
+ },
+ {
+  "dataset": "H_velocity_noise",
+  "runs": 1800,
+  "expected_runs": 1800,
+  "conditions": 9,
+  "statuses": {
+   "ok": 1800
+  },
+  "failed": 0,
+  "outcomes": {
+   "objectives_met": 485,
+   "settled": 882,
+   "bounded": 382,
+   "unbounded": 51
+  },
+  "unsettled": 433,
+  "trajectories": 30,
+  "commit": "d21b78b8023417001febd36c97a3a3fc2edf0ba1",
+  "commit_source": "exported tree (EXPORTED_COMMIT)",
+  "dirty": null,
+  "wall_s": 808.98,
+  "worker_s": 9430.39,
+  "simulated_now": 1800,
+  "problems": [],
+  "notes": []
+ },
+ {
+  "dataset": "I_joint_noise",
+  "runs": 4000,
+  "expected_runs": 4000,
+  "conditions": 25,
+  "statuses": {
+   "ok": 4000
+  },
+  "failed": 0,
+  "outcomes": {
+   "objectives_met": 1472,
+   "settled": 1095,
+   "bounded": 1433
+  },
+  "unsettled": 1433,
+  "trajectories": 0,
+  "commit": "d21b78b8023417001febd36c97a3a3fc2edf0ba1",
+  "commit_source": "exported tree (EXPORTED_COMMIT)",
+  "dirty": null,
+  "wall_s": 1267.79,
+  "worker_s": 14822.16,
+  "simulated_now": 4000,
+  "problems": [],
+  "notes": []
+ },
+ {
+  "dataset": "J2_displacement_force",
+  "runs": 288,
+  "expected_runs": 288,
+  "conditions": 24,
+  "statuses": {
+   "ok": 288
+  },
+  "failed": 0,
+  "outcomes": {
+   "objectives_met": 33,
+   "settled": 147,
+   "unbounded": 36,
+   "bounded": 72
+  },
+  "unsettled": 85,
+  "trajectories": 48,
+  "commit": "d21b78b8023417001febd36c97a3a3fc2edf0ba1",
+  "commit_source": "exported tree (EXPORTED_COMMIT)",
+  "dirty": null,
+  "wall_s": 342.65,
+  "worker_s": 4064.36,
+  "simulated_now": 288,
+  "problems": [],
+  "notes": []
+ },
+ {
+  "dataset": "J_displacement",
+  "runs": 108,
+  "expected_runs": 108,
+  "conditions": 9,
+  "statuses": {
+   "ok": 108
+  },
+  "failed": 0,
+  "outcomes": {
+   "objectives_met": 10,
+   "settled": 98
+  },
+  "unsettled": 0,
+  "trajectories": 108,
+  "commit": "d21b78b8023417001febd36c97a3a3fc2edf0ba1",
+  "commit_source": "exported tree (EXPORTED_COMMIT)",
+  "dirty": null,
+  "wall_s": 120.73,
+  "worker_s": 1213.28,
+  "simulated_now": 108,
+  "problems": [],
+  "notes": []
+ },
+ {
+  "dataset": "K_initial_velocity",
+  "runs": 180,
+  "expected_runs": 180,
+  "conditions": 15,
+  "statuses": {
+   "ok": 180
+  },
+  "failed": 0,
+  "outcomes": {
+   "objectives_met": 20,
+   "settled": 159,
+   "bounded": 1
+  },
+  "unsettled": 1,
+  "trajectories": 180,
+  "commit": "d21b78b8023417001febd36c97a3a3fc2edf0ba1",
+  "commit_source": "exported tree (EXPORTED_COMMIT)",
+  "dirty": null,
+  "wall_s": 175.73,
+  "worker_s": 1950.09,
+  "simulated_now": 180,
+  "problems": [],
+  "notes": []
+ },
+ {
+  "dataset": "L_combined_envelope",
+  "runs": 1280,
+  "expected_runs": 1280,
+  "conditions": 128,
+  "statuses": {
+   "ok": 1280
+  },
+  "failed": 0,
+  "outcomes": {
+   "objectives_met": 213,
+   "settled": 779,
+   "unbounded": 18,
+   "bounded": 270
+  },
+  "unsettled": 278,
+  "trajectories": 0,
+  "commit": "d21b78b8023417001febd36c97a3a3fc2edf0ba1",
+  "commit_source": "exported tree (EXPORTED_COMMIT)",
+  "dirty": null,
+  "wall_s": 323.68,
+  "worker_s": 3683.6,
+  "simulated_now": 1280,
+  "problems": [],
+  "notes": []
+ },
+ {
+  "dataset": "M_combined_expanded",
+  "runs": 2560,
+  "expected_runs": 2560,
+  "conditions": 256,
+  "statuses": {
+   "ok": 2560
+  },
+  "failed": 0,
+  "outcomes": {
+   "bounded": 1400,
+   "settled": 761,
+   "unbounded": 213,
+   "objectives_met": 186
+  },
+  "unsettled": 1507,
+  "trajectories": 0,
+  "commit": "d21b78b8023417001febd36c97a3a3fc2edf0ba1",
+  "commit_source": "exported tree (EXPORTED_COMMIT)",
+  "dirty": null,
+  "wall_s": 1797.11,
+  "worker_s": 21034.28,
+  "simulated_now": 2560,
+  "problems": [],
+  "notes": []
+ },
+ {
+  "dataset": "N1_low_mass_noise",
+  "runs": 640,
+  "expected_runs": 640,
+  "conditions": 8,
+  "statuses": {
+   "ok": 640
+  },
+  "failed": 0,
+  "outcomes": {
+   "objectives_met": 260,
+   "bounded": 68,
+   "settled": 312
+  },
+  "unsettled": 68,
+  "trajectories": 64,
+  "commit": "d21b78b8023417001febd36c97a3a3fc2edf0ba1",
+  "commit_source": "exported tree (EXPORTED_COMMIT)",
+  "dirty": null,
+  "wall_s": 471.93,
+  "worker_s": 2338.15,
+  "simulated_now": 640,
+  "problems": [],
+  "notes": []
+ },
+ {
+  "dataset": "N2_noise_long",
+  "runs": 240,
+  "expected_runs": 240,
+  "conditions": 3,
+  "statuses": {
+   "ok": 240
+  },
+  "failed": 0,
+  "outcomes": {
+   "objectives_met": 120,
+   "settled": 120
+  },
+  "unsettled": 0,
+  "trajectories": 0,
+  "commit": "d21b78b8023417001febd36c97a3a3fc2edf0ba1",
+  "commit_source": "exported tree (EXPORTED_COMMIT)",
+  "dirty": null,
+  "wall_s": 10.51,
+  "worker_s": 44.24,
+  "simulated_now": 240,
+  "problems": [],
+  "notes": []
+ }
+]

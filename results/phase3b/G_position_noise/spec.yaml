@@ -1,0 +1,102 @@
+name: G_position_noise
+description: 'Nominal plant, -10 mN, 1 m step. Position noise standard deviation 0
+  to 100 mm (0 to 10 % of the 1 m scale), one independent sample per controller update.
+  Every level scales the same 20 underlying realizations (common random numbers).
+  Phase 2A training range: 0 to 5 mm.
+
+  '
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+  measurement:
+    type: gaussian_noise
+    position_std_m: 0.0
+    velocity_std_m_s: 0.0
+controllers:
+- pid
+- lqr
+- mpc
+- mppi
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  position_noise:
+    path:
+    - measurement.position_std_m
+    values:
+    - 0.0
+    - 0.001
+    - 0.0025
+    - 0.005
+    - 0.01
+    - 0.02
+    - 0.05
+    - 0.1
+    baseline: 0.0
+    label: Position noise SD
+    unit: m
+design:
+  type: sweep
+replications:
+  n: 20
+  seed: 3201
+  vary_by_condition: false
+controller_seeds:
+  mppi:
+  - 0
+  - 1
+analysis:
+  windows:
+  - - 300.0
+    - 600.0
+  envelope:
+    position_noise:
+    - 0.0
+    - 0.005
+summary:
+  metrics:
+  - w0_mean_error_m
+  - w0_std_error_m
+  - w0_rms_error_m
+  - w0_rms_velocity_m_s
+  - w0_in_band_fraction
+  - w0_thrust_std_N
+  - w0_thrust_variation_N_per_s
+  - w0_sat_lower_fraction
+  - w0_sat_upper_fraction
+  - w0_control_energy_N2_s
+  - w0_thrust_lag1_autocorrelation
+  - w0_thrust_nyquist_fraction
+  - w0_thrust_mean_N
+  - settling_time_s
+  - ss_rms_error_m
+execution:
+  workers: 12
+  chunk: 4
+  trajectories:
+    keep: conditions
+    replicates: 1
+    stride: 5
+    conditions:
+    - c0000
+    - c0003
+    - c0005
+    - c0006
+  batch:
+  - pid
+  - lqr
+plots:
+- type: sensitivity
+  x: position_noise
+  y: w0_rms_error_m
+- type: sensitivity
+  x: position_noise
+  y: w0_thrust_variation_N_per_s
+- type: success
+  x: position_noise
+  rate: settled
+- type: saturation
+  x: position_noise
+output: results/phase3b/G_position_noise
+reduced_run: false

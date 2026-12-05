@@ -1,0 +1,66 @@
+name: L_combined_envelope
+description: '128 Sobol scenarios over true mass, constant force, displacement, thrust
+  effectiveness, initial velocity and both noise levels, each with its own recorded
+  noise seed.
+
+  '
+base: config/scenarios/nominal_matched.yaml
+controllers:
+- pid
+- lqr
+- mpc
+- mppi
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+design:
+  type: ensemble
+  file: config/ensembles/phase3b/envelope.yaml
+controller_seeds:
+  mppi:
+  - 0
+  - 1
+analysis:
+  windows:
+  - - 240.0
+    - 300.0
+summary:
+  metrics:
+  - iae_m_s
+  - ss_rms_error_m
+  - ss_mean_error_m
+  - ss_std_error_m
+  - settling_time_s
+  - overshoot_fraction
+  - impulse_N_s
+  - control_variation_N
+  - ss_in_band_fraction
+  group_by:
+  - controller
+  - family
+execution:
+  workers: 12
+  chunk: 4
+  batch:
+  - pid
+  - lqr
+  trajectories:
+    keep: none
+    stride: 1
+    replicates: 1
+plots:
+- type: distribution
+  y: ss_rms_error_m
+  log_y: true
+- type: paired
+  y: iae_m_s
+  a: nominal
+  b: ensemble
+output: results/phase3b/L_combined_envelope
+reduced_run: false
+overrides: {}
+factors: {}
+replications:
+  n: 1
+  seed: 0
+  vary_by_condition: false

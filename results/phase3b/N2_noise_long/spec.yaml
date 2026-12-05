@@ -1,0 +1,80 @@
+name: N2_noise_long
+description: 'PID and LQR only, 12 000 s, noise low enough that the thrust stays inside
+  its limits: 1 mm position noise, 0.1 mm/s velocity noise, and both.
+
+  '
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 12000.0
+  metrics.steady_window_s: 300.0
+  measurement:
+    type: gaussian_noise
+    position_std_m: 0.0
+    velocity_std_m_s: 0.0
+controllers:
+- pid
+- lqr
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  position_noise:
+    path:
+    - measurement.position_std_m
+    values:
+    - 0.0
+    - 0.001
+    baseline: 0.0
+    label: Position noise SD
+    unit: m
+  velocity_noise:
+    path:
+    - measurement.velocity_std_m_s
+    values:
+    - 0.0
+    - 0.0001
+    baseline: 0.0
+    label: Velocity noise SD
+    unit: m/s
+design:
+  type: list
+  conditions:
+  - position_noise: 0.001
+  - velocity_noise: 0.0001
+  - position_noise: 0.001
+    velocity_noise: 0.0001
+replications:
+  n: 20
+  seed: 3202
+  vary_by_condition: false
+analysis:
+  windows:
+  - - 6000.0
+    - 12000.0
+  - - 300.0
+    - 600.0
+summary:
+  metrics:
+  - w0_mean_error_m
+  - w0_std_error_m
+  - w0_rms_velocity_m_s
+  - w0_thrust_std_N
+  - w0_command_std_N
+  - w0_thrust_variation_N_per_s
+  - w0_thrust_lag1_autocorrelation
+  - w0_sat_lower_fraction
+  - w1_std_error_m
+execution:
+  workers: 12
+  chunk: 5
+  batch:
+  - pid
+  - lqr
+  trajectories:
+    keep: none
+    stride: 1
+    replicates: 1
+output: results/phase3b/N2_noise_long
+reduced_run: false
+controller_seeds: {}
+plots: []

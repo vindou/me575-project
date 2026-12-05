@@ -1,0 +1,39 @@
+% Experiment M: four representative scenarios
+\begin{tabular}{lllllllllllllllllllllll}
+\hline
+case & scenario & controller & family & J & settled & bounded & overshoot_pct & ss_rms_mm & bias_mm & beta & offset_predicted_mm & in_band & lag1 & mass_kg & force_mN & step_m & effectiveness & v0_mm_s & sigma_p_mm & sigma_v_mm_s & stop_fraction & n_outside \\
+\hline
+largest gain of ensemble tuning & expanded-030 & pid & nominal & 113 & 0 & 1 & 461 & 34.3 & -34.3 & 5.44 & 0 & 0 & -0.0592 & 10.9 & -2.48 & 1.65 & 0.88 & 24 & 4.69 & 1.41 & 0.768 & 4 \\
+largest gain of ensemble tuning & expanded-030 & pid & ensemble & 49.3 & 0 & 1 & 179 & 45.9 & -45.9 & 2.67 & 0 & 0 & -0.0348 & 10.9 & -2.48 & 1.65 & 0.88 & 24 & 4.69 & 1.41 & 0.768 & 4 \\
+largest gain of ensemble tuning & expanded-030 & lqr & nominal & 113 & 0 & 1 & 459 & 38.9 & -38.8 & 5.42 & 2.92 & 0 & -0.0677 & 10.9 & -2.48 & 1.65 & 0.88 & 24 & 4.69 & 1.41 & 0.768 & 4 \\
+largest gain of ensemble tuning & expanded-030 & lqr & ensemble & 55.2 & 0 & 1 & 200 & 56.3 & -56.2 & 2.89 & 4.27 & 0 & -0.0621 & 10.9 & -2.48 & 1.65 & 0.88 & 24 & 4.69 & 1.41 & 0.768 & 4 \\
+largest gain of ensemble tuning & expanded-030 & mpc & nominal & 108 & 1 & 1 & 463 & 6.91 & -6.61 & 5.46 & 2.86 & 1 & 0.0471 & 10.9 & -2.48 & 1.65 & 0.88 & 24 & 4.69 & 1.41 & 0.768 & 4 \\
+largest gain of ensemble tuning & expanded-030 & mpc & ensemble & 50.1 & 1 & 1 & 208 & 9.08 & -8.72 & 3.01 & 4.27 & 0.995 & 0.0559 & 10.9 & -2.48 & 1.65 & 0.88 & 24 & 4.69 & 1.41 & 0.768 & 4 \\
+largest gain of ensemble tuning & expanded-030 & mppi & nominal & 105 & 1 & 1 & 456 & 6.45 & -6.3 & 5.39 & 5.04 & 1 & 0.0586 & 10.9 & -2.48 & 1.65 & 0.88 & 24 & 4.69 & 1.41 & 0.768 & 4 \\
+largest gain of ensemble tuning & expanded-030 & mppi & ensemble & 55.2 & 1 & 1 & 234 & 12 & -12 & 3.21 & 5.9 & 1 & -0.0322 & 10.9 & -2.48 & 1.65 & 0.88 & 24 & 4.69 & 1.41 & 0.768 & 4 \\
+largest loss of ensemble tuning & expanded-228 & pid & nominal & 11 & 0 & 1 & 4.82 & 5.08 & -4.11 & 0.986 & 0 & 0.976 & -0.0717 & 12.9 & -12.7 & 0.44 & 0.888 & 29.2 & 5.61 & 1.87 & 0.986 & 6 \\
+largest loss of ensemble tuning & expanded-228 & pid & ensemble & 17.5 & 1 & 1 & 0.617 & 13.8 & 13.5 & 0.986 & 0 & 0.998 & -0.103 & 12.9 & -12.7 & 0.44 & 0.888 & 29.2 & 5.61 & 1.87 & 0.986 & 6 \\
+largest loss of ensemble tuning & expanded-228 & lqr & nominal & 12 & 0 & 1 & 5.66 & 9.44 & -9.03 & 0.986 & 14.8 & 0.968 & -0.0776 & 12.9 & -12.7 & 0.44 & 0.888 & 29.2 & 5.61 & 1.87 & 0.986 & 6 \\
+largest loss of ensemble tuning & expanded-228 & lqr & ensemble & 12.9 & 0 & 1 & 7.14 & 13.6 & -13.3 & 0.986 & 21.6 & 0.973 & -0.0867 & 12.9 & -12.7 & 0.44 & 0.888 & 29.2 & 5.61 & 1.87 & 0.986 & 6 \\
+largest loss of ensemble tuning & expanded-228 & mpc & nominal & 10.2 & 0 & 1 & 1.46 & 4.39 & 3.66 & 0.986 & 14.5 & 0.948 & -0.0691 & 12.9 & -12.7 & 0.44 & 0.888 & 29.2 & 5.61 & 1.87 & 0.986 & 6 \\
+largest loss of ensemble tuning & expanded-228 & mpc & ensemble & 10.2 & 0 & 1 & 1.38 & 3.86 & 2.72 & 0.986 & 21.6 & 0.937 & -0.0243 & 12.9 & -12.7 & 0.44 & 0.888 & 29.2 & 5.61 & 1.87 & 0.986 & 6 \\
+largest loss of ensemble tuning & expanded-228 & mppi & nominal & 13.1 & 0 & 1 & 0 & 37.6 & 37.5 & 0.986 & 25.5 & 0 & 0.00519 & 12.9 & -12.7 & 0.44 & 0.888 & 29.2 & 5.61 & 1.87 & 0.986 & 6 \\
+largest loss of ensemble tuning & expanded-228 & mppi & ensemble & 18.1 & 1 & 1 & 0 & 20.1 & 19.9 & 0.986 & 29.9 & 0.571 & -0.0448 & 12.9 & -12.7 & 0.44 & 0.888 & 29.2 & 5.61 & 1.87 & 0.986 & 6 \\
+worst remaining for both families & expanded-044 & pid & nominal & 100 & 0 & 1 & 401 & 41.9 & -41.6 & 4.79 & 0 & 0 & -0.101 & 13.9 & -4.43 & 2.43 & 1.06 & -15.7 & 14.9 & 1.83 & 0 & 6 \\
+worst remaining for both families & expanded-044 & pid & ensemble & 47.2 & 0 & 1 & 164 & 50 & -49.8 & 2.52 & 0 & 0 & -0.12 & 13.9 & -4.43 & 2.43 & 1.06 & -15.7 & 14.9 & 1.83 & 0 & 6 \\
+worst remaining for both families & expanded-044 & lqr & nominal & 99.8 & 0 & 1 & 398 & 46.4 & -46.2 & 4.77 & 4.32 & 0 & -0.103 & 13.9 & -4.43 & 2.43 & 1.06 & -15.7 & 14.9 & 1.83 & 0 & 6 \\
+worst remaining for both families & expanded-044 & lqr & ensemble & 53.2 & 0 & 1 & 184 & 64 & -63.8 & 2.73 & 6.31 & 0 & -0.114 & 13.9 & -4.43 & 2.43 & 1.06 & -15.7 & 14.9 & 1.83 & 0 & 6 \\
+worst remaining for both families & expanded-044 & mpc & nominal & 98 & 0 & 1 & 402 & 18.3 & -16.4 & 4.8 & 4.23 & 0.571 & -0.0779 & 13.9 & -4.43 & 2.43 & 1.06 & -15.7 & 14.9 & 1.83 & 0 & 6 \\
+worst remaining for both families & expanded-044 & mpc & ensemble & 48.9 & 0 & 1 & 185 & 18.7 & -17.8 & 2.73 & 6.32 & 0.604 & -0.103 & 13.9 & -4.43 & 2.43 & 1.06 & -15.7 & 14.9 & 1.83 & 0 & 6 \\
+worst remaining for both families & expanded-044 & mppi & nominal & 93.6 & 1 & 1 & 406 & 4.43 & -3.6 & 4.84 & 7.45 & 1 & -0.00286 & 13.9 & -4.43 & 2.43 & 1.06 & -15.7 & 14.9 & 1.83 & 0 & 6 \\
+worst remaining for both families & expanded-044 & mppi & ensemble & 53.1 & 0.5 & 1 & 212 & 16.8 & -16.4 & 2.97 & 8.72 & 0.833 & -0.123 & 13.9 & -4.43 & 2.43 & 1.06 & -15.7 & 14.9 & 1.83 & 0 & 6 \\
+unavoidable overshoot & expanded-112 & pid & nominal & -- & 1 & 1 & 45.5 & 12.8 & -12.7 & 1.45 & 0 & 1 & -0.0112 & 11.4 & -4.84 & 0.555 & 1.1 & 26.2 & 19 & 0.128 & 1.45 & 3 \\
+unavoidable overshoot & expanded-112 & pid & ensemble & -- & 1 & 1 & 45.5 & 1.46 & 1.16 & 1.45 & 0 & 1 & -0.129 & 11.4 & -4.84 & 0.555 & 1.1 & 26.2 & 19 & 0.128 & 1.45 & 3 \\
+unavoidable overshoot & expanded-112 & lqr & nominal & -- & 1 & 1 & 45.5 & 11.1 & -10.8 & 1.45 & 4.58 & 1 & -0.00603 & 11.4 & -4.84 & 0.555 & 1.1 & 26.2 & 19 & 0.128 & 1.45 & 3 \\
+unavoidable overshoot & expanded-112 & lqr & ensemble & -- & 1 & 1 & 45.5 & 6.28 & -6.09 & 1.45 & 6.69 & 1 & -0.117 & 11.4 & -4.84 & 0.555 & 1.1 & 26.2 & 19 & 0.128 & 1.45 & 3 \\
+unavoidable overshoot & expanded-112 & mpc & nominal & -- & 1 & 1 & 45.5 & 9.58 & -9.19 & 1.45 & 4.49 & 0.992 & -0.0445 & 11.4 & -4.84 & 0.555 & 1.1 & 26.2 & 19 & 0.128 & 1.45 & 3 \\
+unavoidable overshoot & expanded-112 & mpc & ensemble & -- & 1 & 1 & 45.5 & 4.35 & -3.77 & 1.45 & 6.7 & 1 & -0.0441 & 11.4 & -4.84 & 0.555 & 1.1 & 26.2 & 19 & 0.128 & 1.45 & 3 \\
+unavoidable overshoot & expanded-112 & mppi & nominal & -- & 1 & 1 & 45.5 & 5.23 & 4.96 & 1.45 & 7.9 & 1 & 0.0951 & 11.4 & -4.84 & 0.555 & 1.1 & 26.2 & 19 & 0.128 & 1.45 & 3 \\
+unavoidable overshoot & expanded-112 & mppi & ensemble & -- & 1 & 1 & 45.5 & 1.58 & 0.598 & 1.45 & 9.25 & 1 & -0.0292 & 11.4 & -4.84 & 0.555 & 1.1 & 26.2 & 19 & 0.128 & 1.45 & 3 \\
+\hline
+\end{tabular}

@@ -30,9 +30,11 @@ Status:
   simulation code, and the full disturbance-rejection and plant-robustness experiments
   (constant force, sinusoidal force, force pulse, mass, thrust limit and effectiveness,
   long-duration regulation) with their analysis.
-- Phase 3B (measurement noise, displacement and initial conditions, combined
-  uncertainty) and Phase 3C (computation, update rate, horizons and sample budgets) have
-  not been run.
+- **Phase 3B** (done): measurement-noise robustness (position, velocity, joint), a
+  covariance analysis of the sampled loop, maneuver generalization (displacement,
+  displacement and force, initial velocity) and combined uncertainty inside and beyond
+  the training ranges.
+- Phase 3C (computation, update rate, horizons and sample budgets) has not been run.
 
 Two design families are kept side by side, both loaded through the same factory:
 
@@ -56,6 +58,9 @@ Two design families are kept side by side, both loaded through the same factory:
 | [docs/phase3a_methodology.md](docs/phase3a_methodology.md) | Phase 3: frozen methodology (outcome classes, metrics, aggregation, experiment definitions, hypotheses), written before the runs |
 | [docs/phase3a_analysis.md](docs/phase3a_analysis.md) | Phase 3A: derivations (authority, minimum time, braking, offsets, local modes, disturbance response) |
 | [docs/phase3a_results.md](docs/phase3a_results.md) | Phase 3A: consistency audit, canonical dataset, results and interpretation of every experiment |
+| [docs/phase3b_methodology.md](docs/phase3b_methodology.md) | Phase 3B: frozen methodology for the noise and generalization experiments, written before the runs |
+| [docs/phase3b_analysis.md](docs/phase3b_analysis.md) | Phase 3B: derivations (noise covariance of the sampled loop, clipping bias, braking distance) |
+| [docs/phase3b_results.md](docs/phase3b_results.md) | Phase 3B: results and interpretation of every experiment |
 | [docs/literature_review.md](docs/literature_review.md), [docs/references.bib](docs/references.bib) | sources for parameters and methods |
 | [docs/architecture.md](docs/architecture.md) | code structure and interfaces |
 | [docs/verification.md](docs/verification.md) | test suite, what it covers, last recorded run |
@@ -149,6 +154,21 @@ been run. See [docs/experiments.md](docs/experiments.md).
 Datasets are in `results/phase3a/<experiment>/`, the report tables (CSV and LaTeX),
 figures (PDF, SVG, PNG) and `numbers.json` in `results/phase3a/report/`. See
 [docs/phase3a_results.md](docs/phase3a_results.md).
+
+## Phase 3B experiments
+
+Measurement noise (G, H, I), maneuver generalization (J, J2, K), combined uncertainty
+(L, M) and two diagnostics (N1, N2); 12 696 runs, about 20 core-hours.
+
+    python experiments/make_ensembles.py config/ensembles/phase3b.yaml   # reproduces the recorded sets
+    python experiments/run_experiment.py config/experiments/phase3b/*.yaml --workers 12
+    python experiments/phase3b_audit.py
+    python experiments/phase3b_analysis.py
+
+Datasets are in `results/phase3b/<experiment>/`, tables, figures and `numbers.json` in
+`results/phase3b/report/`; the four curated report figures are
+`results/phase3b/report/figures/report_*.pdf`. See
+[docs/phase3b_results.md](docs/phase3b_results.md).
 
 ## Configuration
 

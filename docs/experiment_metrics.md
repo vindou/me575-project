@@ -63,6 +63,44 @@ The fluctuation about the bias is $\sqrt{\texttt{ss\_rms\_error}^2 -
 | `time_sat_lower_s`, `sat_lower_fraction` | time (and fraction of $T$) with command $u \le 0$ |
 | `constraints_ok` | $0 \le F_k \le F_\text{cap}$ in every interval |
 
+### Bias, fluctuation and time in tolerance (Phase 3B)
+
+Over the steady window (`ss_`) and over any analysis window (`w<i>_`):
+
+| Column | Definition |
+|---|---|
+| `ss_mean_error_m`, `w0_mean_error_m` | mean of $e$: the tracking bias |
+| `ss_std_error_m`, `w0_std_error_m` | standard deviation of $e$: the fluctuation about the bias |
+| `ss_rms_error_m`, `w0_rms_error_m` | $\text{rms}^2 = \text{mean}^2 + \text{std}^2$ |
+| `ss_in_band_fraction`, `w0_in_band_fraction` | fraction of the samples with $\lvert e\rvert$ and $\lvert v\rvert$ inside the settling tolerances |
+
+The settling flag requires the band to be held without exception; the in-band fraction
+says how much of the time it is held.
+
+### Thrust sequence in a window (Phase 3B)
+
+From the plant intervals that start in the window; sequence statistics use one value per
+controller update.
+
+| Column | Definition |
+|---|---|
+| `w0_thrust_mean_N`, `w0_thrust_std_N` | mean of the applied thrust and RMS fluctuation about it |
+| `w0_command_std_N` | the same fluctuation of the unclipped command |
+| `w0_thrust_variation_N_per_s` | $\sum_j \lvert F_j - F_{j-1}\rvert$ divided by the window length |
+| `w0_control_energy_N2_s` | $\sum F^2 \Delta t$ |
+| `w0_sat_lower_fraction`, `w0_sat_upper_fraction` | fraction of the time with the command $\le 0$, $\ge F_{\max}$ |
+| `w0_thrust_lag1_autocorrelation` | $\sum x_j x_{j+1} / \sum x_j^2$, $x_j = F_j - \bar F$; $-1$ for a period-two alternation |
+| `w0_thrust_nyquist_fraction` | share of the periodogram power of $x_j$ at or above 0.9 of the controller's Nyquist frequency; 0.1 for a white sequence |
+
+An alternating or noisy thrust sequence is a description of the actuator activity, not
+a stability statement.
+
+### Braking onset (Phase 3B)
+
+`peak_forward_speed_m_s` is the largest velocity towards the reference,
+`time_at_peak_forward_speed_s` its time and `error_at_peak_forward_speed_m` the distance
+left to the reference there. The net force changes sign at this instant.
+
 ### Loss of actuator authority
 
 The thruster pushes in one direction only. The mass is decelerated by the external

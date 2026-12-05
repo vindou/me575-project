@@ -1,0 +1,40 @@
+% Experiment M: scenarios not settled (in at least one seed), by a heuristic rule
+\begin{tabular}{llll}
+\hline
+controller & family & mechanism & scenarios \\
+\hline
+pid & nominal & noise: band left intermittently & 55 \\
+pid & nominal & bias beyond the band & 24 \\
+pid & nominal & left the bounds & 16 \\
+pid & nominal & noise: mostly outside the band & 2 \\
+pid & ensemble & bias beyond the band & 55 \\
+pid & ensemble & noise: band left intermittently & 25 \\
+pid & ensemble & left the bounds & 8 \\
+lqr & nominal & structural offset beyond the band & 55 \\
+lqr & nominal & noise: band left intermittently & 42 \\
+lqr & nominal & bias beyond the band & 26 \\
+lqr & nominal & left the bounds & 21 \\
+lqr & nominal & noise: mostly outside the band & 2 \\
+lqr & ensemble & structural offset beyond the band & 113 \\
+lqr & ensemble & bias beyond the band & 41 \\
+lqr & ensemble & left the bounds & 12 \\
+lqr & ensemble & noise: band left intermittently & 10 \\
+mpc & nominal & noise: band left intermittently & 69 \\
+mpc & nominal & structural offset beyond the band & 54 \\
+mpc & nominal & left the bounds & 17 \\
+mpc & nominal & bias beyond the band & 2 \\
+mpc & ensemble & structural offset beyond the band & 118 \\
+mpc & ensemble & noise: band left intermittently & 35 \\
+mpc & ensemble & left the bounds & 5 \\
+mpc & ensemble & bias beyond the band & 2 \\
+mpc & ensemble & noise: mostly outside the band & 1 \\
+mppi & nominal & structural offset beyond the band & 154 \\
+mppi & nominal & bias beyond the band & 19 \\
+mppi & nominal & left the bounds & 11 \\
+mppi & nominal & noise: band left intermittently & 7 \\
+mppi & ensemble & structural offset beyond the band & 148 \\
+mppi & ensemble & noise: band left intermittently & 10 \\
+mppi & ensemble & left the bounds & 3 \\
+mppi & ensemble & bias beyond the band & 1 \\
+\hline
+\end{tabular}

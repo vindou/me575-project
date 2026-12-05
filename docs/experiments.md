@@ -340,7 +340,9 @@ an entry in `draw`.
 - Of these 15 templates only the reduced versions have been executed. The Phase 3A
   studies were run in full from their own files in `config/experiments/phase3a/`, which
   supersede templates 2, 3, 4, 8, 9 and complement 12
-  ([phase3a_methodology.md](phase3a_methodology.md)). Templates 5 to 7, 10, 11 and 13 to
-  15 belong to Phases 3B and 3C; before they are run in full they need the same review
-  (run length against the settling time of the ensemble designs, disturbance onset after
-  the maneuver).
+  ([phase3a_methodology.md](phase3a_methodology.md)). The Phase 3B studies
+  were run in full from `config/experiments/phase3b/`, which supersede templates 5 to 7,
+  10 and 11 ([phase3b_methodology.md](phase3b_methodology.md)). The remaining templates
+  belong to Phase 3C; before they are run in full they need the same review (run length
+  against the settling time of the ensemble designs, disturbance onset after the
+  maneuver).

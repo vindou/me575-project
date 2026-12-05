@@ -1,0 +1,68 @@
+name: M_combined_expanded
+description: '256 Sobol scenarios: mass 7.7 to 14.3 kg, force -25 to -2 mN, displacement
+  0.25 to 5 m, effectiveness 0.7 to 1.3, initial velocity +/-0.03 m/s, position noise
+  0 to 20 mm, velocity noise 0 to 2 mm/s.
+
+  '
+base: config/scenarios/nominal_matched.yaml
+controllers:
+- pid
+- lqr
+- mpc
+- mppi
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+design:
+  type: ensemble
+  file: config/ensembles/phase3b/expanded.yaml
+controller_seeds:
+  mppi:
+  - 0
+  - 1
+analysis:
+  windows:
+  - - 840.0
+    - 900.0
+  - - 600.0
+    - 900.0
+summary:
+  metrics:
+  - iae_m_s
+  - ss_rms_error_m
+  - ss_mean_error_m
+  - ss_std_error_m
+  - settling_time_s
+  - overshoot_fraction
+  - impulse_N_s
+  - control_variation_N
+  - ss_in_band_fraction
+  group_by:
+  - controller
+  - family
+execution:
+  workers: 12
+  chunk: 4
+  batch:
+  - pid
+  - lqr
+  trajectories:
+    keep: none
+    stride: 1
+    replicates: 1
+plots:
+- type: distribution
+  y: ss_rms_error_m
+  log_y: true
+- type: paired
+  y: iae_m_s
+  a: nominal
+  b: ensemble
+output: results/phase3b/M_combined_expanded
+reduced_run: false
+overrides: {}
+factors: {}
+replications:
+  n: 1
+  seed: 0
+  vary_by_condition: false
