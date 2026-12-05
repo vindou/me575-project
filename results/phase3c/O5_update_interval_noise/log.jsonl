@@ -1,0 +1,5 @@
+{"time_utc": "2026-12-05T03:23:05+00:00", "event": "start", "name": "O5_update_interval_noise", "reduced": false, "conditions": 4, "duplicate_conditions_dropped": 0, "requests": 32, "runs": 160}
+{"time_utc": "2026-12-05T03:31:34+00:00", "event": "progress", "done": 121, "to_simulate": 160, "elapsed_s": 509.3}
+{"time_utc": "2026-12-05T03:33:42+00:00", "event": "progress", "done": 141, "to_simulate": 160, "elapsed_s": 636.8}
+{"time_utc": "2026-12-05T03:33:43+00:00", "event": "progress", "done": 160, "to_simulate": 160, "elapsed_s": 638.1}
+{"time_utc": "2026-12-05T03:33:44+00:00", "event": "end", "conditions": 4, "duplicate_conditions_dropped": 0, "requests": 32, "runs": 160, "simulated_now": 160, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 639.01, "worker_s": 5903.04}

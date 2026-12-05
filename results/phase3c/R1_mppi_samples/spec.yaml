@@ -1,0 +1,97 @@
+name: R1_mppi_samples
+description: 'Experiment R: MPPI samples per round 64 to 2048 (tuned: 512 in both
+  families), every other setting fixed, 5 controller seeds. Noise-free: nominal, -5
+  mN and 2 m step; the regulation phase of each run (300 to 600 s) is the noise-free
+  regulation case.
+
+  '
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+controllers:
+- mppi
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  samples:
+    path:
+    - controller.mppi.samples
+    values:
+    - 64
+    - 128
+    - 256
+    - 512
+    - 1024
+    - 2048
+    baseline: 512
+    label: Samples per round
+    unit: '-'
+  scenario:
+    baseline: nominal
+    label: Scenario
+    levels:
+    - label: nominal
+      set: {}
+    - label: weak_force
+      set:
+        disturbance.components.0.force_N: -0.005
+    - label: step_2m
+      set:
+        reference.position_m: 2.0
+design:
+  type: grid
+controller_seeds:
+  mppi:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+analysis:
+  windows:
+  - - 300.0
+    - 600.0
+summary:
+  metrics:
+  - overshoot_fraction
+  - settling_time_s
+  - ss_mean_error_m
+  - ss_rms_error_m
+  - ss_rms_velocity_m_s
+  - iae_m_s
+  - peak_forward_speed_m_s
+  - control_energy_N2_s
+  - control_variation_N
+  - w0_mean_error_m
+  - w0_std_error_m
+  - w0_rms_error_m
+  - w0_rms_velocity_m_s
+  - w0_in_band_fraction
+  - w0_thrust_std_N
+  - w0_thrust_variation_N_per_s
+  - w0_sat_lower_fraction
+  - w0_sat_upper_fraction
+  - w0_control_energy_N2_s
+  - w0_thrust_lag1_autocorrelation
+  - w0_thrust_nyquist_fraction
+  - opt_cost_mean
+  - opt_cost_ss_mean
+  - opt_ess_mean
+  - opt_ess_ss_mean
+  - opt_cost_increase_fraction
+execution:
+  workers: 12
+  chunk: 1
+  trajectories:
+    keep: all
+    stride: 10
+    replicates: 1
+  batch: []
+output: results/phase3c/R1_mppi_samples
+reduced_run: false
+replications:
+  n: 1
+  seed: 0
+  vary_by_condition: false
+plots: []

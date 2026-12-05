@@ -1,0 +1,25 @@
+% Log-log slope of the median warm latency against the problem size.
+\begin{tabular}{llllllllll}
+\hline
+Family & Controller & Setting & Size & Smallest & Largest & Median at smallest (ms) & Median at largest (ms) & Exponent (all) & Exponent (upper half) \\
+\hline
+nominal & pid & update\_interval\_s & horizon steps $N$ & 0.25 & 20 & 0.0162 & 0.0155 & -0.00876 & -0.000864 \\
+nominal & lqr & update\_interval\_s & horizon steps $N$ & 0.25 & 20 & 0.0104 & 0.0103 & -0.00433 & 0.0102 \\
+nominal & mpc & update\_interval\_s & horizon steps $N$ & 5 & 400 & 0.267 & 2.38 & 0.46 & 0.39 \\
+nominal & mppi & update\_interval\_s & horizon steps $N$ & 15 & 600 & 2.15 & 18.5 & 0.585 & 0.792 \\
+nominal & mpc & horizon\_s & horizon steps $N$ & 10 & 160 & 0.542 & 1.36 & 0.356 & 0.303 \\
+nominal & mpc & iterations & iterations & 1 & 100 & 0.152 & 4.28 & 0.665 & 1.31 \\
+nominal & mppi & samples & samples & 64 & 2.05e+03 & 0.575 & 13.7 & 0.901 & 0.887 \\
+nominal & mppi & horizon\_s & horizon steps $N$ & 10 & 120 & 1.98 & 5.31 & 0.401 & 0.421 \\
+nominal & mppi & iterations & iterations & 1 & 32 & 0.565 & 15.8 & 0.962 & 0.991 \\
+ensemble & pid & update\_interval\_s & horizon steps $N$ & 0.25 & 20 & 0.0158 & 0.0155 & -0.00537 & 0.0012 \\
+ensemble & lqr & update\_interval\_s & horizon steps $N$ & 0.25 & 20 & 0.0104 & 0.0102 & -0.00411 & -6.4e-16 \\
+ensemble & mpc & update\_interval\_s & horizon steps $N$ & 10 & 800 & 1.17 & 11 & 0.425 & 0.838 \\
+ensemble & mppi & update\_interval\_s & horizon steps $N$ & 10 & 400 & 5.15 & 25.6 & 0.438 & 0.582 \\
+ensemble & mpc & horizon\_s & horizon steps $N$ & 10 & 160 & 0.114 & 1.65 & 1.09 & 0.105 \\
+ensemble & mpc & iterations & iterations & 1 & 100 & 0.0955 & 6.53 & 0.884 & 1.61 \\
+ensemble & mppi & samples & samples & 64 & 2.05e+03 & 1.05 & 24.1 & 0.903 & 0.838 \\
+ensemble & mppi & horizon\_s & horizon steps $N$ & 10 & 120 & 5.15 & 11.9 & 0.34 & 0.365 \\
+ensemble & mppi & iterations & iterations & 1 & 32 & 0.543 & 15 & 0.958 & 0.989 \\
+\hline
+\end{tabular}

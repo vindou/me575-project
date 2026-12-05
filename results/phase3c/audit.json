@@ -1,0 +1,717 @@
+{
+ "datasets": [
+  {
+   "dataset": "O1_update_interval",
+   "runs": 126,
+   "expected_runs": 126,
+   "conditions": 21,
+   "statuses": {
+    "ok": 126
+   },
+   "failed": 0,
+   "outcomes": {
+    "objectives_met": 58,
+    "settled": 28,
+    "unbounded": 8,
+    "bounded": 32
+   },
+   "unsettled": 40,
+   "trajectories": 126,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 53.92,
+   "worker_s": 387.1,
+   "simulated_now": 126,
+   "problems": [],
+   "notes": [],
+   "design_variants": 42,
+   "outcome_counts": {
+    "attempted": 126,
+    "invalid": 0,
+    "left_bounds": 8,
+    "bounded_not_settled": 32,
+    "settled_not_objectives": 28,
+    "objectives_met": 58
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "O2_update_interval_mppi",
+   "runs": 72,
+   "expected_runs": 72,
+   "conditions": 18,
+   "statuses": {
+    "ok": 72
+   },
+   "failed": 0,
+   "outcomes": {
+    "objectives_met": 12,
+    "settled": 42,
+    "bounded": 18
+   },
+   "unsettled": 18,
+   "trajectories": 72,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 5088.6,
+   "worker_s": 59967.3,
+   "simulated_now": 72,
+   "problems": [],
+   "notes": [],
+   "design_variants": 12,
+   "outcome_counts": {
+    "attempted": 72,
+    "invalid": 0,
+    "left_bounds": 0,
+    "bounded_not_settled": 18,
+    "settled_not_objectives": 42,
+    "objectives_met": 12
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "O3_stability_map",
+   "runs": 160,
+   "expected_runs": 160,
+   "conditions": 40,
+   "statuses": {
+    "ok": 160
+   },
+   "failed": 0,
+   "outcomes": {
+    "objectives_met": 57,
+    "settled": 27,
+    "bounded": 62,
+    "unbounded": 14
+   },
+   "unsettled": 76,
+   "trajectories": 160,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 5.34,
+   "worker_s": 34.76,
+   "simulated_now": 160,
+   "problems": [],
+   "notes": [],
+   "design_variants": 32,
+   "outcome_counts": {
+    "attempted": 160,
+    "invalid": 0,
+    "left_bounds": 14,
+    "bounded_not_settled": 62,
+    "settled_not_objectives": 27,
+    "objectives_met": 57
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "O4_fixed_gain_lqr",
+   "runs": 80,
+   "expected_runs": 80,
+   "conditions": 40,
+   "statuses": {
+    "ok": 80
+   },
+   "failed": 0,
+   "outcomes": {
+    "settled": 42,
+    "objectives_met": 10,
+    "bounded": 14,
+    "unbounded": 14
+   },
+   "unsettled": 28,
+   "trajectories": 80,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 3.49,
+   "worker_s": 17.52,
+   "simulated_now": 80,
+   "problems": [],
+   "notes": [],
+   "design_variants": 16,
+   "outcome_counts": {
+    "attempted": 80,
+    "invalid": 0,
+    "left_bounds": 14,
+    "bounded_not_settled": 14,
+    "settled_not_objectives": 42,
+    "objectives_met": 10
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "O5_update_interval_noise",
+   "runs": 160,
+   "expected_runs": 160,
+   "conditions": 4,
+   "statuses": {
+    "ok": 160
+   },
+   "failed": 0,
+   "outcomes": {
+    "objectives_met": 55,
+    "bounded": 64,
+    "settled": 41
+   },
+   "unsettled": 64,
+   "trajectories": 0,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 639.01,
+   "worker_s": 5903.04,
+   "simulated_now": 160,
+   "problems": [],
+   "notes": [],
+   "design_variants": 32,
+   "outcome_counts": {
+    "attempted": 160,
+    "invalid": 0,
+    "left_bounds": 0,
+    "bounded_not_settled": 64,
+    "settled_not_objectives": 41,
+    "objectives_met": 55
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "O6_multirate",
+   "runs": 15,
+   "expected_runs": 15,
+   "conditions": 3,
+   "statuses": {
+    "ok": 15
+   },
+   "failed": 0,
+   "outcomes": {
+    "objectives_met": 4,
+    "settled": 11
+   },
+   "unsettled": 0,
+   "trajectories": 0,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 10.98,
+   "worker_s": 53.56,
+   "simulated_now": 15,
+   "problems": [],
+   "notes": [],
+   "design_variants": 4,
+   "outcome_counts": {
+    "attempted": 15,
+    "invalid": 0,
+    "left_bounds": 0,
+    "bounded_not_settled": 0,
+    "settled_not_objectives": 11,
+    "objectives_met": 4
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "P1_mpc_horizon",
+   "runs": 48,
+   "expected_runs": 48,
+   "conditions": 24,
+   "statuses": {
+    "ok": 48
+   },
+   "failed": 0,
+   "outcomes": {
+    "bounded": 13,
+    "settled": 31,
+    "objectives_met": 3,
+    "unbounded": 1
+   },
+   "unsettled": 13,
+   "trajectories": 48,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 23.81,
+   "worker_s": 223.88,
+   "simulated_now": 48,
+   "problems": [],
+   "notes": [],
+   "design_variants": 12,
+   "outcome_counts": {
+    "attempted": 48,
+    "invalid": 0,
+    "left_bounds": 1,
+    "bounded_not_settled": 13,
+    "settled_not_objectives": 31,
+    "objectives_met": 3
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "P2_mpc_horizon_noise",
+   "runs": 60,
+   "expected_runs": 60,
+   "conditions": 6,
+   "statuses": {
+    "ok": 60
+   },
+   "failed": 0,
+   "outcomes": {
+    "bounded": 20,
+    "settled": 40
+   },
+   "unsettled": 20,
+   "trajectories": 0,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 23.51,
+   "worker_s": 212.47,
+   "simulated_now": 60,
+   "problems": [],
+   "notes": [],
+   "design_variants": 12,
+   "outcome_counts": {
+    "attempted": 60,
+    "invalid": 0,
+    "left_bounds": 0,
+    "bounded_not_settled": 20,
+    "settled_not_objectives": 40,
+    "objectives_met": 0
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "Q1_mpc_iterations",
+   "runs": 48,
+   "expected_runs": 48,
+   "conditions": 24,
+   "statuses": {
+    "ok": 48
+   },
+   "failed": 0,
+   "outcomes": {
+    "bounded": 11,
+    "settled": 32,
+    "unbounded": 3,
+    "objectives_met": 2
+   },
+   "unsettled": 14,
+   "trajectories": 48,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 38.66,
+   "worker_s": 254.21,
+   "simulated_now": 48,
+   "problems": [],
+   "notes": [],
+   "design_variants": 12,
+   "outcome_counts": {
+    "attempted": 48,
+    "invalid": 0,
+    "left_bounds": 3,
+    "bounded_not_settled": 11,
+    "settled_not_objectives": 32,
+    "objectives_met": 2
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "Q2_mpc_first_iterations",
+   "runs": 24,
+   "expected_runs": 24,
+   "conditions": 12,
+   "statuses": {
+    "ok": 24
+   },
+   "failed": 0,
+   "outcomes": {
+    "settled": 24
+   },
+   "unsettled": 0,
+   "trajectories": 24,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 13.67,
+   "worker_s": 102.5,
+   "simulated_now": 24,
+   "problems": [],
+   "notes": [],
+   "design_variants": 12,
+   "outcome_counts": {
+    "attempted": 24,
+    "invalid": 0,
+    "left_bounds": 0,
+    "bounded_not_settled": 0,
+    "settled_not_objectives": 24,
+    "objectives_met": 0
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "Q3_mpc_iterations_noise",
+   "runs": 60,
+   "expected_runs": 60,
+   "conditions": 6,
+   "statuses": {
+    "ok": 60
+   },
+   "failed": 0,
+   "outcomes": {
+    "bounded": 16,
+    "settled": 39,
+    "unbounded": 5
+   },
+   "unsettled": 21,
+   "trajectories": 0,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 29.74,
+   "worker_s": 174.56,
+   "simulated_now": 60,
+   "problems": [],
+   "notes": [],
+   "design_variants": 12,
+   "outcome_counts": {
+    "attempted": 60,
+    "invalid": 0,
+    "left_bounds": 5,
+    "bounded_not_settled": 16,
+    "settled_not_objectives": 39,
+    "objectives_met": 0
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "R1_mppi_samples",
+   "runs": 180,
+   "expected_runs": 180,
+   "conditions": 18,
+   "statuses": {
+    "ok": 180
+   },
+   "failed": 0,
+   "outcomes": {
+    "bounded": 22,
+    "settled": 157,
+    "objectives_met": 1
+   },
+   "unsettled": 22,
+   "trajectories": 180,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 390.52,
+   "worker_s": 4135.91,
+   "simulated_now": 180,
+   "problems": [],
+   "notes": [],
+   "design_variants": 12,
+   "outcome_counts": {
+    "attempted": 180,
+    "invalid": 0,
+    "left_bounds": 0,
+    "bounded_not_settled": 22,
+    "settled_not_objectives": 157,
+    "objectives_met": 1
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "R2_mppi_samples_noise",
+   "runs": 480,
+   "expected_runs": 480,
+   "conditions": 12,
+   "statuses": {
+    "ok": 480
+   },
+   "failed": 0,
+   "outcomes": {
+    "bounded": 229,
+    "settled": 251
+   },
+   "unsettled": 229,
+   "trajectories": 0,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 862.81,
+   "worker_s": 9681.99,
+   "simulated_now": 480,
+   "problems": [],
+   "notes": [],
+   "design_variants": 12,
+   "outcome_counts": {
+    "attempted": 480,
+    "invalid": 0,
+    "left_bounds": 0,
+    "bounded_not_settled": 229,
+    "settled_not_objectives": 251,
+    "objectives_met": 0
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "S1_mppi_horizon",
+   "runs": 72,
+   "expected_runs": 72,
+   "conditions": 12,
+   "statuses": {
+    "ok": 72
+   },
+   "failed": 0,
+   "outcomes": {
+    "settled": 42,
+    "bounded": 27,
+    "objectives_met": 3
+   },
+   "unsettled": 27,
+   "trajectories": 72,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 147.86,
+   "worker_s": 1513.09,
+   "simulated_now": 72,
+   "problems": [],
+   "notes": [],
+   "design_variants": 12,
+   "outcome_counts": {
+    "attempted": 72,
+    "invalid": 0,
+    "left_bounds": 0,
+    "bounded_not_settled": 27,
+    "settled_not_objectives": 42,
+    "objectives_met": 3
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "S2_mppi_iterations",
+   "runs": 60,
+   "expected_runs": 60,
+   "conditions": 10,
+   "statuses": {
+    "ok": 60
+   },
+   "failed": 0,
+   "outcomes": {
+    "bounded": 13,
+    "settled": 47
+   },
+   "unsettled": 13,
+   "trajectories": 60,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 100.72,
+   "worker_s": 1002.71,
+   "simulated_now": 60,
+   "problems": [],
+   "notes": [],
+   "design_variants": 10,
+   "outcome_counts": {
+    "attempted": 60,
+    "invalid": 0,
+    "left_bounds": 0,
+    "bounded_not_settled": 13,
+    "settled_not_objectives": 47,
+    "objectives_met": 0
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "S3_mppi_temperature",
+   "runs": 60,
+   "expected_runs": 60,
+   "conditions": 10,
+   "statuses": {
+    "ok": 60
+   },
+   "failed": 0,
+   "outcomes": {
+    "settled": 57,
+    "bounded": 3
+   },
+   "unsettled": 3,
+   "trajectories": 60,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 86.34,
+   "worker_s": 933.95,
+   "simulated_now": 60,
+   "problems": [],
+   "notes": [],
+   "design_variants": 10,
+   "outcome_counts": {
+    "attempted": 60,
+    "invalid": 0,
+    "left_bounds": 0,
+    "bounded_not_settled": 3,
+    "settled_not_objectives": 57,
+    "objectives_met": 0
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "S4_mppi_temperature_noise",
+   "runs": 200,
+   "expected_runs": 200,
+   "conditions": 5,
+   "statuses": {
+    "ok": 200
+   },
+   "failed": 0,
+   "outcomes": {
+    "bounded": 118,
+    "settled": 82
+   },
+   "unsettled": 118,
+   "trajectories": 0,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 225.21,
+   "worker_s": 2473.16,
+   "simulated_now": 200,
+   "problems": [],
+   "notes": [],
+   "design_variants": 10,
+   "outcome_counts": {
+    "attempted": 200,
+    "invalid": 0,
+    "left_bounds": 0,
+    "bounded_not_settled": 118,
+    "settled_not_objectives": 82,
+    "objectives_met": 0
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  {
+   "dataset": "S5_mppi_iterations_noise",
+   "runs": 200,
+   "expected_runs": 200,
+   "conditions": 5,
+   "statuses": {
+    "ok": 200
+   },
+   "failed": 0,
+   "outcomes": {
+    "bounded": 118,
+    "settled": 82
+   },
+   "unsettled": 118,
+   "trajectories": 0,
+   "commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+   "commit_source": "exported tree (EXPORTED_COMMIT)",
+   "dirty": null,
+   "wall_s": 245.59,
+   "worker_s": 2730.41,
+   "simulated_now": 200,
+   "problems": [],
+   "notes": [],
+   "design_variants": 10,
+   "outcome_counts": {
+    "attempted": 200,
+    "invalid": 0,
+    "left_bounds": 0,
+    "bounded_not_settled": 118,
+    "settled_not_objectives": 82,
+    "objectives_met": 0
+   },
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  }
+ ],
+ "benchmarks": [
+  {
+   "folder": "benchmark",
+   "environment": {
+    "cpu": "Apple M2",
+    "machine": "arm64",
+    "os": "Darwin 25.6.0",
+    "python": "3.14.6",
+    "jax": "0.11.2",
+    "backend": "cpu",
+    "float_precision": "float64"
+   },
+   "load_average_start": [
+    4.88427734375,
+    5.58203125,
+    11.10693359375
+   ],
+   "design_rows": 72,
+   "variant_rows": 112,
+   "rejected_variants": [],
+   "problems": []
+  },
+  {
+   "folder": "benchmark_host2",
+   "environment": {
+    "cpu": "AMD EPYC-Milan Processor",
+    "machine": "x86_64",
+    "os": "Linux 7.0.0-44-generic",
+    "python": "3.12.3",
+    "jax": "0.11.2",
+    "backend": "cpu",
+    "float_precision": "float64"
+   },
+   "load_average_start": [
+    1.4130859375,
+    20.587890625,
+    20.27001953125
+   ],
+   "design_rows": 72,
+   "variant_rows": 112,
+   "rejected_variants": [],
+   "problems": []
+  },
+  {
+   "folder": "benchmark_host2_repeat",
+   "environment": {
+    "cpu": "AMD EPYC-Milan Processor",
+    "machine": "x86_64",
+    "os": "Linux 7.0.0-44-generic",
+    "python": "3.12.3",
+    "jax": "0.11.2",
+    "backend": "cpu",
+    "float_precision": "float64"
+   },
+   "load_average_start": [
+    1.71142578125,
+    2.35888671875,
+    7.5595703125
+   ],
+   "design_rows": 72,
+   "variant_rows": 112,
+   "rejected_variants": [],
+   "problems": []
+  },
+  {
+   "folder": "benchmark_repeat",
+   "environment": {
+    "cpu": "Apple M2",
+    "machine": "arm64",
+    "os": "Darwin 25.6.0",
+    "python": "3.14.6",
+    "jax": "0.11.2",
+    "backend": "cpu",
+    "float_precision": "float64"
+   },
+   "load_average_start": [
+    4.123046875,
+    4.525390625,
+    8.083984375
+   ],
+   "design_rows": 72,
+   "variant_rows": 112,
+   "rejected_variants": [],
+   "problems": []
+  }
+ ],
+ "problems": []
+}

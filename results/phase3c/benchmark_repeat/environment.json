@@ -1,0 +1,98 @@
+{
+ "cpu": "Apple M2",
+ "machine": "arm64",
+ "logical_cpus": 8,
+ "physical_cpus": 8,
+ "memory_bytes": 17179869184,
+ "os": "Darwin 25.6.0",
+ "python": "3.14.6",
+ "jax": "0.11.2",
+ "jaxlib": "0.11.2",
+ "numpy": "2.5.3",
+ "scipy": "1.18.1",
+ "optax": "0.2.8",
+ "backend": "cpu",
+ "devices": [
+  "cpu:0"
+ ],
+ "accelerator": "none used (CPU backend)",
+ "float_precision": "float64",
+ "threads": {
+  "XLA_FLAGS": null,
+  "OMP_NUM_THREADS": null,
+  "MKL_NUM_THREADS": null,
+  "JAX_PLATFORMS": null
+ },
+ "thread_note": "defaults: XLA's CPU thread pool may use all logical cores for one update; no limit was set",
+ "processes": "one Python process, controllers benchmarked one after another, no experiment workers",
+ "timer": "time.perf_counter",
+ "load_average_start": [
+  4.123046875,
+  4.525390625,
+  8.083984375
+ ],
+ "date": "2026-12-04",
+ "quick": false,
+ "load_average_end": [
+  5.95947265625,
+  6.38232421875,
+  7.2744140625
+ ],
+ "scenario": {
+  "name": "benchmark",
+  "nominal_plant": {
+   "description": "6U CubeSat, single throttled thruster along +p",
+   "mass_kg": 11.0,
+   "F_max_N": 0.1
+  },
+  "true_plant": {
+   "description": "6U CubeSat, single throttled thruster along +p",
+   "mass_kg": 11.0,
+   "F_max_N": 0.1
+  },
+  "initial_state": {
+   "position_m": 0.0,
+   "velocity_m_s": 0.0
+  },
+  "reference": {
+   "position_m": 1.0,
+   "velocity_m_s": 0.0
+  },
+  "simulation": {
+   "dt_s": 0.05,
+   "duration_s": 300.0
+  },
+  "disturbance": {
+   "components": [
+    {
+     "type": "constant",
+     "force_N": -0.01
+    },
+    {
+     "type": "pulse",
+     "force_N": 0.02,
+     "t_start_s": 200.0,
+     "duration_s": 10.0
+    }
+   ]
+  },
+  "measurement": {
+   "type": "identity"
+  },
+  "seeds": {
+   "controller": 0,
+   "measurement": 1,
+   "disturbance": 2
+  },
+  "metrics": {
+   "position_tolerance_m": 0.02,
+   "velocity_tolerance_m_s": 0.002,
+   "settle_hold_s": 10.0,
+   "steady_window_s": 60.0,
+   "rise_low": 0.1,
+   "rise_high": 0.9,
+   "bound_error_m": 10.0,
+   "bound_final_error_m": 0.1
+  }
+ }
+}

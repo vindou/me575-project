@@ -1,0 +1,6 @@
+{"time_utc": "2026-12-05T03:34:43+00:00", "event": "start", "name": "O2_update_interval_mppi", "reduced": false, "conditions": 18, "duplicate_conditions_dropped": 0, "requests": 24, "runs": 72}
+{"time_utc": "2026-12-05T04:44:06+00:00", "event": "progress", "done": 1, "to_simulate": 72, "elapsed_s": 4162.5}
+{"time_utc": "2026-12-05T04:44:56+00:00", "event": "progress", "done": 6, "to_simulate": 72, "elapsed_s": 4212.5}
+{"time_utc": "2026-12-05T04:59:31+00:00", "event": "progress", "done": 37, "to_simulate": 72, "elapsed_s": 5087.7}
+{"time_utc": "2026-12-05T04:59:31+00:00", "event": "progress", "done": 72, "to_simulate": 72, "elapsed_s": 5087.7}
+{"time_utc": "2026-12-05T04:59:32+00:00", "event": "end", "conditions": 18, "duplicate_conditions_dropped": 0, "requests": 24, "runs": 72, "simulated_now": 72, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 72, "wall_s": 5088.6, "worker_s": 59967.3}

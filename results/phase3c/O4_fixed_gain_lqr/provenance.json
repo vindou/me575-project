@@ -1,0 +1,63 @@
+{
+ "git_commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+ "git_branch": null,
+ "commit_source": "exported tree (EXPORTED_COMMIT)",
+ "git_dirty": null,
+ "python": "3.12.3",
+ "packages": {
+  "jax": "0.11.2",
+  "jaxlib": "0.11.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "optax": "0.2.8",
+  "PyYAML": "6.0.4",
+  "matplotlib": "3.11.2"
+ },
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "started_utc": "2026-12-05T03:23:00+00:00",
+ "control_files": {
+  "nominal": {
+   "path": "config/control/phase3c/lqr_fixed_gain_nominal.yaml",
+   "sha256": "9baff3b42287dadeec457e21b17b553db7291c5cfb8e88ecb51e2a3639716684"
+  },
+  "ensemble": {
+   "path": "config/control/phase3c/lqr_fixed_gain_ensemble.yaml",
+   "sha256": "f7635a6afa84cbc0418f8401f569490bf79603df22b5e3f0c646cd335a21b0ec"
+  }
+ },
+ "design_hashes": {
+  "nominal/lqr/{\"update_interval_s\": 0.2}": "3eb1aa8be9bcd2a1",
+  "nominal/lqr/{\"update_interval_s\": 0.5}": "d9a7b25c602ec3a7",
+  "nominal/lqr/{\"update_interval_s\": 0.8}": "a6e4f7dc771e5667",
+  "nominal/lqr/{\"update_interval_s\": 1.0}": "818de622520f7282",
+  "nominal/lqr/{\"update_interval_s\": 1.2}": "6274446bc09a0a4d",
+  "nominal/lqr/{\"update_interval_s\": 1.5}": "b8b6a8c57440bddc",
+  "nominal/lqr/{\"update_interval_s\": 2.0}": "e357fea5bb07f6f4",
+  "nominal/lqr/{\"update_interval_s\": 4.0}": "6b2f956e0df4b020",
+  "ensemble/lqr/{\"update_interval_s\": 0.2}": "703c48855dacccd2",
+  "ensemble/lqr/{\"update_interval_s\": 0.5}": "faf2a95cb6a878c6",
+  "ensemble/lqr/{\"update_interval_s\": 0.8}": "0a9bc1bfb1d81080",
+  "ensemble/lqr/{\"update_interval_s\": 1.0}": "8cd2eb3b568b7a1b",
+  "ensemble/lqr/{\"update_interval_s\": 1.2}": "3112e4b6965268df",
+  "ensemble/lqr/{\"update_interval_s\": 1.5}": "7afbb9902d7ce220",
+  "ensemble/lqr/{\"update_interval_s\": 2.0}": "c76ce8ceeb2d759b",
+  "ensemble/lqr/{\"update_interval_s\": 4.0}": "a98836566d3f4f3f"
+ },
+ "counts": {
+  "conditions": 40,
+  "duplicate_conditions_dropped": 0,
+  "requests": 16,
+  "runs": 80,
+  "simulated_now": 80,
+  "read_from_cache": 0,
+  "failed": 0,
+  "not_completed": 0,
+  "duplicate_runs": 0,
+  "trajectories": 80,
+  "wall_s": 3.49,
+  "worker_s": 17.52
+ },
+ "workers": 12,
+ "finished_utc": "2026-12-05T03:23:03+00:00"
+}

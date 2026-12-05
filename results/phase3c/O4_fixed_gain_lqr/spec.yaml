@@ -1,0 +1,89 @@
+name: O4_fixed_gain_lqr
+description: 'Fixed-gain scheduling diagnostic: the LQR gains synthesized for 2 Hz
+  (config/control/phase3c/lqr_fixed_gain_*.yaml) executed at other intervals, on the
+  grid of O3. Not a design under comparison: it isolates the effect of the sampling
+  interval from the effect of resynthesizing the gain.
+
+  '
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+controllers:
+- lqr
+families:
+  nominal: config/control/phase3c/lqr_fixed_gain_nominal.yaml
+  ensemble: config/control/phase3c/lqr_fixed_gain_ensemble.yaml
+factors:
+  update_interval:
+    path:
+    - controller.*.update_interval_s
+    values:
+    - 0.2
+    - 0.5
+    - 0.8
+    - 1.0
+    - 1.2
+    - 1.5
+    - 2.0
+    - 4.0
+    baseline: 0.5
+    label: Update interval
+    unit: s
+  mass:
+    path:
+    - true_plant.mass_kg
+    relative:
+    - 0.5
+    - 0.6
+    - 0.8
+    - 1.0
+    - 1.5
+    label: True mass / nominal mass
+    unit: '-'
+    baseline: 1.0
+design:
+  type: grid
+analysis:
+  windows:
+  - - 300.0
+    - 600.0
+summary:
+  metrics:
+  - overshoot_fraction
+  - settling_time_s
+  - ss_mean_error_m
+  - ss_rms_error_m
+  - ss_rms_velocity_m_s
+  - iae_m_s
+  - peak_forward_speed_m_s
+  - control_energy_N2_s
+  - control_variation_N
+  - w0_mean_error_m
+  - w0_std_error_m
+  - w0_rms_error_m
+  - w0_rms_velocity_m_s
+  - w0_in_band_fraction
+  - w0_thrust_std_N
+  - w0_thrust_variation_N_per_s
+  - w0_sat_lower_fraction
+  - w0_sat_upper_fraction
+  - w0_control_energy_N2_s
+  - w0_thrust_lag1_autocorrelation
+  - w0_thrust_nyquist_fraction
+execution:
+  workers: 12
+  chunk: 4
+  trajectories:
+    keep: all
+    stride: 2
+    replicates: 1
+  batch:
+  - lqr
+output: results/phase3c/O4_fixed_gain_lqr
+reduced_run: false
+replications:
+  n: 1
+  seed: 0
+  vary_by_condition: false
+controller_seeds: {}
+plots: []

@@ -1,0 +1,3 @@
+{"time_utc": "2026-12-05T03:25:18+00:00", "event": "start", "name": "P1_mpc_horizon", "reduced": false, "conditions": 24, "duplicate_conditions_dropped": 0, "requests": 12, "runs": 48}
+{"time_utc": "2026-12-05T03:25:41+00:00", "event": "progress", "done": 48, "to_simulate": 48, "elapsed_s": 22.9}
+{"time_utc": "2026-12-05T03:25:42+00:00", "event": "end", "conditions": 24, "duplicate_conditions_dropped": 0, "requests": 12, "runs": 48, "simulated_now": 48, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 48, "wall_s": 23.81, "worker_s": 223.88}

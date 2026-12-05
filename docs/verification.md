@@ -18,10 +18,13 @@ default.
 
 | Command | Collected | Passed | Failed | Skipped | Time |
 |---|---|---|---|---|---|
-| `python -m pytest` | 479 (22 slow deselected) | 479 | 0 | 0 | 127 s |
-| `python -m pytest -m "slow or not slow"` | 501 | 501 | 0 | 0 | 307 s |
+| `python -m pytest` | 542 (23 slow deselected) | 542 | 0 | 0 | 226 s |
+| `python -m pytest -m "slow or not slow"` | 565 | 565 | 0 | 0 | 321 s |
 
-These are the runs for Phase 3B, made after the last code change of that phase. Phase 3B
+These are the runs for Phase 3C, made after the last change to the package and the tests
+(the analysis and audit scripts, which have no tests of their own, changed afterwards).
+Phase 3C added 64 items in `test_phase3c.py` (1 slow); no existing test was changed,
+removed or loosened. The Phase 3B record was 479 fast and 501 in total. Phase 3B
 added 22 items in `test_phase3b.py` (2 slow); no existing test was changed, removed or
 loosened. The Phase 3A record was 459 fast and 479 in total. Phase 3A
 added 44 items in `test_phase3a.py`; no existing test was changed, removed or loosened.
@@ -31,7 +34,8 @@ The Phase 2B record was 415 fast and 435 in total, made with the reduced experim
 Phase 1 239, Phase 2A 279 (40 added in `test_ensembles.py` and
 `test_ensemble_tuning.py`), Phase 2B 435 (156 added in `test_noise_models.py`,
 `test_experiment_metrics.py`, `test_experiments.py` and `test_scripts.py`), Phase 3A 479
-(44 added in `test_phase3a.py`), Phase 3B 501 (22 added in `test_phase3b.py`).
+(44 added in `test_phase3a.py`), Phase 3B 501 (22 added in `test_phase3b.py`), Phase 3C
+565 (64 added in `test_phase3c.py`).
 
 Existing tests changed in Phase 2A and 2B, and why:
 
@@ -85,6 +89,7 @@ Numbers of tests are pytest items; parametrized tests count once per parameter s
 
 | `test_phase3a.py` | 44 | recovery metrics: return to the reference against return to the pre-disturbance operating point, pre-pulse window for end events, peak velocity, saturation time and effort after the event, undefined recovery; harmonic window statistics and the transient allowance; the four outcome classes; nested aggregation (mean over controller seeds within an environment first, unequal seed counts, failures kept); run-level against scenario-level tail risk; cluster bootstrap wider than treating runs as independent; LQR offset against simulation for both families, three forces and an effectiveness; sampled-data disturbance response of PID and LQR against small-signal simulation; PID modes and Routh-Hurwitz; simulated decay of the PID slow mode; LQR closed loop with the true mass; onset of the low-mass thrust alternation against simulation for both LQR designs; minimum-time profile and momentum balance; all Phase 3A templates expand and validate; the inactive factor level gives one baseline; the pulse end event refers to the time before the onset |
 | `test_phase3b.py` | 22 | bias and variance decomposition of the error (RMS² = mean² + SD²); fraction of time within tolerance; thrust variation counted on the update sequence; lag-one autocorrelation and Nyquist-band fraction on white, alternating and constant sequences; stopping distance, braking ratio and minimum overshoot; braking-onset metric on the minimum-time maneuver; LQR and PID noise covariance against the Lyapunov equation, a Monte Carlo of the linear model and the simulator; rejection of an unstable loop and linear scaling; clipped-Gaussian mean; G, H and I share their noise realizations and the grid edges are runs of the single-channel experiments; a noise level scales one realization; Phase 3B scenario sets reproducible, inside their ranges, separate from the Phase 2A sets, and the expanded set beyond the training ranges; scenarios as the units of the paired family comparison; all Phase 3B templates expand and validate |
+| `test_phase3c.py` | 64 (1) | the update interval is applied by every controller and must be a multiple of the plant step; the update count follows the interval; PID gains do not depend on the interval and the LQR gain is re-synthesized for it; the fixed-gain LQR files hold the frozen 2 Hz gain, apply the same law and report an unstable loop instead of rejecting it; the two stability limits of the sampled loop against its eigenvalues; effect of thrust effectiveness on the flip interval; the PID flip interval equals the PD limit; MPC horizon and iteration budget are applied and recorded; a horizon must be a whole number of steps; MPPI knots are not reduced silently; MPPI sample and round settings and the anneal schedule; optimizer metrics; the receding-horizon offset is an equilibrium of the exact optimum and the MPC holds it (slow); utilization and latency statistics, phase labels, the benchmark returns the states it timed; scaling exponent and nondominated set; outcome summary counts every run once and never counts an undefined objective as a success; all Phase 3C templates expand, leave the frozen design files untouched and vary only the designated setting |
 
 ## Independent checks used
 
@@ -139,11 +144,36 @@ datasets joined for the joint-noise grid reuse condition identifiers, which made
 join fail; the identifiers are now prefixed by the dataset. The exploratory script
 `experiments/phase3b_pid_clipping_diagnostic.py` is not tested.
 
+## Phase 3C datasets
+
+The Phase 3C closed-loop experiments (2105 runs in 18 datasets) are audited by
+`experiments/phase3c_audit.py`: the Phase 3B checks, plus the recorded hashes of the
+frozen design files, that only the designated setting of each experiment differs from
+the frozen design, requested against actual settings in `designs.json`, the number of
+controller updates against duration / interval, MPC iterations within the budget, the
+MPPI effective sample size within [1, samples], the outcome classes adding up to the
+attempts, the absence of latency columns in closed-loop datasets, one commit, and for
+each benchmark folder its row counts, environment record and the absence of host and
+user names. Result: no problem in any dataset or benchmark folder (`results/phase3c/audit.md`). The analysis script
+`experiments/phase3c_analysis.py` has no unit tests of its own; its analytical helpers
+are tested in `test_phase3c.py`, and the numbers quoted in
+[phase3c_results.md](phase3c_results.md) were checked against its tables. Defects found
+in it and fixed before the results were written: the objective scales failed for
+scenarios with a pulse component; the optimality gap of the 2 m scenario was computed
+with a 1 m reference; a reference that is not a valid bound on the MPPI offset was
+removed. The stability limits are verified two ways: against the eigenvalues of the
+sampled loop in the tests, and against 240 simulated cells in the results. Timing
+measurements are not verifiable by repetition to the digit; two sessions per host show
+their spread.
+
 ## Not covered
 
-- Robustness to computation settings (Phase 3C) has not been evaluated. Disturbance
-  rejection and plant robustness were evaluated in Phase 3A, measurement noise and
-  maneuver generalization in Phase 3B.
+- No real-time or worst-case execution-time property is established by the Phase 3C
+  timing measurements, and computational delay is not simulated in any closed-loop run.
+- The stability analysis of Phase 3C is linear; the saturated behavior above the limit
+  and the update-interval dependence of MPC and MPPI are described from simulation only.
+- Disturbance rejection and plant robustness were evaluated in Phase 3A, measurement
+  noise and maneuver generalization in Phase 3B, computation settings in Phase 3C.
 - Measurement filters, observers and noise models other than white Gaussian noise are
   not implemented and not tested.
 - Parallel execution is tested with two worker processes; behaviour after a worker

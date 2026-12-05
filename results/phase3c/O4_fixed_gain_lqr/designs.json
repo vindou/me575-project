@@ -1,0 +1,794 @@
+{
+ "nominal": {
+  "lqr": [
+   {
+    "varied": {
+     "update_interval_s": 0.2
+    },
+    "settings": {
+     "update_interval_s": 0.2,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 0.2,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ],
+     "K_position_N_per_m": 0.9633611154540812,
+     "K_velocity_N_s_per_m": 21.74580425623593,
+     "Ad": [
+      [
+       1.0,
+       0.2
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.0018181818181818186,
+      0.018181818181818184
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.9909737198313113,
+       0.0
+      ],
+      [
+       0.611896455299937,
+       0.0
+      ]
+     ],
+     "spectral_radius": 0.9909737198313113,
+     "steady_state_offset_m_per_N": 1.0380323473287054
+    }
+   },
+   {
+    "varied": {
+     "update_interval_s": 0.5
+    },
+    "settings": {
+     "update_interval_s": 0.5,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 0.5,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ],
+     "K_position_N_per_m": 0.9633611154540812,
+     "K_velocity_N_s_per_m": 21.74580425623593,
+     "Ad": [
+      [
+       1.0,
+       0.5
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.011363636363636364,
+      0.045454545454545456
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.977589598492558,
+       0.0
+      ],
+      [
+       0.023017468093830557,
+       0.0
+      ]
+     ],
+     "spectral_radius": 0.977589598492558,
+     "steady_state_offset_m_per_N": 1.0380323473287054
+    }
+   },
+   {
+    "varied": {
+     "update_interval_s": 0.8
+    },
+    "settings": {
+     "update_interval_s": 0.8,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 0.8,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ],
+     "K_position_N_per_m": 0.9633611154540812,
+     "K_velocity_N_s_per_m": 21.74580425623593,
+     "Ad": [
+      [
+       1.0,
+       0.8
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.029090909090909098,
+      0.07272727272727274
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.9643883605006995,
+       0.0
+      ],
+      [
+       -0.57392644794925,
+       0.0
+      ]
+     ],
+     "spectral_radius": 0.9643883605006995,
+     "steady_state_offset_m_per_N": 1.0380323473287054
+    }
+   },
+   {
+    "varied": {
+     "update_interval_s": 1.0
+    },
+    "settings": {
+     "update_interval_s": 1.0,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 1.0,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ],
+     "K_position_N_per_m": 0.9633611154540812,
+     "K_velocity_N_s_per_m": 21.74580425623593,
+     "Ad": [
+      [
+       1.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.045454545454545456,
+      0.09090909090909091
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.9556872520843409,
+       0.0
+      ],
+      [
+       -0.9763676897173383,
+       0.0
+      ]
+     ],
+     "spectral_radius": 0.9763676897173383,
+     "steady_state_offset_m_per_N": 1.0380323473287054
+    }
+   },
+   {
+    "varied": {
+     "update_interval_s": 1.2
+    },
+    "settings": {
+     "update_interval_s": 1.2,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 1.2,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ],
+     "K_position_N_per_m": 0.9633611154540812,
+     "K_velocity_N_s_per_m": 21.74580425623593,
+     "Ad": [
+      [
+       1.0,
+       1.2
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.06545454545454545,
+      0.10909090909090909
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.9470646288676776,
+       0.0
+      ],
+      [
+       -1.382390548014046,
+       0.0
+      ]
+     ],
+     "spectral_radius": 1.382390548014046,
+     "steady_state_offset_m_per_N": 1.0380323473287054
+    }
+   },
+   {
+    "varied": {
+     "update_interval_s": 1.5
+    },
+    "settings": {
+     "update_interval_s": 1.5,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 1.5,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ],
+     "K_position_N_per_m": 0.9633611154540812,
+     "K_velocity_N_s_per_m": 21.74580425623593,
+     "Ad": [
+      [
+       1.0,
+       1.5
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.10227272727272728,
+      0.13636363636363635
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.9342754947350462,
+       0.0
+      ],
+      [
+       -1.9981380073932045,
+       0.0
+      ]
+     ],
+     "spectral_radius": 1.9981380073932045,
+     "steady_state_offset_m_per_N": 1.0380323473287054
+    }
+   },
+   {
+    "varied": {
+     "update_interval_s": 2.0
+    },
+    "settings": {
+     "update_interval_s": 2.0,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 2.0,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ],
+     "K_position_N_per_m": 0.9633611154540812,
+     "K_velocity_N_s_per_m": 21.74580425623593,
+     "Ad": [
+      [
+       1.0,
+       2.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.18181818181818182,
+      0.18181818181818182
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.9133376688799419,
+       0.0
+      ],
+      [
+       -3.0422768273690353,
+       0.0
+      ]
+     ],
+     "spectral_radius": 3.0422768273690353,
+     "steady_state_offset_m_per_N": 1.0380323473287054
+    }
+   },
+   {
+    "varied": {
+     "update_interval_s": 4.0
+    },
+    "settings": {
+     "update_interval_s": 4.0,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 4.0,
+     "K": [
+      0.9633611154540812,
+      21.74580425623593
+     ],
+     "K_position_N_per_m": 0.9633611154540812,
+     "K_velocity_N_s_per_m": 21.74580425623593,
+     "Ad": [
+      [
+       1.0,
+       4.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.7272727272727273,
+      0.36363636363636365
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.8340182751662866,
+       0.0
+      ],
+      [
+       -7.442209725036866,
+       0.0
+      ]
+     ],
+     "spectral_radius": 7.442209725036866,
+     "steady_state_offset_m_per_N": 1.0380323473287054
+    }
+   }
+  ]
+ },
+ "ensemble": {
+  "lqr": [
+   {
+    "varied": {
+     "update_interval_s": 0.2
+    },
+    "settings": {
+     "update_interval_s": 0.2,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 0.2,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ],
+     "K_position_N_per_m": 0.6598892987712743,
+     "K_velocity_N_s_per_m": 22.121715276352482,
+     "Ad": [
+      [
+       1.0,
+       0.2
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.0018181818181818186,
+      0.018181818181818184
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.9939613652898537,
+       0.0
+      ],
+      [
+       0.6026258309605169,
+       0.0
+      ]
+     ],
+     "spectral_radius": 0.9939613652898537,
+     "steady_state_offset_m_per_N": 1.5154056928366892
+    }
+   },
+   {
+    "varied": {
+     "update_interval_s": 0.5
+    },
+    "settings": {
+     "update_interval_s": 0.5,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 0.5,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ],
+     "K_position_N_per_m": 0.6598892987712743,
+     "K_velocity_N_s_per_m": 22.121715276352482,
+     "Ad": [
+      [
+       1.0,
+       0.5
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.011363636363636364,
+      0.045454545454545456
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.9849725176597979,
+       0.0
+      ],
+      [
+       0.0019962277472338665,
+       0.0
+      ]
+     ],
+     "spectral_radius": 0.9849725176597979,
+     "steady_state_offset_m_per_N": 1.5154056928366892
+    }
+   },
+   {
+    "varied": {
+     "update_interval_s": 0.8
+    },
+    "settings": {
+     "update_interval_s": 0.8,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 0.8,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ],
+     "K_position_N_per_m": 0.6598892987712743,
+     "K_velocity_N_s_per_m": 22.121715276352482,
+     "Ad": [
+      [
+       1.0,
+       0.8
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.029090909090909098,
+      0.07272727272727274
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.976065572463211,
+       0.0
+      ],
+      [
+       -0.6041143721621923,
+       0.0
+      ]
+     ],
+     "spectral_radius": 0.976065572463211,
+     "steady_state_offset_m_per_N": 1.5154056928366892
+    }
+   },
+   {
+    "varied": {
+     "update_interval_s": 1.0
+    },
+    "settings": {
+     "update_interval_s": 1.0,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 1.0,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ],
+     "K_position_N_per_m": 0.6598892987712743,
+     "K_velocity_N_s_per_m": 22.121715276352482,
+     "Ad": [
+      [
+       1.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.045454545454545456,
+      0.09090909090909091
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.9701725509438737,
+       0.0
+      ],
+      [
+       -1.0112325441927936,
+       0.0
+      ]
+     ],
+     "spectral_radius": 1.0112325441927936,
+     "steady_state_offset_m_per_N": 1.5154056928366892
+    }
+   },
+   {
+    "varied": {
+     "update_interval_s": 1.2
+    },
+    "settings": {
+     "update_interval_s": 1.2,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 1.2,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ],
+     "K_position_N_per_m": 0.6598892987712743,
+     "K_velocity_N_s_per_m": 22.121715276352482,
+     "Ad": [
+      [
+       1.0,
+       1.2
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.06545454545454545,
+      0.10909090909090909
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.9643150974835657,
+       0.0
+      ],
+      [
+       -1.4207858817325016,
+       0.0
+      ]
+     ],
+     "spectral_radius": 1.4207858817325016,
+     "steady_state_offset_m_per_N": 1.5154056928366892
+    }
+   },
+   {
+    "varied": {
+     "update_interval_s": 1.5
+    },
+    "settings": {
+     "update_interval_s": 1.5,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 1.5,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ],
+     "K_position_N_per_m": 0.6598892987712743,
+     "K_velocity_N_s_per_m": 22.121715276352482,
+     "Ad": [
+      [
+       1.0,
+       1.5
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.10227272727272728,
+      0.13636363636363635
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.9555948957786238,
+       0.0
+      ],
+      [
+       -2.0396811117464786,
+       0.0
+      ]
+     ],
+     "spectral_radius": 2.0396811117464786,
+     "steady_state_offset_m_per_N": 1.5154056928366892
+    }
+   },
+   {
+    "varied": {
+     "update_interval_s": 2.0
+    },
+    "settings": {
+     "update_interval_s": 2.0,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 2.0,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ],
+     "K_position_N_per_m": 0.6598892987712743,
+     "K_velocity_N_s_per_m": 22.121715276352482,
+     "Ad": [
+      [
+       1.0,
+       2.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.18181818181818182,
+      0.18181818181818182
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.9412345078684918,
+       0.0
+      ],
+      [
+       -3.083344430618266,
+       0.0
+      ]
+     ],
+     "spectral_radius": 3.083344430618266,
+     "steady_state_offset_m_per_N": 1.5154056928366892
+    }
+   },
+   {
+    "varied": {
+     "update_interval_s": 4.0
+    },
+    "settings": {
+     "update_interval_s": 4.0,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ]
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); the plant applies clip(u_cmd, 0, F_max)",
+     "mode": "fixed_gain",
+     "update_interval_s": 4.0,
+     "K": [
+      0.6598892987712743,
+      22.121715276352482
+     ],
+     "K_position_N_per_m": 0.6598892987712743,
+     "K_velocity_N_s_per_m": 22.121715276352482,
+     "Ad": [
+      [
+       1.0,
+       4.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.7272727272727273,
+      0.36363636363636365
+     ],
+     "closed_loop_eigenvalues": [
+      [
+       0.8858699975570703,
+       0.0
+      ],
+      [
+       -7.410049588064354,
+       0.0
+      ]
+     ],
+     "spectral_radius": 7.410049588064354,
+     "steady_state_offset_m_per_N": 1.5154056928366892
+    }
+   }
+  ]
+ }
+}

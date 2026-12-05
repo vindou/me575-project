@@ -1,0 +1,47 @@
+{
+ "git_commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+ "git_branch": null,
+ "commit_source": "exported tree (EXPORTED_COMMIT)",
+ "git_dirty": null,
+ "python": "3.12.3",
+ "packages": {
+  "jax": "0.11.2",
+  "jaxlib": "0.11.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "optax": "0.2.8",
+  "PyYAML": "6.0.4",
+  "matplotlib": "3.11.2"
+ },
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "started_utc": "2026-12-05T03:22:40+00:00",
+ "control_files": {
+  "multirate": {
+   "path": "config/control/multirate.yaml",
+   "sha256": "57052bf5633fcaddda825a5755ae968c53e72317ef21fdf328cc60b3f36c736a"
+  }
+ },
+ "design_hashes": {
+  "multirate/pid": "3e9fe55812b6a2ce",
+  "multirate/lqr": "ca37c29129ad0613",
+  "multirate/mpc": "440bfa067d1760f2",
+  "multirate/mppi": "5ff8376e2273193d"
+ },
+ "counts": {
+  "conditions": 3,
+  "duplicate_conditions_dropped": 0,
+  "requests": 5,
+  "runs": 15,
+  "simulated_now": 15,
+  "read_from_cache": 0,
+  "failed": 0,
+  "not_completed": 0,
+  "duplicate_runs": 0,
+  "trajectories": 0,
+  "wall_s": 10.98,
+  "worker_s": 53.56
+ },
+ "workers": 6,
+ "finished_utc": "2026-12-05T03:22:51+00:00"
+}

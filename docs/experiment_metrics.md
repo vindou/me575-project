@@ -208,6 +208,37 @@ function, and results at one amplitude do not predict another. `h_fit_r2` and
 Latencies are measurements on the machine that ran the experiment. They are not
 reproducible bit for bit and must be compared only within one dataset.
 
+### Optimizer and timing metrics (Phase 3C)
+
+Optimizer summary of a run (`metrics.optimizer_metrics`; empty for PID and LQR):
+
+| Column | Definition |
+|---|---|
+| `opt_iterations_mean`, `_max`, `_first` | L-BFGS iterations executed per update, and in the first, cold-started update (MPC) |
+| `opt_cost_mean`, `opt_cost_ss_mean` | plan cost after the update, over the run and over the steady window |
+| `opt_cost_decrease_mean` | mean relative decrease of the plan cost from the warm start within one update |
+| `opt_cost_increase_fraction` | share of updates whose final cost is above the warm-start cost |
+| `opt_grad_norm_median`, `_ss_median` | largest gradient component at the last gradient evaluation (MPC) |
+| `opt_nonfinite_fraction` | share of updates that fell back to the warm-start plan because the result was not finite (MPC) |
+| `opt_ess_mean`, `_ss_mean`, `_min` | effective sample size $1/\sum w^2$ of the last sampling round (MPPI) |
+
+Computed in the Phase 3C analysis from stored trajectories, not stored in `runs.csv`:
+the **optimality gap** (plan cost − exact optimum) / exact optimum, with the exact
+optimum from `mpc.reference_solution`; the **structural offset**
+`analysis.receding_horizon_offset`, the steady error of a loop that applies the exact
+optimum at every update; the **alternation** flag (lag-one autocorrelation of the command
+below −0.5 with a command standard deviation above 10⁻⁵ N) and the post-hoc **sustained
+oscillation** flag (command standard deviation over 450 to 600 s above 10⁻⁵ N and at
+least half of that over 300 to 450 s).
+
+Timing statistics of `experiments/phase3c_benchmark.py` (`cubesat_sim/benchmarking.py`):
+synthesis, compile and cold-update time; warm latency per update (mean, median, standard
+deviation, 95th and 99th percentile, maximum), overall and by loop phase; utilization
+$U = t_\text{eval}/T_c$ (median, 95th, 99th percentile, maximum) and the share of updates
+with $U > 1$; runtime of the whole compiled simulation. They are samples from one host
+and one session, stored with the environment they were taken in; a percentile is a
+description of the sample and not a bound.
+
 ### Change relative to the baseline
 
 If the design has a baseline condition, every run gets, for each summary metric $m$,

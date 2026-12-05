@@ -1,0 +1,59 @@
+{
+ "git_commit": "ab8ee713488435b18cb9d5cddef4e478d9143f84",
+ "git_branch": null,
+ "commit_source": "exported tree (EXPORTED_COMMIT)",
+ "git_dirty": null,
+ "python": "3.12.3",
+ "packages": {
+  "jax": "0.11.2",
+  "jaxlib": "0.11.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "optax": "0.2.8",
+  "PyYAML": "6.0.4",
+  "matplotlib": "3.11.2"
+ },
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "started_utc": "2026-12-05T03:26:44+00:00",
+ "control_files": {
+  "nominal": {
+   "path": "config/control/matched.yaml",
+   "sha256": "3838f0e95dfb694799b508327004f3138e120c7faa2478ca3e9beae6a36f7981"
+  },
+  "ensemble": {
+   "path": "config/control/ensemble_matched.yaml",
+   "sha256": "aaf8fa318da664f51d8a277ba3093da73bd8d8d301b81ba8e3e53155de291fdf"
+  }
+ },
+ "design_hashes": {
+  "nominal/mpc/{\"horizon_s\": 5.0}": "72ead23c0789b360",
+  "nominal/mpc/{\"horizon_s\": 10.0}": "7717868db10e26bc",
+  "nominal/mpc/{\"horizon_s\": 20.0}": "2532e5d2f27d2136",
+  "nominal/mpc/{\"horizon_s\": 40.0}": "77e005b20bcb08d9",
+  "nominal/mpc/{\"horizon_s\": 60.0}": "76933ad1b68df243",
+  "nominal/mpc/{\"horizon_s\": 80.0}": "ce9b04c3d869d09f",
+  "ensemble/mpc/{\"horizon_s\": 5.0}": "aaca27f19da684de",
+  "ensemble/mpc/{\"horizon_s\": 10.0}": "74ace28a302784a3",
+  "ensemble/mpc/{\"horizon_s\": 20.0}": "d6d151976b96a0a1",
+  "ensemble/mpc/{\"horizon_s\": 40.0}": "c77792aceb4949f3",
+  "ensemble/mpc/{\"horizon_s\": 60.0}": "f64bc8d9e2315204",
+  "ensemble/mpc/{\"horizon_s\": 80.0}": "fd3f783e664c7ecf"
+ },
+ "counts": {
+  "conditions": 6,
+  "duplicate_conditions_dropped": 0,
+  "requests": 12,
+  "runs": 60,
+  "simulated_now": 60,
+  "read_from_cache": 0,
+  "failed": 0,
+  "not_completed": 0,
+  "duplicate_runs": 0,
+  "trajectories": 0,
+  "wall_s": 23.51,
+  "worker_s": 212.47
+ },
+ "workers": 12,
+ "finished_utc": "2026-12-05T03:27:07+00:00"
+}

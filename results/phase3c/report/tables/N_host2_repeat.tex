@@ -1,0 +1,19 @@
+% Timing of the frozen designs: host2_repeat.
+\begin{tabular}{llllllll}
+\hline
+Family & Controller & Median (ms) & p99 (ms) & $U$ p99 & Compile (ms) & Primary run median (ms) & Median ratio \\
+\hline
+nominal & pid & 0.02153 & 0.06947 & 0.0001389 & 51.77 & 0.0155 & 1.389 \\
+nominal & lqr & 0.01487 & 0.06213 & 0.0001243 & 15.2 & 0.01021 & 1.457 \\
+nominal & mpc & 1.425 & 9.832 & 0.01966 & 841.5 & 0.9669 & 1.474 \\
+nominal & mppi & 7.393 & 24.73 & 0.04946 & 725.9 & 3.996 & 1.85 \\
+ensemble & pid & 0.02236 & 0.06073 & 0.0001215 & 25.41 & 0.01592 & 1.405 \\
+ensemble & lqr & 0.01521 & 0.04509 & 9.019e-05 & 33.83 & 0.01008 & 1.508 \\
+ensemble & mpc & 2.348 & 17.52 & 0.03505 & 707.6 & 1.526 & 1.538 \\
+ensemble & mppi & 13.91 & 36.86 & 0.07371 & 537.2 & 7.534 & 1.847 \\
+multirate & pid & 0.0224 & 0.05623 & 0.001125 & 55.56 & 0.01533 & 1.461 \\
+multirate & lqr & 0.01508 & 0.04051 & 0.0008101 & 24.55 & 0.01012 & 1.489 \\
+multirate & mpc & 1.85 & 10.51 & 0.01051 & 756.6 & 1.245 & 1.486 \\
+multirate & mppi & 7.129 & 22.89 & 0.04578 & 459.8 & 3.999 & 1.783 \\
+\hline
+\end{tabular}

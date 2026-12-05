@@ -1,0 +1,57 @@
+% Outcome of every run of Phase 3C, by dataset and design.
+\begin{tabular}{lllllllllll}
+\hline
+Dataset & Controller & Family & Runs & Invalid & Left bounds & Not settled & Settled, obj. not met & Obj. met & $J$ defined & $J$ undefined \\
+\hline
+O1\_update\_interval & pid & nominal & 21 & 0 & 3 & 1 & 7 & 10 & 21 & 0 \\
+O1\_update\_interval & pid & ensemble & 21 & 0 & 1 & 3 & 1 & 16 & 21 & 0 \\
+O1\_update\_interval & lqr & nominal & 21 & 0 & 0 & 8 & 7 & 6 & 21 & 0 \\
+O1\_update\_interval & lqr & ensemble & 21 & 0 & 2 & 6 & 3 & 10 & 21 & 0 \\
+O1\_update\_interval & mpc & nominal & 21 & 0 & 0 & 8 & 7 & 6 & 21 & 0 \\
+O1\_update\_interval & mpc & ensemble & 21 & 0 & 2 & 6 & 3 & 10 & 21 & 0 \\
+O2\_update\_interval\_mppi & mppi & nominal & 36 & 0 & 0 & 8 & 20 & 8 & 36 & 0 \\
+O2\_update\_interval\_mppi & mppi & ensemble & 36 & 0 & 0 & 10 & 22 & 4 & 36 & 0 \\
+O3\_stability\_map & pid & nominal & 40 & 0 & 6 & 7 & 10 & 17 & 40 & 0 \\
+O3\_stability\_map & pid & ensemble & 40 & 0 & 3 & 5 & 1 & 31 & 40 & 0 \\
+O3\_stability\_map & lqr & nominal & 40 & 0 & 0 & 25 & 11 & 4 & 40 & 0 \\
+O3\_stability\_map & lqr & ensemble & 40 & 0 & 5 & 25 & 5 & 5 & 40 & 0 \\
+O4\_fixed\_gain\_lqr & lqr & nominal & 40 & 0 & 7 & 7 & 20 & 6 & 40 & 0 \\
+O4\_fixed\_gain\_lqr & lqr & ensemble & 40 & 0 & 7 & 7 & 22 & 4 & 40 & 0 \\
+O5\_update\_interval\_noise & pid & nominal & 20 & 0 & 0 & 4 & 1 & 15 & 20 & 0 \\
+O5\_update\_interval\_noise & pid & ensemble & 20 & 0 & 0 & 0 & 0 & 20 & 20 & 0 \\
+O5\_update\_interval\_noise & lqr & nominal & 20 & 0 & 0 & 10 & 5 & 5 & 20 & 0 \\
+O5\_update\_interval\_noise & lqr & ensemble & 20 & 0 & 0 & 10 & 5 & 5 & 20 & 0 \\
+O5\_update\_interval\_noise & mpc & nominal & 20 & 0 & 0 & 10 & 5 & 5 & 20 & 0 \\
+O5\_update\_interval\_noise & mpc & ensemble & 20 & 0 & 0 & 10 & 5 & 5 & 20 & 0 \\
+O5\_update\_interval\_noise & mppi & nominal & 20 & 0 & 0 & 10 & 10 & 0 & 20 & 0 \\
+O5\_update\_interval\_noise & mppi & ensemble & 20 & 0 & 0 & 10 & 10 & 0 & 20 & 0 \\
+O6\_multirate & pid & multirate & 3 & 0 & 0 & 0 & 1 & 2 & 3 & 0 \\
+O6\_multirate & lqr & multirate & 3 & 0 & 0 & 0 & 1 & 2 & 3 & 0 \\
+O6\_multirate & mpc & multirate & 3 & 0 & 0 & 0 & 3 & 0 & 3 & 0 \\
+O6\_multirate & mppi & multirate & 6 & 0 & 0 & 0 & 6 & 0 & 6 & 0 \\
+P1\_mpc\_horizon & mpc & nominal & 24 & 0 & 0 & 7 & 15 & 2 & 24 & 0 \\
+P1\_mpc\_horizon & mpc & ensemble & 24 & 0 & 1 & 6 & 16 & 1 & 23 & 1 \\
+P2\_mpc\_horizon\_noise & mpc & nominal & 30 & 0 & 0 & 10 & 20 & 0 & 30 & 0 \\
+P2\_mpc\_horizon\_noise & mpc & ensemble & 30 & 0 & 0 & 10 & 20 & 0 & 30 & 0 \\
+Q1\_mpc\_iterations & mpc & nominal & 24 & 0 & 0 & 3 & 21 & 0 & 24 & 0 \\
+Q1\_mpc\_iterations & mpc & ensemble & 24 & 0 & 3 & 8 & 11 & 2 & 24 & 0 \\
+Q2\_mpc\_first\_iterations & mpc & nominal & 12 & 0 & 0 & 0 & 12 & 0 & 12 & 0 \\
+Q2\_mpc\_first\_iterations & mpc & ensemble & 12 & 0 & 0 & 0 & 12 & 0 & 12 & 0 \\
+Q3\_mpc\_iterations\_noise & mpc & nominal & 30 & 0 & 0 & 5 & 25 & 0 & 30 & 0 \\
+Q3\_mpc\_iterations\_noise & mpc & ensemble & 30 & 0 & 5 & 11 & 14 & 0 & 30 & 0 \\
+R1\_mppi\_samples & mppi & nominal & 90 & 0 & 0 & 2 & 88 & 0 & 90 & 0 \\
+R1\_mppi\_samples & mppi & ensemble & 90 & 0 & 0 & 20 & 69 & 1 & 90 & 0 \\
+R2\_mppi\_samples\_noise & mppi & nominal & 240 & 0 & 0 & 135 & 105 & 0 & 240 & 0 \\
+R2\_mppi\_samples\_noise & mppi & ensemble & 240 & 0 & 0 & 94 & 146 & 0 & 240 & 0 \\
+S1\_mppi\_horizon & mppi & nominal & 36 & 0 & 0 & 9 & 27 & 0 & 36 & 0 \\
+S1\_mppi\_horizon & mppi & ensemble & 36 & 0 & 0 & 18 & 15 & 3 & 36 & 0 \\
+S2\_mppi\_iterations & mppi & nominal & 30 & 0 & 0 & 3 & 27 & 0 & 30 & 0 \\
+S2\_mppi\_iterations & mppi & ensemble & 30 & 0 & 0 & 10 & 20 & 0 & 30 & 0 \\
+S3\_mppi\_temperature & mppi & nominal & 30 & 0 & 0 & 0 & 30 & 0 & 30 & 0 \\
+S3\_mppi\_temperature & mppi & ensemble & 30 & 0 & 0 & 3 & 27 & 0 & 30 & 0 \\
+S4\_mppi\_temperature\_noise & mppi & nominal & 100 & 0 & 0 & 91 & 9 & 0 & 100 & 0 \\
+S4\_mppi\_temperature\_noise & mppi & ensemble & 100 & 0 & 0 & 27 & 73 & 0 & 100 & 0 \\
+S5\_mppi\_iterations\_noise & mppi & nominal & 100 & 0 & 0 & 61 & 39 & 0 & 100 & 0 \\
+S5\_mppi\_iterations\_noise & mppi & ensemble & 100 & 0 & 0 & 57 & 43 & 0 & 100 & 0 \\
+\hline
+\end{tabular}

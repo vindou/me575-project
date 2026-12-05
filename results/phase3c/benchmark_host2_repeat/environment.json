@@ -1,0 +1,98 @@
+{
+ "cpu": "AMD EPYC-Milan Processor",
+ "machine": "x86_64",
+ "logical_cpus": 12,
+ "physical_cpus": null,
+ "memory_bytes": 47004311552,
+ "os": "Linux 7.0.0-44-generic",
+ "python": "3.12.3",
+ "jax": "0.11.2",
+ "jaxlib": "0.11.2",
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "optax": "0.2.8",
+ "backend": "cpu",
+ "devices": [
+  "cpu:0"
+ ],
+ "accelerator": "none used (CPU backend)",
+ "float_precision": "float64",
+ "threads": {
+  "XLA_FLAGS": null,
+  "OMP_NUM_THREADS": null,
+  "MKL_NUM_THREADS": null,
+  "JAX_PLATFORMS": null
+ },
+ "thread_note": "defaults: XLA's CPU thread pool may use all logical cores for one update; no limit was set",
+ "processes": "one Python process, controllers benchmarked one after another, no experiment workers",
+ "timer": "time.perf_counter",
+ "load_average_start": [
+  1.71142578125,
+  2.35888671875,
+  7.5595703125
+ ],
+ "date": "2026-12-04",
+ "quick": false,
+ "load_average_end": [
+  1.76416015625,
+  1.740234375,
+  3.62841796875
+ ],
+ "scenario": {
+  "name": "benchmark",
+  "nominal_plant": {
+   "description": "6U CubeSat, single throttled thruster along +p",
+   "mass_kg": 11.0,
+   "F_max_N": 0.1
+  },
+  "true_plant": {
+   "description": "6U CubeSat, single throttled thruster along +p",
+   "mass_kg": 11.0,
+   "F_max_N": 0.1
+  },
+  "initial_state": {
+   "position_m": 0.0,
+   "velocity_m_s": 0.0
+  },
+  "reference": {
+   "position_m": 1.0,
+   "velocity_m_s": 0.0
+  },
+  "simulation": {
+   "dt_s": 0.05,
+   "duration_s": 300.0
+  },
+  "disturbance": {
+   "components": [
+    {
+     "type": "constant",
+     "force_N": -0.01
+    },
+    {
+     "type": "pulse",
+     "force_N": 0.02,
+     "t_start_s": 200.0,
+     "duration_s": 10.0
+    }
+   ]
+  },
+  "measurement": {
+   "type": "identity"
+  },
+  "seeds": {
+   "controller": 0,
+   "measurement": 1,
+   "disturbance": 2
+  },
+  "metrics": {
+   "position_tolerance_m": 0.02,
+   "velocity_tolerance_m_s": 0.002,
+   "settle_hold_s": 10.0,
+   "steady_window_s": 60.0,
+   "rise_low": 0.1,
+   "rise_high": 0.9,
+   "bound_error_m": 10.0,
+   "bound_final_error_m": 0.1
+  }
+ }
+}

@@ -342,7 +342,8 @@ an entry in `draw`.
   supersede templates 2, 3, 4, 8, 9 and complement 12
   ([phase3a_methodology.md](phase3a_methodology.md)). The Phase 3B studies
   were run in full from `config/experiments/phase3b/`, which supersede templates 5 to 7,
-  10 and 11 ([phase3b_methodology.md](phase3b_methodology.md)). The remaining templates
-  belong to Phase 3C; before they are run in full they need the same review (run length
-  against the settling time of the ensemble designs, disturbance onset after the
-  maneuver).
+  10 and 11 ([phase3b_methodology.md](phase3b_methodology.md)). The Phase 3C studies
+  were run in full from `config/experiments/phase3c/`, which supersede the remaining
+  templates (update rate, horizons, iteration and sample budgets;
+  [phase3c_methodology.md](phase3c_methodology.md)). Timing in Phase 3C is measured by
+  `experiments/phase3c_benchmark.py`, not by the per-dataset `latency.csv`.

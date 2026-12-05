@@ -1,0 +1,9 @@
+{"time_utc": "2026-12-05T03:27:30+00:00", "event": "start", "name": "S4_mppi_temperature_noise", "reduced": false, "conditions": 5, "duplicate_conditions_dropped": 0, "requests": 20, "runs": 200}
+{"time_utc": "2026-12-05T03:28:08+00:00", "event": "progress", "done": 26, "to_simulate": 200, "elapsed_s": 38.9}
+{"time_utc": "2026-12-05T03:28:41+00:00", "event": "progress", "done": 74, "to_simulate": 200, "elapsed_s": 71.8}
+{"time_utc": "2026-12-05T03:29:16+00:00", "event": "progress", "done": 102, "to_simulate": 200, "elapsed_s": 106.3}
+{"time_utc": "2026-12-05T03:29:47+00:00", "event": "progress", "done": 126, "to_simulate": 200, "elapsed_s": 137.3}
+{"time_utc": "2026-12-05T03:30:18+00:00", "event": "progress", "done": 150, "to_simulate": 200, "elapsed_s": 168.3}
+{"time_utc": "2026-12-05T03:30:49+00:00", "event": "progress", "done": 174, "to_simulate": 200, "elapsed_s": 199.8}
+{"time_utc": "2026-12-05T03:31:14+00:00", "event": "progress", "done": 200, "to_simulate": 200, "elapsed_s": 224.7}
+{"time_utc": "2026-12-05T03:31:15+00:00", "event": "end", "conditions": 5, "duplicate_conditions_dropped": 0, "requests": 20, "runs": 200, "simulated_now": 200, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 225.21, "worker_s": 2473.16}

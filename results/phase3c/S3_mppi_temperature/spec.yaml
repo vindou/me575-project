@@ -1,0 +1,90 @@
+name: S3_mppi_temperature
+description: 'Experiment S: MPPI weighting temperature at 0.25 to 4 times each design''s
+  tuned value (0.00507 nominal, 0.00229 ensemble). The temperature is dimensionless:
+  it multiplies the spread between the median and the minimum sample cost.
+
+  '
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+controllers:
+- mppi
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  temperature:
+    path:
+    - controller.mppi.temperature
+    relative:
+    - 0.25
+    - 0.5
+    - 1.0
+    - 2.0
+    - 4.0
+    label: Temperature / tuned temperature
+    unit: '-'
+    baseline: 1.0
+  scenario:
+    baseline: nominal
+    label: Scenario
+    levels:
+    - label: nominal
+      set: {}
+    - label: weak_force
+      set:
+        disturbance.components.0.force_N: -0.005
+design:
+  type: grid
+controller_seeds:
+  mppi:
+  - 0
+  - 1
+  - 2
+analysis:
+  windows:
+  - - 300.0
+    - 600.0
+summary:
+  metrics:
+  - overshoot_fraction
+  - settling_time_s
+  - ss_mean_error_m
+  - ss_rms_error_m
+  - ss_rms_velocity_m_s
+  - iae_m_s
+  - peak_forward_speed_m_s
+  - control_energy_N2_s
+  - control_variation_N
+  - w0_mean_error_m
+  - w0_std_error_m
+  - w0_rms_error_m
+  - w0_rms_velocity_m_s
+  - w0_in_band_fraction
+  - w0_thrust_std_N
+  - w0_thrust_variation_N_per_s
+  - w0_sat_lower_fraction
+  - w0_sat_upper_fraction
+  - w0_control_energy_N2_s
+  - w0_thrust_lag1_autocorrelation
+  - w0_thrust_nyquist_fraction
+  - opt_cost_mean
+  - opt_cost_ss_mean
+  - opt_ess_mean
+  - opt_ess_ss_mean
+  - opt_cost_increase_fraction
+execution:
+  workers: 12
+  chunk: 1
+  trajectories:
+    keep: all
+    stride: 10
+    replicates: 1
+  batch: []
+output: results/phase3c/S3_mppi_temperature
+reduced_run: false
+replications:
+  n: 1
+  seed: 0
+  vary_by_condition: false
+plots: []

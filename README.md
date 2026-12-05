@@ -34,7 +34,10 @@ Status:
   covariance analysis of the sampled loop, maneuver generalization (displacement,
   displacement and force, initial velocity) and combined uncertainty inside and beyond
   the training ranges.
-- Phase 3C (computation, update rate, horizons and sample budgets) has not been run.
+- **Phase 3C** (done): timing benchmark of every controller on one host, update-interval
+  sensitivity with a sampled-data stability analysis, and sensitivity of the MPC to its
+  horizon and iteration budget and of the MPPI to its samples, horizon, rounds and
+  temperature, with performance against computation.
 
 Two design families are kept side by side, both loaded through the same factory:
 
@@ -61,6 +64,9 @@ Two design families are kept side by side, both loaded through the same factory:
 | [docs/phase3b_methodology.md](docs/phase3b_methodology.md) | Phase 3B: frozen methodology for the noise and generalization experiments, written before the runs |
 | [docs/phase3b_analysis.md](docs/phase3b_analysis.md) | Phase 3B: derivations (noise covariance of the sampled loop, clipping bias, braking distance) |
 | [docs/phase3b_results.md](docs/phase3b_results.md) | Phase 3B: results and interpretation of every experiment |
+| [docs/phase3c_methodology.md](docs/phase3c_methodology.md) | Phase 3C: frozen methodology for the computation, update-interval and sensitivity experiments, written before the runs; corrections found afterwards in its last section |
+| [docs/phase3c_analysis.md](docs/phase3c_analysis.md) | Phase 3C: derivations (operation counts, stability limits of the sampled loop, receding-horizon offset, optimality gap, MPPI weights) |
+| [docs/phase3c_results.md](docs/phase3c_results.md) | Phase 3C: timing, stability and sensitivity results, hypotheses, limitations |
 | [docs/literature_review.md](docs/literature_review.md), [docs/references.bib](docs/references.bib) | sources for parameters and methods |
 | [docs/architecture.md](docs/architecture.md) | code structure and interfaces |
 | [docs/verification.md](docs/verification.md) | test suite, what it covers, last recorded run |
@@ -169,6 +175,28 @@ Datasets are in `results/phase3b/<experiment>/`, tables, figures and `numbers.js
 `results/phase3b/report/`; the four curated report figures are
 `results/phase3b/report/figures/report_*.pdf`. See
 [docs/phase3b_results.md](docs/phase3b_results.md).
+
+## Phase 3C experiments
+
+Timing benchmark (N), update interval and sampled-data stability (O), MPC horizon (P) and
+iteration budget (Q), MPPI samples (R), MPPI horizon, rounds and temperature (S);
+2105 closed-loop runs. The 20 Hz MPPI runs of `O2_update_interval_mppi` dominate
+the run time (hours on a 12-core machine); everything else takes minutes.
+
+    python experiments/run_experiment.py config/experiments/phase3c/*.yaml --workers 12
+    # timing: on one machine with nothing else running; never mix hosts
+    python experiments/phase3c_benchmark.py --output results/phase3c/benchmark
+    python experiments/phase3c_audit.py
+    python experiments/phase3c_analysis.py
+
+Closed-loop datasets are in `results/phase3c/<experiment>/` and record no latency.
+Timing data are in `results/phase3c/benchmark*/` (one folder per session and host, each
+with its `environment.json`); tables, the three figures and `numbers.json` are in
+`results/phase3c/report/`. The frozen design files are not modified: every other setting
+is a sensitivity variant set by the experiment file, and the fixed-gain LQR diagnostic
+lives in `config/control/phase3c/`. Measured times are wall-clock samples on a
+general-purpose operating system and give no real-time guarantee. See
+[docs/phase3c_results.md](docs/phase3c_results.md).
 
 ## Configuration
 

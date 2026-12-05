@@ -1,0 +1,7 @@
+{"time_utc": "2026-12-05T03:27:43+00:00", "event": "start", "name": "S1_mppi_horizon", "reduced": false, "conditions": 12, "duplicate_conditions_dropped": 0, "requests": 36, "runs": 72}
+{"time_utc": "2026-12-05T03:28:19+00:00", "event": "progress", "done": 25, "to_simulate": 72, "elapsed_s": 36.3}
+{"time_utc": "2026-12-05T03:28:54+00:00", "event": "progress", "done": 49, "to_simulate": 72, "elapsed_s": 70.7}
+{"time_utc": "2026-12-05T03:29:30+00:00", "event": "progress", "done": 61, "to_simulate": 72, "elapsed_s": 107.4}
+{"time_utc": "2026-12-05T03:30:08+00:00", "event": "progress", "done": 67, "to_simulate": 72, "elapsed_s": 144.8}
+{"time_utc": "2026-12-05T03:30:10+00:00", "event": "progress", "done": 72, "to_simulate": 72, "elapsed_s": 147.0}
+{"time_utc": "2026-12-05T03:30:11+00:00", "event": "end", "conditions": 12, "duplicate_conditions_dropped": 0, "requests": 36, "runs": 72, "simulated_now": 72, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 72, "wall_s": 147.86, "worker_s": 1513.09}

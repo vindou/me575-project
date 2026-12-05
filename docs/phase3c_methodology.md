@@ -354,3 +354,46 @@ A hypothesis that the data contradict is reported as contradicted.
   values, factor levels and seeds against the specification, requested against actual
   settings, control-file hashes against Section 1, one timing environment).
 - Tables and figures: `experiments/phase3c_analysis.py`, from the saved datasets only.
+
+## 11. Corrections and deviations recorded after the runs (2026-12-04)
+
+Sections 1 to 10 are as committed in `ab8ee71` before the full runs and are not edited.
+What follows was found while running and analyzing; the results document repeats each
+item where it matters.
+
+1. **Definition of $J$ (Section 7 was wrong).** The sentence "$J$ is defined only for
+   runs that settle" does not describe the historical objective. $J$
+   (`tuning.scenario_objective`) is defined for every run that is finite, respects the
+   constraints and does not diverge; a run that does not settle carries the unsettled
+   penalty and has a $J$. Only a run flagged as diverged lacks one (one run in the whole
+   phase). The tables therefore show $J$ for unsettled groups; the outcome
+   counts beside it say how many runs settled. The objective itself was not changed.
+2. **Benchmark conditions (Section 3).** "Nothing else running" was not achieved on the
+   laptop: no experiment worker and no test ran, but desktop applications were open and
+   the load average at the start was 4.9 (first session) and 4.1 (second). A first
+   attempt with heavier desktop load was discarded before analysis because the same MPPI
+   configuration measured 8.9 ms and 5.0 ms within it; it is not used anywhere. Two full
+   laptop sessions are kept (`benchmark`, the primary one, and `benchmark_repeat`). The
+   same script was also run twice on one of the Linux machines after its experiments had
+   finished (`benchmark_host2`, `benchmark_host2_repeat`). The second host is reported
+   separately; its times are never pooled with or substituted for the laptop's. The audit
+   checks the environment record of each benchmark folder, not "one timing environment".
+3. **Oscillation criterion (Section 5, H3).** The criterion recorded beforehand (lag-one
+   autocorrelation of the command below −0.5 with a command standard deviation above
+   10⁻⁵ N) detects a period-two oscillation only. Far above the limit the saturated loop
+   oscillates with a longer period and the criterion misses it. A second criterion was
+   added **after seeing the data**: sustained oscillation = command standard deviation
+   over 450 to 600 s above 10⁻⁵ N and at least half of that over 300 to 450 s (it does
+   not decay). Both are reported and the second is labelled post hoc.
+4. **Unsupported configuration.** MPPI at a 4 s update interval is rejected by the
+   controller construction (nominal design: the 30 s horizon is not a whole number of 4 s
+   steps; ensemble design: 5 steps for 8 knots). It is absent from Experiments O and N by
+   design and listed as unsupported. The knot count was not changed.
+5. **Eligibility for the nondominated sets (Section 8)** was fixed at analysis time: a
+   configuration is eligible if every nominal-case run settled and no benchmark update
+   exceeded its interval on the primary host. "Objectives met" was not used because the
+   frozen nominal MPC misses the 10 mm objective by its 10.17 mm structural offset, which
+   would have removed every MPC point for a reason unrelated to computation.
+6. **Reference dropped.** A "knot-restricted optimum" planned as a second reference for
+   the MPPI offset was removed from the analysis: the receding-horizon loop re-anchors the
+   knots at every update, so that optimum is not a bound on the closed-loop offset.

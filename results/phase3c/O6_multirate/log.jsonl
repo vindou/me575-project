@@ -1,0 +1,3 @@
+{"time_utc": "2026-12-05T03:22:40+00:00", "event": "start", "name": "O6_multirate", "reduced": false, "conditions": 3, "duplicate_conditions_dropped": 0, "requests": 5, "runs": 15}
+{"time_utc": "2026-12-05T03:22:51+00:00", "event": "progress", "done": 15, "to_simulate": 15, "elapsed_s": 10.6}
+{"time_utc": "2026-12-05T03:22:51+00:00", "event": "end", "conditions": 3, "duplicate_conditions_dropped": 0, "requests": 5, "runs": 15, "simulated_now": 15, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 10.98, "worker_s": 53.56}

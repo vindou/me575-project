@@ -1,0 +1,478 @@
+{
+ "nominal": {
+  "mpc": [
+   {
+    "varied": {
+     "iterations": 1
+    },
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 50,
+     "q_position": 1.0,
+     "horizon_s": 20.0,
+     "iterations": 1,
+     "squash_margin": 0.0,
+     "q_velocity": 0.006658216616242961,
+     "r_control": 0.0010288723697696284,
+     "q_terminal_position": 0.7768000412369794,
+     "q_terminal_velocity": 4.360183109981102
+    },
+    "design": {
+     "solver": "optax.lbfgs over an exact zero-order-hold rollout of the nominal model",
+     "parameterization": "d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1), u = F_max d",
+     "prediction_model": "nominal mass and F_max, no external force",
+     "update_interval_s": 0.5,
+     "horizon_s": 20.0,
+     "horizon_steps": 40,
+     "iterations": 1,
+     "first_iterations": 50,
+     "squash_margin": 0.0,
+     "z_limit": 3.0,
+     "initial_duty": 0.5,
+     "gradient_tolerance": 0.0,
+     "q_position": 1.0,
+     "q_velocity": 0.006658216616242961,
+     "r_control": 0.0010288723697696284,
+     "r_control_rate": 0.0,
+     "q_terminal_position": 0.7768000412369794,
+     "q_terminal_velocity": 4.360183109981102,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05
+    }
+   },
+   {
+    "varied": {
+     "iterations": 5
+    },
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 50,
+     "q_position": 1.0,
+     "horizon_s": 20.0,
+     "iterations": 5,
+     "squash_margin": 0.0,
+     "q_velocity": 0.006658216616242961,
+     "r_control": 0.0010288723697696284,
+     "q_terminal_position": 0.7768000412369794,
+     "q_terminal_velocity": 4.360183109981102
+    },
+    "design": {
+     "solver": "optax.lbfgs over an exact zero-order-hold rollout of the nominal model",
+     "parameterization": "d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1), u = F_max d",
+     "prediction_model": "nominal mass and F_max, no external force",
+     "update_interval_s": 0.5,
+     "horizon_s": 20.0,
+     "horizon_steps": 40,
+     "iterations": 5,
+     "first_iterations": 50,
+     "squash_margin": 0.0,
+     "z_limit": 3.0,
+     "initial_duty": 0.5,
+     "gradient_tolerance": 0.0,
+     "q_position": 1.0,
+     "q_velocity": 0.006658216616242961,
+     "r_control": 0.0010288723697696284,
+     "r_control_rate": 0.0,
+     "q_terminal_position": 0.7768000412369794,
+     "q_terminal_velocity": 4.360183109981102,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05
+    }
+   },
+   {
+    "varied": {
+     "iterations": 10
+    },
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 50,
+     "q_position": 1.0,
+     "horizon_s": 20.0,
+     "iterations": 10,
+     "squash_margin": 0.0,
+     "q_velocity": 0.006658216616242961,
+     "r_control": 0.0010288723697696284,
+     "q_terminal_position": 0.7768000412369794,
+     "q_terminal_velocity": 4.360183109981102
+    },
+    "design": {
+     "solver": "optax.lbfgs over an exact zero-order-hold rollout of the nominal model",
+     "parameterization": "d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1), u = F_max d",
+     "prediction_model": "nominal mass and F_max, no external force",
+     "update_interval_s": 0.5,
+     "horizon_s": 20.0,
+     "horizon_steps": 40,
+     "iterations": 10,
+     "first_iterations": 50,
+     "squash_margin": 0.0,
+     "z_limit": 3.0,
+     "initial_duty": 0.5,
+     "gradient_tolerance": 0.0,
+     "q_position": 1.0,
+     "q_velocity": 0.006658216616242961,
+     "r_control": 0.0010288723697696284,
+     "r_control_rate": 0.0,
+     "q_terminal_position": 0.7768000412369794,
+     "q_terminal_velocity": 4.360183109981102,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05
+    }
+   },
+   {
+    "varied": {
+     "iterations": 20
+    },
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 50,
+     "q_position": 1.0,
+     "horizon_s": 20.0,
+     "iterations": 20,
+     "squash_margin": 0.0,
+     "q_velocity": 0.006658216616242961,
+     "r_control": 0.0010288723697696284,
+     "q_terminal_position": 0.7768000412369794,
+     "q_terminal_velocity": 4.360183109981102
+    },
+    "design": {
+     "solver": "optax.lbfgs over an exact zero-order-hold rollout of the nominal model",
+     "parameterization": "d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1), u = F_max d",
+     "prediction_model": "nominal mass and F_max, no external force",
+     "update_interval_s": 0.5,
+     "horizon_s": 20.0,
+     "horizon_steps": 40,
+     "iterations": 20,
+     "first_iterations": 50,
+     "squash_margin": 0.0,
+     "z_limit": 3.0,
+     "initial_duty": 0.5,
+     "gradient_tolerance": 0.0,
+     "q_position": 1.0,
+     "q_velocity": 0.006658216616242961,
+     "r_control": 0.0010288723697696284,
+     "r_control_rate": 0.0,
+     "q_terminal_position": 0.7768000412369794,
+     "q_terminal_velocity": 4.360183109981102,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05
+    }
+   },
+   {
+    "varied": {
+     "iterations": 50
+    },
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 50,
+     "q_position": 1.0,
+     "horizon_s": 20.0,
+     "iterations": 50,
+     "squash_margin": 0.0,
+     "q_velocity": 0.006658216616242961,
+     "r_control": 0.0010288723697696284,
+     "q_terminal_position": 0.7768000412369794,
+     "q_terminal_velocity": 4.360183109981102
+    },
+    "design": {
+     "solver": "optax.lbfgs over an exact zero-order-hold rollout of the nominal model",
+     "parameterization": "d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1), u = F_max d",
+     "prediction_model": "nominal mass and F_max, no external force",
+     "update_interval_s": 0.5,
+     "horizon_s": 20.0,
+     "horizon_steps": 40,
+     "iterations": 50,
+     "first_iterations": 50,
+     "squash_margin": 0.0,
+     "z_limit": 3.0,
+     "initial_duty": 0.5,
+     "gradient_tolerance": 0.0,
+     "q_position": 1.0,
+     "q_velocity": 0.006658216616242961,
+     "r_control": 0.0010288723697696284,
+     "r_control_rate": 0.0,
+     "q_terminal_position": 0.7768000412369794,
+     "q_terminal_velocity": 4.360183109981102,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05
+    }
+   },
+   {
+    "varied": {
+     "iterations": 100
+    },
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 50,
+     "q_position": 1.0,
+     "horizon_s": 20.0,
+     "iterations": 100,
+     "squash_margin": 0.0,
+     "q_velocity": 0.006658216616242961,
+     "r_control": 0.0010288723697696284,
+     "q_terminal_position": 0.7768000412369794,
+     "q_terminal_velocity": 4.360183109981102
+    },
+    "design": {
+     "solver": "optax.lbfgs over an exact zero-order-hold rollout of the nominal model",
+     "parameterization": "d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1), u = F_max d",
+     "prediction_model": "nominal mass and F_max, no external force",
+     "update_interval_s": 0.5,
+     "horizon_s": 20.0,
+     "horizon_steps": 40,
+     "iterations": 100,
+     "first_iterations": 50,
+     "squash_margin": 0.0,
+     "z_limit": 3.0,
+     "initial_duty": 0.5,
+     "gradient_tolerance": 0.0,
+     "q_position": 1.0,
+     "q_velocity": 0.006658216616242961,
+     "r_control": 0.0010288723697696284,
+     "r_control_rate": 0.0,
+     "q_terminal_position": 0.7768000412369794,
+     "q_terminal_velocity": 4.360183109981102,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05
+    }
+   }
+  ]
+ },
+ "ensemble": {
+  "mpc": [
+   {
+    "varied": {
+     "iterations": 1
+    },
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 50,
+     "q_position": 1.0,
+     "horizon_s": 40.0,
+     "iterations": 1,
+     "squash_margin": 0.02,
+     "q_velocity": 0.02428698264095503,
+     "r_control": 0.0001212382712954598,
+     "q_terminal_position": 16.93023779395399,
+     "q_terminal_velocity": 0.09403516847794388
+    },
+    "design": {
+     "solver": "optax.lbfgs over an exact zero-order-hold rollout of the nominal model",
+     "parameterization": "d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1), u = F_max d",
+     "prediction_model": "nominal mass and F_max, no external force",
+     "update_interval_s": 0.5,
+     "horizon_s": 40.0,
+     "horizon_steps": 80,
+     "iterations": 1,
+     "first_iterations": 50,
+     "squash_margin": 0.02,
+     "z_limit": 1.9265945600349186,
+     "initial_duty": 0.5,
+     "gradient_tolerance": 0.0,
+     "q_position": 1.0,
+     "q_velocity": 0.02428698264095503,
+     "r_control": 0.0001212382712954598,
+     "r_control_rate": 0.0,
+     "q_terminal_position": 16.93023779395399,
+     "q_terminal_velocity": 0.09403516847794388,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05
+    }
+   },
+   {
+    "varied": {
+     "iterations": 5
+    },
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 50,
+     "q_position": 1.0,
+     "horizon_s": 40.0,
+     "iterations": 5,
+     "squash_margin": 0.02,
+     "q_velocity": 0.02428698264095503,
+     "r_control": 0.0001212382712954598,
+     "q_terminal_position": 16.93023779395399,
+     "q_terminal_velocity": 0.09403516847794388
+    },
+    "design": {
+     "solver": "optax.lbfgs over an exact zero-order-hold rollout of the nominal model",
+     "parameterization": "d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1), u = F_max d",
+     "prediction_model": "nominal mass and F_max, no external force",
+     "update_interval_s": 0.5,
+     "horizon_s": 40.0,
+     "horizon_steps": 80,
+     "iterations": 5,
+     "first_iterations": 50,
+     "squash_margin": 0.02,
+     "z_limit": 1.9265945600349186,
+     "initial_duty": 0.5,
+     "gradient_tolerance": 0.0,
+     "q_position": 1.0,
+     "q_velocity": 0.02428698264095503,
+     "r_control": 0.0001212382712954598,
+     "r_control_rate": 0.0,
+     "q_terminal_position": 16.93023779395399,
+     "q_terminal_velocity": 0.09403516847794388,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05
+    }
+   },
+   {
+    "varied": {
+     "iterations": 10
+    },
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 50,
+     "q_position": 1.0,
+     "horizon_s": 40.0,
+     "iterations": 10,
+     "squash_margin": 0.02,
+     "q_velocity": 0.02428698264095503,
+     "r_control": 0.0001212382712954598,
+     "q_terminal_position": 16.93023779395399,
+     "q_terminal_velocity": 0.09403516847794388
+    },
+    "design": {
+     "solver": "optax.lbfgs over an exact zero-order-hold rollout of the nominal model",
+     "parameterization": "d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1), u = F_max d",
+     "prediction_model": "nominal mass and F_max, no external force",
+     "update_interval_s": 0.5,
+     "horizon_s": 40.0,
+     "horizon_steps": 80,
+     "iterations": 10,
+     "first_iterations": 50,
+     "squash_margin": 0.02,
+     "z_limit": 1.9265945600349186,
+     "initial_duty": 0.5,
+     "gradient_tolerance": 0.0,
+     "q_position": 1.0,
+     "q_velocity": 0.02428698264095503,
+     "r_control": 0.0001212382712954598,
+     "r_control_rate": 0.0,
+     "q_terminal_position": 16.93023779395399,
+     "q_terminal_velocity": 0.09403516847794388,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05
+    }
+   },
+   {
+    "varied": {
+     "iterations": 20
+    },
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 50,
+     "q_position": 1.0,
+     "horizon_s": 40.0,
+     "iterations": 20,
+     "squash_margin": 0.02,
+     "q_velocity": 0.02428698264095503,
+     "r_control": 0.0001212382712954598,
+     "q_terminal_position": 16.93023779395399,
+     "q_terminal_velocity": 0.09403516847794388
+    },
+    "design": {
+     "solver": "optax.lbfgs over an exact zero-order-hold rollout of the nominal model",
+     "parameterization": "d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1), u = F_max d",
+     "prediction_model": "nominal mass and F_max, no external force",
+     "update_interval_s": 0.5,
+     "horizon_s": 40.0,
+     "horizon_steps": 80,
+     "iterations": 20,
+     "first_iterations": 50,
+     "squash_margin": 0.02,
+     "z_limit": 1.9265945600349186,
+     "initial_duty": 0.5,
+     "gradient_tolerance": 0.0,
+     "q_position": 1.0,
+     "q_velocity": 0.02428698264095503,
+     "r_control": 0.0001212382712954598,
+     "r_control_rate": 0.0,
+     "q_terminal_position": 16.93023779395399,
+     "q_terminal_velocity": 0.09403516847794388,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05
+    }
+   },
+   {
+    "varied": {
+     "iterations": 50
+    },
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 50,
+     "q_position": 1.0,
+     "horizon_s": 40.0,
+     "iterations": 50,
+     "squash_margin": 0.02,
+     "q_velocity": 0.02428698264095503,
+     "r_control": 0.0001212382712954598,
+     "q_terminal_position": 16.93023779395399,
+     "q_terminal_velocity": 0.09403516847794388
+    },
+    "design": {
+     "solver": "optax.lbfgs over an exact zero-order-hold rollout of the nominal model",
+     "parameterization": "d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1), u = F_max d",
+     "prediction_model": "nominal mass and F_max, no external force",
+     "update_interval_s": 0.5,
+     "horizon_s": 40.0,
+     "horizon_steps": 80,
+     "iterations": 50,
+     "first_iterations": 50,
+     "squash_margin": 0.02,
+     "z_limit": 1.9265945600349186,
+     "initial_duty": 0.5,
+     "gradient_tolerance": 0.0,
+     "q_position": 1.0,
+     "q_velocity": 0.02428698264095503,
+     "r_control": 0.0001212382712954598,
+     "r_control_rate": 0.0,
+     "q_terminal_position": 16.93023779395399,
+     "q_terminal_velocity": 0.09403516847794388,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05
+    }
+   },
+   {
+    "varied": {
+     "iterations": 100
+    },
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 50,
+     "q_position": 1.0,
+     "horizon_s": 40.0,
+     "iterations": 100,
+     "squash_margin": 0.02,
+     "q_velocity": 0.02428698264095503,
+     "r_control": 0.0001212382712954598,
+     "q_terminal_position": 16.93023779395399,
+     "q_terminal_velocity": 0.09403516847794388
+    },
+    "design": {
+     "solver": "optax.lbfgs over an exact zero-order-hold rollout of the nominal model",
+     "parameterization": "d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1), u = F_max d",
+     "prediction_model": "nominal mass and F_max, no external force",
+     "update_interval_s": 0.5,
+     "horizon_s": 40.0,
+     "horizon_steps": 80,
+     "iterations": 100,
+     "first_iterations": 50,
+     "squash_margin": 0.02,
+     "z_limit": 1.9265945600349186,
+     "initial_duty": 0.5,
+     "gradient_tolerance": 0.0,
+     "q_position": 1.0,
+     "q_velocity": 0.02428698264095503,
+     "r_control": 0.0001212382712954598,
+     "r_control_rate": 0.0,
+     "q_terminal_position": 16.93023779395399,
+     "q_terminal_velocity": 0.09403516847794388,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05
+    }
+   }
+  ]
+ }
+}

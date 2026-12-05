@@ -1,0 +1,194 @@
+{
+ "multirate": {
+  "pid": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 0.05,
+     "anti_windup": true,
+     "Kp": 1.227827366300495,
+     "Ki": 0.0005718698545644131,
+     "Kd": 27.274622007259172
+    },
+    "design": {
+     "law": "u = Kp e + Ki I + Kd e_dot; I += Tc e (conditional integration)",
+     "mode": "manual",
+     "Kp_N_per_m": 1.227827366300495,
+     "Ki_N_per_m_s": 0.0005718698545644131,
+     "Kd_N_s_per_m": 27.274622007259172,
+     "pole_rad_s": null,
+     "anti_windup": true,
+     "update_interval_s": 0.05,
+     "characteristic_polynomial": [
+      11.0,
+      27.274622007259172,
+      1.227827366300495,
+      0.0005718698545644131
+     ],
+     "routh_hurwitz_stable": true
+    }
+   }
+  ],
+  "lqr": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 0.05,
+     "bryson": {
+      "force_N": 0.1,
+      "position_m": 0.015658609759404044,
+      "velocity_m_s": 0.0007045690319098243
+     }
+    },
+    "design": {
+     "law": "u_cmd = -K (y - x_ref); the plant applies clip(u_cmd, 0, F_max)",
+     "update_interval_s": 0.05,
+     "Q": [
+      [
+       4078.4354992668664,
+       0.0
+      ],
+      [
+       0.0,
+       2014433.3313151845
+      ]
+     ],
+     "R": 99.99999999999999,
+     "bryson": {
+      "force_N": 0.1,
+      "position_m": 0.015658609759404044,
+      "velocity_m_s": 0.0007045690319098243
+     },
+     "Ad": [
+      [
+       1.0,
+       0.05
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "Bd": [
+      0.00011363636363636366,
+      0.004545454545454546
+     ],
+     "P": [
+      [
+       1821484.7697129322,
+       147626.4268986076
+      ],
+      [
+       147626.4268986076,
+       4300124.519912284
+      ]
+     ],
+     "K": [
+      4.645057661057469,
+      103.72729672384685
+     ],
+     "K_position_N_per_m": 4.645057661057469,
+     "K_velocity_N_s_per_m": 103.72729672384685,
+     "closed_loop_eigenvalues": [
+      [
+       0.9977527326988027,
+       0.0
+      ],
+      [
+       0.5302317074585915,
+       0.0
+      ]
+     ],
+     "spectral_radius": 0.9977527326988027,
+     "riccati_residual": 2.707254668739442e-15,
+     "controllability_rank": 2,
+     "steady_state_offset_m_per_N": 0.21528258053363872
+    }
+   }
+  ],
+  "mpc": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 1.0,
+     "first_iterations": 50,
+     "q_position": 1.0,
+     "horizon_s": 20.0,
+     "iterations": 50,
+     "squash_margin": 0.1,
+     "q_velocity": 0.002278022523012714,
+     "r_control": 0.000675698462385999,
+     "q_terminal_position": 0.15816740593765802,
+     "q_terminal_velocity": 3.9383999342993414
+    },
+    "design": {
+     "solver": "optax.lbfgs over an exact zero-order-hold rollout of the nominal model",
+     "parameterization": "d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1), u = F_max d",
+     "prediction_model": "nominal mass and F_max, no external force",
+     "update_interval_s": 1.0,
+     "horizon_s": 20.0,
+     "horizon_steps": 20,
+     "iterations": 50,
+     "first_iterations": 50,
+     "squash_margin": 0.1,
+     "z_limit": 1.1749686836712017,
+     "initial_duty": 0.5,
+     "gradient_tolerance": 0.0,
+     "q_position": 1.0,
+     "q_velocity": 0.002278022523012714,
+     "r_control": 0.000675698462385999,
+     "r_control_rate": 0.0,
+     "q_terminal_position": 0.15816740593765802,
+     "q_terminal_velocity": 3.9383999342993414,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05
+    }
+   }
+  ],
+  "mppi": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 40,
+     "q_position": 1.0,
+     "horizon_s": 30.0,
+     "samples": 512,
+     "iterations": 8,
+     "noise_knots": 4,
+     "noise_sigma": 0.1089159004739478,
+     "final_sigma_fraction": 0.07112584923421919,
+     "temperature": 0.005071601999187905,
+     "q_velocity": 0.003657742029919758,
+     "r_control": 0.0002962343414585895,
+     "q_terminal_position": 3.608380519431252,
+     "q_terminal_velocity": 0.2087260071424089
+    },
+    "design": {
+     "solver": "annealed MPPI, median-normalized temperature, clipped samples",
+     "prediction_model": "nominal mass and F_max, no external force",
+     "update_interval_s": 0.5,
+     "horizon_s": 30.0,
+     "horizon_steps": 60,
+     "samples": 512,
+     "noise_knots": 4,
+     "iterations": 8,
+     "first_iterations": 40,
+     "noise_sigma": 0.1089159004739478,
+     "final_sigma_fraction": 0.07112584923421919,
+     "temperature": 0.005071601999187905,
+     "initial_duty": 0.0,
+     "seed": 0,
+     "q_position": 1.0,
+     "q_velocity": 0.003657742029919758,
+     "r_control": 0.0002962343414585895,
+     "r_control_rate": 0.0,
+     "q_terminal_position": 3.608380519431252,
+     "q_terminal_velocity": 0.2087260071424089,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05
+    }
+   }
+  ]
+ }
+}

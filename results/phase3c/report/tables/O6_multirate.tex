@@ -1,0 +1,19 @@
+% Multirate designs (PID, LQR 20 Hz; MPC 1 Hz; MPPI 2 Hz).
+\begin{tabular}{llllllllllllllll}
+\hline
+Controller & Scenario & Runs & Invalid & Left bounds & Not settled & Settled, obj. not met & Obj. met & $J$ defined (units) & $J$ & Overshoot (\%) & Settling (s) & SS mean error (mm) & Thrust variation (N/s) & Iterations & ESS \\
+\hline
+pid & nominal & 1 & 0 & 0 & 0 & 0 & 1 & 1 & 0.880 & 0.00 & 47.1 & 1.12 & 1.54e-11 & -- & -- \\
+pid & weak\_force & 1 & 0 & 0 & 0 & 1 & 0 & 1 & 20.032 & 86.84 & 201.5 & 2.68 & 2.00e-08 & -- & -- \\
+pid & low\_mass & 1 & 0 & 0 & 0 & 0 & 1 & 1 & 1.633 & 0.14 & 86.7 & -1.25 & 6.44e-11 & -- & -- \\
+lqr & nominal & 1 & 0 & 0 & 0 & 0 & 1 & 1 & 0.985 & 0.00 & 47.1 & 2.15 & 6.93e-12 & -- & -- \\
+lqr & weak\_force & 1 & 0 & 0 & 0 & 1 & 0 & 1 & 20.435 & 89.36 & 206.0 & 1.08 & 2.27e-08 & -- & -- \\
+lqr & low\_mass & 1 & 0 & 0 & 0 & 0 & 1 & 1 & 1.758 & 0.00 & 91.0 & 2.15 & 6.63e-11 & -- & -- \\
+mpc & nominal & 1 & 0 & 0 & 0 & 1 & 0 & 1 & 3.415 & 2.27 & 58.2 & 19.54 & 1.43e-11 & 46.3 & -- \\
+mpc & weak\_force & 1 & 0 & 0 & 0 & 1 & 0 & 1 & 24.679 & 105.95 & 168.5 & 9.77 & 1.16e-09 & 42.2 & -- \\
+mpc & low\_mass & 1 & 0 & 0 & 0 & 1 & 0 & 1 & 4.445 & 0.00 & 164.0 & 19.54 & 3.72e-11 & 48.6 & -- \\
+mppi & nominal & 2 & 0 & 0 & 0 & 2 & 0 & 1 & 2.636 & 0.00 & 47.2 & 16.84 & 6.00e-04 & -- & 14.3 \\
+mppi & weak\_force & 2 & 0 & 0 & 0 & 2 & 0 & 1 & 21.243 & 90.83 & 159.9 & 8.30 & 6.15e-04 & -- & 19.9 \\
+mppi & low\_mass & 2 & 0 & 0 & 0 & 2 & 0 & 1 & 3.823 & 0.00 & 124.8 & 16.84 & 6.93e-04 & -- & 12.9 \\
+\hline
+\end{tabular}

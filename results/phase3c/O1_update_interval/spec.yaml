@@ -1,0 +1,92 @@
+name: O1_update_interval
+description: 'Experiment O, frequency-adjusted implementation: PID, LQR and MPC at
+  seven update intervals. Nothing is searched again; the PID integral uses the new
+  interval, the LQR gain is synthesized from the same weights for the new zero-order-hold
+  model, and the MPC horizon (fixed in seconds) spans another number of steps. Three
+  noise-free scenarios: nominal, opposing force -5 mN, true mass 0.6 of nominal.
+
+  '
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+controllers:
+- pid
+- lqr
+- mpc
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  update_interval:
+    path:
+    - controller.*.update_interval_s
+    values:
+    - 0.05
+    - 0.1
+    - 0.2
+    - 0.5
+    - 1.0
+    - 2.0
+    - 4.0
+    baseline: 0.5
+    label: Update interval
+    unit: s
+  scenario:
+    baseline: nominal
+    label: Scenario
+    levels:
+    - label: nominal
+      set: {}
+    - label: weak_force
+      set:
+        disturbance.components.0.force_N: -0.005
+    - label: low_mass
+      set:
+        true_plant.mass_kg: 6.6
+design:
+  type: grid
+analysis:
+  windows:
+  - - 300.0
+    - 600.0
+summary:
+  metrics:
+  - overshoot_fraction
+  - settling_time_s
+  - ss_mean_error_m
+  - ss_rms_error_m
+  - ss_rms_velocity_m_s
+  - iae_m_s
+  - peak_forward_speed_m_s
+  - control_energy_N2_s
+  - control_variation_N
+  - w0_mean_error_m
+  - w0_std_error_m
+  - w0_rms_error_m
+  - w0_rms_velocity_m_s
+  - w0_in_band_fraction
+  - w0_thrust_std_N
+  - w0_thrust_variation_N_per_s
+  - w0_sat_lower_fraction
+  - w0_sat_upper_fraction
+  - w0_control_energy_N2_s
+  - w0_thrust_lag1_autocorrelation
+  - w0_thrust_nyquist_fraction
+execution:
+  workers: 12
+  chunk: 1
+  trajectories:
+    keep: all
+    stride: 1
+    replicates: 1
+  batch:
+  - pid
+  - lqr
+output: results/phase3c/O1_update_interval
+reduced_run: false
+replications:
+  n: 1
+  seed: 0
+  vary_by_condition: false
+controller_seeds: {}
+plots: []
