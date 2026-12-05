@@ -3,6 +3,7 @@
 Quantities kept apart:
   synthesis time      building the controller (gain or Riccati solution, checks)   time_synthesis
   first call          one controller update including JIT compilation              benchmark_controller
+  compile time        first call minus the same update repeated (compiled)         benchmark_controller
   cold update         the first update of a run (cold start), already compiled     benchmark_controller
   update latency      each later update, already compiled, along a closed-loop
                       trajectory on the true plant                                 benchmark_controller
@@ -53,14 +54,56 @@ def latency_stats(latencies_s, interval_s):
     return {
         "updates": int(lat.size),
         "median_s": float(np.median(lat)), "mean_s": float(np.mean(lat)),
+        "std_s": float(np.std(lat, ddof=1)) if lat.size > 1 else 0.0,
         "p95_s": float(np.percentile(lat, 95)), "p99_s": float(np.percentile(lat, 99)),
         "max_s": float(np.max(lat)),
+        "utilization_median": float(np.median(lat) / interval_s),
+        "utilization_p95": float(np.percentile(lat, 95) / interval_s),
+        "utilization_p99": float(np.percentile(lat, 99) / interval_s),
+        "utilization_max": float(np.max(lat) / interval_s),
+        "deadline_exceeded_fraction": float(np.mean(lat > interval_s)),
         "achievable_rate_hz": float(1.0 / np.median(lat)),
         "update_interval_s": float(interval_s),
         "deadline_met_fraction": float(np.mean(lat <= interval_s)),
         "worst_case_load": float(np.max(lat) / interval_s),
         "median_load": float(np.median(lat) / interval_s),
     }
+
+
+def utilization(latency_s, interval_s):
+    """U_comp = t_eval / T_c: the share of the update interval spent computing."""
+    return np.asarray(latency_s, dtype=float) / float(interval_s)
+
+
+def phase_labels(trace, events=()):
+    """Label every update of a benchmark trace by what the loop is doing there.
+
+      acceleration  before the largest forward speed (towards the reference)
+      braking       from there until the error and velocity first stay within the
+                    settling band (`position_tolerance_m`, `velocity_tolerance_m_s` of the
+                    trace) for 10 s, or the end
+      regulation    after that
+      recovery      inside an interval of `events` = [(t_start, t_end)] (overrides)
+
+    The labels describe the true state along the benchmark trajectory; they select
+    representative controller states, nothing else."""
+    t, e, v = (np.asarray(trace[k], dtype=float) for k in ("t", "e", "v"))
+    direction = np.sign(e[0]) if e[0] != 0 else 1.0
+    peak = int(np.argmax(direction * v))
+    inside = (np.abs(e) <= trace["position_tolerance_m"]) \
+        & (np.abs(v) <= trace["velocity_tolerance_m_s"])
+    settle = t.size
+    for j in range(peak, t.size):
+        k = np.searchsorted(t, t[j] + 10.0)
+        if k <= t.size and inside[j:k].all() and k > j:
+            settle = j
+            break
+    labels = np.array(["regulation"] * t.size, dtype=object)
+    labels[:peak + 1] = "acceleration"
+    labels[peak + 1:settle] = "braking"
+    for start, end in events:
+        labels[(t >= start) & (t < end)] = "recovery"
+    return labels
 
 
 def benchmark_controller(scenario, controller, n_updates=200):
@@ -101,14 +144,20 @@ def benchmark_controller(scenario, controller, n_updates=200):
     _, first_call_s = _timed(update, params, 0.0, y, cstate)
     _, cold_update_s = _timed(update, params, 0.0, y, cstate)
 
-    latencies = []
+    latencies, trace = [], {"t": [], "e": [], "v": [], "u_cmd": []}
+    x_ref = np.asarray(controller.params["x_ref"], dtype=float)
     for j in range(n_updates):
         y, mstate = measure(j, x, mstate)
         (u_cmd, cstate, _), elapsed = _timed(update, params, j * hold * dt, y, cstate)
         if j > 0:
             latencies.append(elapsed)
+        trace["t"].append(j * hold * dt)
+        trace["e"].append(float(x_ref[0] - x[0]))
+        trace["v"].append(float(x[1] - x_ref[1]))
+        trace["u_cmd"].append(float(u_cmd))
         x = advance(j, x, jnp.asarray(u_cmd, dtype=x.dtype))
     return {"controller": controller.name, "first_call_s": first_call_s,
             "cold_update_s": cold_update_s,
+            "compile_s": max(first_call_s - cold_update_s, 0.0),
             "warm": latency_stats(latencies, controller.interval_s),
-            "latencies_s": latencies}
+            "latencies_s": latencies, "trace": trace}

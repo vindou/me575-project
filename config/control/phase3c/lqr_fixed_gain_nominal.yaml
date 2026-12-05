@@ -1,0 +1,8 @@
+# Phase 3C sensitivity variant, NOT a tuned design: the LQR gain that config/control/matched.yaml
+# gives at its 0.5 s update interval, written out so that it can be executed at other
+# intervals without resynthesis (fixed-gain scheduling diagnostic, Experiment O4).
+# Reproduced by tests/test_phase3c.py from the frozen design.
+controllers:
+  lqr:
+    update_interval_s: 0.5
+    K: [0.9633611154540812, 21.74580425623593]

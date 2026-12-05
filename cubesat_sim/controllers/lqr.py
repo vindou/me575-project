@@ -23,6 +23,12 @@ K_p (p_ref - p) must equal -F_d, so the position stops short by
 
 where K_p = K[0]. The design metadata reports 1 / K_p (m per N) but not the offset
 itself: the controller is not given F_d.
+
+Fixed gain. build(..., K=[K_p, K_v]) skips the synthesis and applies the given gain at
+the given update interval. This is a scheduling diagnostic (Phase 3C): it shows what a
+gain synthesized for one interval does when it is executed at another. The design
+metadata then reports the eigenvalues of Ad - Bd K for the nominal model at the actual
+interval, which may lie outside the unit circle; nothing is rejected.
 """
 import numpy as np
 import jax.numpy as jnp
@@ -112,9 +118,38 @@ def update(spec, params, t, y, state):
     return u, state, {}
 
 
-def build(nominal, reference, *, update_interval_s, Q=None, R=None, bryson=None, seed=0):
+def fixed_gain(nominal, reference, Tc, K):
+    """State feedback with a given gain (no synthesis); see the module docstring."""
+    try:
+        K = np.array(K, dtype=float).reshape(-1)
+    except (TypeError, ValueError):
+        raise ValueError("K must be two numbers [K_position, K_velocity].") from None
+    if K.shape != (2,) or not np.all(np.isfinite(K)):
+        raise ValueError("K must be two finite numbers [K_position, K_velocity].")
+    Ad, Bd = (np.asarray(M) for M in zoh_matrices(float(nominal.mass), float(Tc)))
+    eig = np.linalg.eigvals(Ad - Bd @ K[None, :])
+    design = {
+        "law": "u_cmd = -K (y - x_ref), K given (not synthesized for this interval); "
+               "the plant applies clip(u_cmd, 0, F_max)",
+        "mode": "fixed_gain", "update_interval_s": Tc, "K": K.tolist(),
+        "K_position_N_per_m": float(K[0]), "K_velocity_N_s_per_m": float(K[1]),
+        "Ad": Ad.tolist(), "Bd": Bd[:, 0].tolist(),
+        "closed_loop_eigenvalues": [[float(z.real), float(z.imag)] for z in eig],
+        "spectral_radius": float(np.max(np.abs(eig))),
+        "steady_state_offset_m_per_N": 1.0 / float(K[0]) if K[0] != 0 else None,
+    }
+    params = {"K": jnp.asarray(K), "x_ref": reference.array}
+    return base.Controller("lqr", update, (), params, (), Tc, design)
+
+
+def build(nominal, reference, *, update_interval_s, Q=None, R=None, bryson=None, K=None,
+          seed=0):
     """Build the LQR controller from the nominal model and the reference."""
     Tc = base.check_positive("update_interval_s", update_interval_s)
+    if K is not None:
+        if Q is not None or R is not None or bryson is not None:
+            raise ValueError("Give K (fixed gain), or weights (Q and R, or bryson), not both.")
+        return fixed_gain(nominal, reference, Tc, K)
     Q, R = weights(Q, R, bryson)
     s = synthesize(float(nominal.mass), Tc, Q, R)
     K = s["K"][0]

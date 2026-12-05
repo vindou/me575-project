@@ -86,6 +86,11 @@ UNITS = {
     "time_no_forward_s": "s", "bounded": "bool",
     "ss_std_error_m": "m", "ss_in_band_fraction": "-", "peak_forward_speed_m_s": "m/s",
     "time_at_peak_forward_speed_s": "s", "error_at_peak_forward_speed_m": "m",
+    "opt_iterations_mean": "-", "opt_iterations_max": "-", "opt_iterations_first": "-",
+    "opt_cost_mean": "-", "opt_cost_ss_mean": "-", "opt_cost_decrease_mean": "-",
+    "opt_grad_norm_median": "-", "opt_grad_norm_ss_median": "-",
+    "opt_nonfinite_fraction": "-", "opt_cost_increase_fraction": "-",
+    "opt_ess_mean": "-", "opt_ess_ss_mean": "-", "opt_ess_min": "-",
 }
 
 
@@ -298,6 +303,62 @@ def thrust_sequence_metrics(sequence, band=0.9):
     frequency = np.fft.rfftfreq(F.size)             # cycles per update; Nyquist = 0.5
     out["thrust_nyquist_fraction"] = float(np.sum(spectrum[frequency >= band * 0.5 - 1e-12])
                                            / np.sum(spectrum[1:]))
+    return out
+
+
+def optimizer_metrics(arrays, settings=None):
+    """Summary of the per-update diagnostics of an optimizing controller (MPC, MPPI);
+    an empty dict for a controller without a plan cost. "ss" restricts to the updates in
+    the steady window. All values describe the optimization of the controller's own
+    prediction model, not the closed loop.
+
+      opt_iterations_mean, _max    L-BFGS iterations actually executed per update (MPC)
+      opt_iterations_first         iterations of the first (cold-started) update (MPC)
+      opt_cost_mean, opt_cost_ss_mean   plan cost after the update
+      opt_cost_decrease_mean       mean of (cost_initial - cost) / cost_initial over the
+                                   updates with cost_initial > 0: what one update gains
+                                   over its warm start
+      opt_grad_norm_median, _ss_median  max |dJ/dz| at the last gradient evaluation (MPC)
+      opt_nonfinite_fraction       updates that fell back to the warm-start plan (MPC
+                                   status 1)
+      opt_cost_increase_fraction   updates whose final cost is above the warm-start cost
+      opt_ess_mean, _ss_mean, _min effective sample size 1 / sum w^2 of the last sampling
+                                   round (MPPI)"""
+    if "diag/cost" not in arrays:
+        return {}
+    s = metric_settings(settings)
+    t = np.asarray(arrays["t_update"], dtype=float)
+    T = float(np.asarray(arrays["t"], dtype=float)[-1])
+    ss = t >= T - s["steady_window_s"] - 1e-9
+    cost = np.asarray(arrays["diag/cost"], dtype=float)
+    start = np.asarray(arrays["diag/cost_initial"], dtype=float)
+
+    def mean(v, mask=None):
+        v = np.asarray(v, dtype=float) if mask is None else np.asarray(v, dtype=float)[mask]
+        v = v[np.isfinite(v)]
+        return float(np.mean(v)) if v.size else math.nan
+
+    def median(v, mask=None):
+        v = np.asarray(v, dtype=float) if mask is None else np.asarray(v, dtype=float)[mask]
+        v = v[np.isfinite(v)]
+        return float(np.median(v)) if v.size else math.nan
+
+    gain = np.where(start > 0, (start - cost) / np.where(start > 0, start, 1.0), np.nan)
+    out = {"opt_cost_mean": mean(cost), "opt_cost_ss_mean": mean(cost, ss),
+           "opt_cost_decrease_mean": mean(gain),
+           "opt_cost_increase_fraction": float(np.mean(cost > start))}
+    if "diag/iterations" in arrays:
+        used = np.asarray(arrays["diag/iterations"], dtype=float)
+        status = np.asarray(arrays["diag/status"])
+        grad = np.asarray(arrays["diag/grad_norm"], dtype=float)
+        out.update(opt_iterations_mean=mean(used), opt_iterations_max=float(np.max(used)),
+                   opt_iterations_first=float(used[0]),
+                   opt_grad_norm_median=median(grad), opt_grad_norm_ss_median=median(grad, ss),
+                   opt_nonfinite_fraction=float(np.mean(status == 1)))
+    if "diag/ess" in arrays:
+        ess = np.asarray(arrays["diag/ess"], dtype=float)
+        out.update(opt_ess_mean=mean(ess), opt_ess_ss_mean=mean(ess, ss),
+                   opt_ess_min=float(np.nanmin(ess)))
     return out
 
 

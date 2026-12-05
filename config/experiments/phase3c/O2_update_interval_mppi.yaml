@@ -1,0 +1,43 @@
+# Phase 3C. Methodology: docs/phase3c_methodology.md.
+name: O2_update_interval_mppi
+description: >
+  Experiment O for MPPI: update intervals 0.05 to 2 s. 4 s is not supported by the frozen
+  designs: the nominal horizon (30 s) is not a whole number of 4 s steps and the ensemble
+  horizon (20 s) has 5 steps, fewer than its 8 noise knots. Neither the horizon nor the
+  knot count is changed to make it run. Horizons are fixed in seconds; samples,
+  iterations, noise shape and temperature are unchanged.
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+controllers: [mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  update_interval:
+    path: controller.*.update_interval_s
+    values: [0.05, 0.1, 0.2, 0.5, 1.0, 2.0]
+    baseline: 0.5
+    label: Update interval
+    unit: s
+  scenario:
+    baseline: nominal
+    label: Scenario
+    levels:
+      - {label: nominal, set: {}}
+      - {label: weak_force, set: {disturbance.components.0.force_N: -0.005}}
+      - {label: low_mass, set: {true_plant.mass_kg: 6.6}}
+design: {type: grid}
+controller_seeds: {mppi: [0, 1]}
+analysis:
+  windows: [[300.0, 600.0]]
+summary:
+  metrics: [overshoot_fraction, settling_time_s, ss_mean_error_m, ss_rms_error_m,
+            ss_rms_velocity_m_s, iae_m_s, peak_forward_speed_m_s, control_energy_N2_s,
+            control_variation_N,
+            w0_mean_error_m, w0_std_error_m, w0_rms_error_m, w0_rms_velocity_m_s,
+            w0_in_band_fraction, w0_thrust_std_N, w0_thrust_variation_N_per_s,
+            w0_sat_lower_fraction, w0_sat_upper_fraction, w0_control_energy_N2_s,
+            w0_thrust_lag1_autocorrelation, w0_thrust_nyquist_fraction]
+execution: {workers: 12, chunk: 1, trajectories: {keep: all, stride: 2}}
+output: results/phase3c/O2_update_interval_mppi

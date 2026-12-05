@@ -1,0 +1,40 @@
+# Phase 3C. Methodology: docs/phase3c_methodology.md.
+name: O3_stability_map
+description: >
+  Sampled-data stability map: PID (gains unchanged, integral update with the actual
+  interval) and frequency-adjusted LQR on a grid of update interval and true mass, to
+  compare the predicted crossing of -1 by the fast eigenvalue with the simulated thrust
+  sequence (lag-one autocorrelation, power near the Nyquist frequency, thrust variation
+  over 300 to 600 s).
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+controllers: [pid, lqr]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  update_interval:
+    path: controller.*.update_interval_s
+    values: [0.2, 0.5, 0.8, 1.0, 1.2, 1.5, 2.0, 4.0]
+    baseline: 0.5
+    label: Update interval
+    unit: s
+  mass:
+    path: true_plant.mass_kg
+    relative: [0.5, 0.6, 0.8, 1.0, 1.5]
+    label: True mass / nominal mass
+    unit: "-"
+design: {type: grid}
+analysis:
+  windows: [[300.0, 600.0]]
+summary:
+  metrics: [overshoot_fraction, settling_time_s, ss_mean_error_m, ss_rms_error_m,
+            ss_rms_velocity_m_s, iae_m_s, peak_forward_speed_m_s, control_energy_N2_s,
+            control_variation_N,
+            w0_mean_error_m, w0_std_error_m, w0_rms_error_m, w0_rms_velocity_m_s,
+            w0_in_band_fraction, w0_thrust_std_N, w0_thrust_variation_N_per_s,
+            w0_sat_lower_fraction, w0_sat_upper_fraction, w0_control_energy_N2_s,
+            w0_thrust_lag1_autocorrelation, w0_thrust_nyquist_fraction]
+execution: {workers: 12, chunk: 4, trajectories: {keep: all, stride: 2}}
+output: results/phase3c/O3_stability_map

@@ -300,3 +300,104 @@ def minimum_overshoot(distance, initial_velocity, mass, F_d):
     """Overshoot no controller can avoid when the mass starts `distance` short of the
     reference with a forward velocity: max(0, m v0^2 / (2 |F_d|) - distance)."""
     return max(0.0, stopping_distance(initial_velocity, mass, F_d) - distance)
+
+
+# --- Phase 3C: update interval, sampled-data stability, optimization quality ---------------
+
+def fast_eigenvalue_approx(Kv, T, mass, effectiveness=1.0):
+    """First-order estimate of the fast eigenvalue of a sampled position loop with
+    velocity gain K_v held over T: lambda ~ 1 - eta K_v T / m."""
+    return 1.0 - effectiveness * Kv * T / mass
+
+
+def fast_eigenvalue(A):
+    """The most negative real part among the eigenvalues of a discrete loop matrix."""
+    return float(np.min(np.real(np.linalg.eigvals(A))))
+
+
+def pd_stability_limits(mass, Kp, Kv, effectiveness=1.0):
+    """Exact Schur-stability limits of the sampled loop u = K_p e - K_v v on a point mass
+    with a zero-order hold (no integral state). With a = eta K_p / m and c = eta K_v / m
+    the characteristic polynomial of z = (e, v) is
+
+        lambda^2 - (2 - c T - a T^2 / 2) lambda + (1 - c T + a T^2 / 2),
+
+    and the Jury conditions give  p(1) = a T^2 > 0,  p(-1) = 4 - 2 c T > 0  and
+    det < 1, i.e.  T < 2 m / (eta K_v)  (an eigenvalue leaves through -1: alternation) and
+    T < 2 K_v / K_p  (a complex pair leaves the unit circle). Returns the two limits."""
+    return {"flip_interval_s": 2.0 * mass / (effectiveness * Kv),
+            "oscillatory_interval_s": 2.0 * Kv / Kp}
+
+
+def flip_interval(loop, T_low, T_high):
+    """Smallest update interval in [T_low, T_high] at which the discrete loop A = loop(T)
+    has a real eigenvalue at -1. None if the most negative eigenvalue stays above -1 at
+    T_high. Assumes it is above -1 at T_low and crosses once."""
+    def fast(T):
+        return fast_eigenvalue(loop(T))
+    if fast(T_high) > -1.0:
+        return None
+    a, b = T_low, T_high
+    for _ in range(60):
+        mid = 0.5 * (a + b)
+        a, b = (a, mid) if fast(mid) < -1.0 else (mid, b)
+    return b
+
+
+def lqr_gain(mass, T, Q, R):
+    """(K_p, K_v) of the discrete LQR synthesized for the zero-order-hold model at T."""
+    from .controllers import lqr
+    K = lqr.synthesize(mass, T, np.asarray(Q, dtype=float), float(R))["K"][0]
+    return float(K[0]), float(K[1])
+
+
+def receding_horizon_offset(controller, F_d, tolerance=1e-7):
+    """Static error at which the exact optimum of a receding-horizon controller's own
+    problem commands the thrust that balances a constant force F_d < 0.
+
+    The controller (MPC or MPPI design: same prediction model and cost) is at rest at
+    error e with the holding duty as its previous command; the first move of the exact
+    box-constrained optimum (mpc.reference_solution) is u_0(e). The equilibrium is the e
+    with u_0(e) = -F_d, found by bisection. This is the offset a perfectly optimized
+    controller with this cost and horizon would hold: the structural part of the offset.
+    Returns NaN if no error in [0, 1 m] balances the force."""
+    from .controllers import mpc
+    F_max = float(controller.params["F_max"])
+    p_ref = float(controller.params["x_ref"][0])
+    hold = -F_d / F_max
+
+    def first(e):
+        plan, _ = mpc.reference_solution(controller, [p_ref - e, 0.0], d_prev=hold)
+        return float(plan[0]) - hold
+
+    lo, hi = 0.0, 1.0
+    if first(lo) > 0.0 or first(hi) < 0.0:
+        return math.nan
+    while hi - lo > tolerance:
+        mid = 0.5 * (lo + hi)
+        lo, hi = (lo, mid) if first(mid) > 0.0 else (mid, hi)
+    return 0.5 * (lo + hi)
+
+
+def scaling_exponent(x, y):
+    """Least-squares slope of log y against log x: the exponent b of y ~ x^b."""
+    x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+    keep = (x > 0) & (y > 0) & np.isfinite(x) & np.isfinite(y)
+    if keep.sum() < 2:
+        return math.nan
+    return float(np.polyfit(np.log(x[keep]), np.log(y[keep]), 1)[0])
+
+
+def nondominated(points):
+    """Indices of the points (cost, loss) that no other point beats in both coordinates
+    (lower is better; a point with a non-finite coordinate is never returned)."""
+    pts = np.asarray(points, dtype=float)
+    keep = []
+    for i, (c, l) in enumerate(pts):
+        if not (np.isfinite(c) and np.isfinite(l)):
+            continue
+        beaten = np.any((pts[:, 0] <= c) & (pts[:, 1] <= l)
+                        & ((pts[:, 0] < c) | (pts[:, 1] < l)))
+        if not beaten:
+            keep.append(i)
+    return keep

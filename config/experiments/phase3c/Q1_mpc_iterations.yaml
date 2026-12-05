@@ -1,0 +1,45 @@
+# Phase 3C. Methodology: docs/phase3c_methodology.md.
+name: Q1_mpc_iterations
+description: >
+  Experiment Q: L-BFGS iteration budget of a warm-started MPC update, 1 to 100 (tuned: 50
+  in both families); the budget of the first update stays 50. Same scenarios as P1.
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 900.0
+  disturbance.components:
+    - {type: constant, force_N: -0.01}
+    - {type: pulse, force_N: 0.0, t_start_s: 500.0, duration_s: 10.0}
+controllers: [mpc]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  iterations:
+    path: controller.mpc.iterations
+    values: [1, 5, 10, 20, 50, 100]
+    baseline: 50
+    label: Iterations per update
+    unit: "-"
+  scenario:
+    baseline: nominal
+    label: Scenario
+    levels:
+      - {label: nominal, set: {}}
+      - {label: weak_force, set: {disturbance.components.0.force_N: -0.005}}
+      - {label: step_2m, set: {reference.position_m: 2.0}}
+      - {label: pulse, set: {disturbance.components.1.force_N: 0.02}}
+design: {type: grid}
+analysis:
+  windows: [[300.0, 500.0]]
+  events:
+    - {name: onset, component: 1, edge: start}
+    - {name: end, component: 1, edge: end}
+summary:
+  metrics: [overshoot_fraction, settling_time_s, ss_mean_error_m, ss_rms_error_m,
+            ss_rms_velocity_m_s, iae_m_s, peak_forward_speed_m_s, control_energy_N2_s,
+            control_variation_N,
+            w0_mean_error_m, w0_rms_error_m, w0_thrust_variation_N_per_s,
+            ev_onset_peak_deviation_m, ev_end_recovery_time_s, ev_end_return_time_s,
+            opt_iterations_mean, opt_cost_mean, opt_cost_ss_mean, opt_grad_norm_median, opt_nonfinite_fraction, opt_cost_increase_fraction]
+execution: {workers: 12, chunk: 1, trajectories: {keep: all, stride: 10}}
+output: results/phase3c/Q1_mpc_iterations

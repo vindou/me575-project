@@ -326,3 +326,29 @@ def add_degradation(rows, metrics, pair_by=("controller", "family", "replicate",
             row[f"{metric}__ratio"] = value / base if base not in (0.0,) and \
                 math.isfinite(base) else math.nan
     return missing
+
+
+def outcome_summary(rows, metric=None):
+    """Failure-aware counts of a set of runs (or unit rows): every row is counted once, by
+    the highest outcome level it reached, so the counts add up to `attempted`.
+
+      attempted, invalid (not completed, non-finite or actuator limit broken),
+      left_bounds, bounded_not_settled, settled_not_objectives, objectives_met
+
+    With `metric` (for example the scalar objective "J"), also `metric_defined`: the
+    number of rows with a finite value, which is the denominator of any statistic of that
+    metric, and `metric_undefined_by_outcome`: where the missing values are. An undefined
+    value is a missing observation, never a favourable one."""
+    names = {"invalid": "invalid", "unbounded": "left_bounds", "bounded": "bounded_not_settled",
+             "settled": "settled_not_objectives", "objectives_met": "objectives_met"}
+    out = {"attempted": len(rows), **{v: 0 for v in names.values()}}
+    missing = {}
+    for row in rows:
+        outcome = row.get("outcome") or classify(row)["outcome"]
+        out[names[outcome]] += 1
+        if metric is not None and not math.isfinite(number(row.get(metric))):
+            missing[names[outcome]] = missing.get(names[outcome], 0) + 1
+    if metric is not None:
+        out["metric_defined"] = len(rows) - sum(missing.values())
+        out["metric_undefined_by_outcome"] = missing
+    return out

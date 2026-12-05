@@ -133,7 +133,7 @@ def run_job(job):
     stride of the trajectory files."""
     from .config import scenario_from_dict
     from .controllers import build_controller, hold_steps
-    from .metrics import result_metrics, window_metrics
+    from .metrics import optimizer_metrics, result_metrics, window_metrics
     from .sim import simulate, simulate_batch
 
     import numpy as np
@@ -166,6 +166,8 @@ def run_job(job):
     for i, result in enumerate(results):
         try:
             metrics = result_metrics(result)
+            metrics.update(optimizer_metrics(result.arrays,
+                                             result.meta.get("metrics_settings")))
             if windows and metrics["finite"]:
                 metrics["windows"] = [window_metrics(result.arrays, a, b,
                                                      result.meta.get("metrics_settings"))

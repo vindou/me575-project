@@ -28,3 +28,6 @@ results/phase3a/*/trajectories/
 !results/phase3b/
 results/phase3b/*/cache.jsonl
 results/phase3b/*/trajectories/
+!results/phase3c/
+results/phase3c/*/cache.jsonl
+results/phase3c/*/trajectories/

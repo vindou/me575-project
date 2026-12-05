@@ -1,0 +1,36 @@
+# Phase 3C. Methodology: docs/phase3c_methodology.md.
+name: Q2_mpc_first_iterations
+description: >
+  Experiment Q, initial optimization: iteration budget of the first (cold-started) MPC
+  update, 1 to 100 (tuned: 50); warm-started updates keep 50. Nominal maneuver and 2 m
+  step.
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+controllers: [mpc]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  first_iterations:
+    path: controller.mpc.first_iterations
+    values: [1, 5, 10, 20, 50, 100]
+    baseline: 50
+    label: Iterations of the first update
+    unit: "-"
+  scenario:
+    baseline: nominal
+    label: Scenario
+    levels:
+      - {label: nominal, set: {}}
+      - {label: step_2m, set: {reference.position_m: 2.0}}
+design: {type: grid}
+analysis:
+  windows: [[300.0, 600.0]]
+summary:
+  metrics: [overshoot_fraction, settling_time_s, ss_mean_error_m, ss_rms_error_m,
+            ss_rms_velocity_m_s, iae_m_s, peak_forward_speed_m_s, control_energy_N2_s,
+            control_variation_N,
+            opt_iterations_mean, opt_cost_mean, opt_cost_ss_mean, opt_grad_norm_median, opt_nonfinite_fraction, opt_cost_increase_fraction]
+execution: {workers: 12, chunk: 1, trajectories: {keep: all, stride: 10}}
+output: results/phase3c/Q2_mpc_first_iterations

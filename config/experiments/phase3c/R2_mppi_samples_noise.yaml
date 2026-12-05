@@ -1,0 +1,42 @@
+# Phase 3C. Methodology: docs/phase3c_methodology.md.
+name: R2_mppi_samples_noise
+description: >
+  Experiment R with measurement noise: low (1 mm, 0.1 mm/s) and moderate (5 mm, 0.5 mm/s,
+  the level at which Phase 3B found the nominal MPPI outside the settling band). 10 noise
+  realizations shared by all sample counts, 2 controller seeds.
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+  measurement: {type: gaussian_noise, position_std_m: 0.0, velocity_std_m_s: 0.0}
+controllers: [mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  samples:
+    path: controller.mppi.samples
+    values: [64, 128, 256, 512, 1024, 2048]
+    baseline: 512
+    label: Samples per round
+    unit: "-"
+  noise:
+    baseline: low
+    label: Measurement noise
+    levels:
+      - label: low
+        set: {measurement.position_std_m: 0.001, measurement.velocity_std_m_s: 0.0001}
+      - label: moderate
+        set: {measurement.position_std_m: 0.005, measurement.velocity_std_m_s: 0.0005}
+design: {type: grid}
+replications: {n: 10, seed: 3301}
+controller_seeds: {mppi: [0, 1]}
+analysis:
+  windows: [[300.0, 600.0]]
+summary:
+  metrics: [w0_mean_error_m, w0_std_error_m, w0_rms_error_m, w0_rms_velocity_m_s,
+            w0_in_band_fraction, w0_thrust_std_N, w0_thrust_variation_N_per_s,
+            w0_sat_lower_fraction, w0_sat_upper_fraction, w0_control_energy_N2_s,
+            w0_thrust_lag1_autocorrelation, w0_thrust_nyquist_fraction, settling_time_s,
+            opt_cost_ss_mean, opt_ess_ss_mean]
+execution: {workers: 12, chunk: 2}
+output: results/phase3c/R2_mppi_samples_noise

@@ -1,0 +1,40 @@
+# Phase 3C. Methodology: docs/phase3c_methodology.md.
+name: S1_mppi_horizon
+description: >
+  Experiment S: MPPI prediction horizon 5 to 60 s (tuned: 30 s nominal, 20 s ensemble) at
+  2 Hz; knots, samples, rounds and temperature fixed. All levels have at least as many
+  steps as noise knots. 3 controller seeds.
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+controllers: [mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  horizon:
+    path: controller.mppi.horizon_s
+    values: [5.0, 10.0, 20.0, 30.0, 40.0, 60.0]
+    label: Prediction horizon
+    unit: s
+  scenario:
+    baseline: nominal
+    label: Scenario
+    levels:
+      - {label: nominal, set: {}}
+      - {label: weak_force, set: {disturbance.components.0.force_N: -0.005}}
+design: {type: grid}
+controller_seeds: {mppi: [0, 1, 2]}
+analysis:
+  windows: [[300.0, 600.0]]
+summary:
+  metrics: [overshoot_fraction, settling_time_s, ss_mean_error_m, ss_rms_error_m,
+            ss_rms_velocity_m_s, iae_m_s, peak_forward_speed_m_s, control_energy_N2_s,
+            control_variation_N,
+            w0_mean_error_m, w0_std_error_m, w0_rms_error_m, w0_rms_velocity_m_s,
+            w0_in_band_fraction, w0_thrust_std_N, w0_thrust_variation_N_per_s,
+            w0_sat_lower_fraction, w0_sat_upper_fraction, w0_control_energy_N2_s,
+            w0_thrust_lag1_autocorrelation, w0_thrust_nyquist_fraction,
+            opt_cost_mean, opt_cost_ss_mean, opt_ess_mean, opt_ess_ss_mean, opt_cost_increase_fraction]
+execution: {workers: 12, chunk: 1, trajectories: {keep: all, stride: 10}}
+output: results/phase3c/S1_mppi_horizon
