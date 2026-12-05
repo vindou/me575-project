@@ -28,15 +28,19 @@ def build_controller(name, nominal_model, reference, controller_config, seed=0):
     controller_config : mapping of the controller's settings; must hold update_interval_s.
     seed              : seed of the controller's own random stream (used by MPPI).
     """
-    if name not in CONTROLLERS:
-        raise ValueError(f"unknown controller {name!r}; choose from {', '.join(CONTROLLERS)}")
-    if not isinstance(reference, Reference):
+    from ..integrated.plant import SpacecraftParams
+    registry = CONTROLLERS
+    if isinstance(nominal_model, SpacecraftParams):      # integrated model
+        from ..integrated.controllers import CONTROLLERS as registry
+    elif not isinstance(reference, Reference):
         reference = Reference(*reference)
+    if name not in registry:
+        raise ValueError(f"unknown controller {name!r}; choose from {', '.join(registry)}")
     config = dict(controller_config or {})
     if "update_interval_s" not in config:
         raise ValueError(f"{name}: update_interval_s is missing")
     try:
-        return CONTROLLERS[name](nominal_model, reference, seed=seed, **config)
+        return registry[name](nominal_model, reference, seed=seed, **config)
     except TypeError as exc:
         raise ValueError(f"{name}: {exc}") from None
     except ValueError as exc:
