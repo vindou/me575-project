@@ -1,0 +1,6 @@
+{"time_utc": "2026-12-05T00:21:30+00:00", "event": "start", "name": "B3_sinusoid_low_frequency", "reduced": false, "conditions": 4, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 32}
+{"time_utc": "2026-12-05T00:22:33+00:00", "event": "progress", "done": 17, "to_simulate": 32, "elapsed_s": 62.1}
+{"time_utc": "2026-12-05T00:36:40+00:00", "event": "progress", "done": 25, "to_simulate": 32, "elapsed_s": 909.1}
+{"time_utc": "2026-12-05T00:49:15+00:00", "event": "progress", "done": 29, "to_simulate": 32, "elapsed_s": 1664.7}
+{"time_utc": "2026-12-05T00:49:41+00:00", "event": "progress", "done": 32, "to_simulate": 32, "elapsed_s": 1690.9}
+{"time_utc": "2026-12-05T00:49:42+00:00", "event": "end", "conditions": 4, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 32, "simulated_now": 32, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 1691.41, "worker_s": 10665.78}

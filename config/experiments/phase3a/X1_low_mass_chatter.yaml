@@ -1,0 +1,32 @@
+# Phase 3A, EXPLORATORY run X1 (added after seeing Experiment D; not part of the frozen
+# methodology). Experiment D showed, at half the nominal mass, runs that settle while the
+# thrust alternates every controller update. The local analysis places a discrete-time
+# instability (an eigenvalue passing -1) at a mass ratio of 0.29 to 0.50 depending on
+# the design. This run resolves the mass range 0.25 to 0.65 to compare the onset of the
+# alternation with those predictions.
+name: X1_low_mass_chatter
+description: >
+  True mass 0.25 to 0.65 of nominal in steps of 0.05; everything else nominal.
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+controllers: [pid, lqr, mpc, mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  mass:
+    path: true_plant.mass_kg
+    relative: [0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 1.0]
+    label: True mass / nominal mass
+    unit: "-"
+design: {type: sweep}
+controller_seeds: {mppi: [0, 1, 2]}
+summary:
+  metrics: [control_variation_N, ss_rms_error_m, ss_rms_velocity_m_s, settling_time_s,
+            overshoot_fraction, thrust_std_N]
+execution: {workers: 12, chunk: 2, trajectories: {keep: conditions, stride: 1,
+                                                 conditions: [c0002, c0005, c0006]}}
+plots:
+  - {type: sensitivity, x: mass, y: control_variation_N, log_y: true}
+output: results/phase3a/X1_low_mass_chatter

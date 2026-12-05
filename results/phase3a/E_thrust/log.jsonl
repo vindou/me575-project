@@ -1,0 +1,11 @@
+{"time_utc": "2026-12-04T23:57:09+00:00", "event": "start", "name": "E_thrust", "reduced": false, "conditions": 25, "duplicate_conditions_dropped": 0, "requests": 16, "runs": 400}
+{"time_utc": "2026-12-04T23:57:39+00:00", "event": "progress", "done": 156, "to_simulate": 400, "elapsed_s": 30.2}
+{"time_utc": "2026-12-04T23:58:14+00:00", "event": "progress", "done": 202, "to_simulate": 400, "elapsed_s": 65.0}
+{"time_utc": "2026-12-04T23:58:49+00:00", "event": "progress", "done": 252, "to_simulate": 400, "elapsed_s": 100.1}
+{"time_utc": "2026-12-04T23:59:24+00:00", "event": "progress", "done": 277, "to_simulate": 400, "elapsed_s": 134.7}
+{"time_utc": "2026-12-04T23:59:59+00:00", "event": "progress", "done": 302, "to_simulate": 400, "elapsed_s": 169.9}
+{"time_utc": "2026-12-05T00:00:34+00:00", "event": "progress", "done": 327, "to_simulate": 400, "elapsed_s": 205.1}
+{"time_utc": "2026-12-05T00:01:09+00:00", "event": "progress", "done": 352, "to_simulate": 400, "elapsed_s": 239.9}
+{"time_utc": "2026-12-05T00:01:43+00:00", "event": "progress", "done": 377, "to_simulate": 400, "elapsed_s": 274.6}
+{"time_utc": "2026-12-05T00:01:59+00:00", "event": "progress", "done": 400, "to_simulate": 400, "elapsed_s": 289.8}
+{"time_utc": "2026-12-05T00:02:00+00:00", "event": "end", "conditions": 25, "duplicate_conditions_dropped": 0, "requests": 16, "runs": 400, "simulated_now": 400, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 128, "wall_s": 290.8, "worker_s": 3371.39}

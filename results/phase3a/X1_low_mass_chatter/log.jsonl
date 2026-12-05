@@ -1,0 +1,7 @@
+{"time_utc": "2026-12-05T00:14:26+00:00", "event": "start", "name": "X1_low_mass_chatter", "reduced": false, "conditions": 10, "duplicate_conditions_dropped": 0, "requests": 12, "runs": 120}
+{"time_utc": "2026-12-05T00:15:03+00:00", "event": "progress", "done": 62, "to_simulate": 120, "elapsed_s": 36.0}
+{"time_utc": "2026-12-05T00:15:35+00:00", "event": "progress", "done": 88, "to_simulate": 120, "elapsed_s": 68.6}
+{"time_utc": "2026-12-05T00:16:25+00:00", "event": "progress", "done": 92, "to_simulate": 120, "elapsed_s": 118.2}
+{"time_utc": "2026-12-05T00:17:06+00:00", "event": "progress", "done": 116, "to_simulate": 120, "elapsed_s": 159.5}
+{"time_utc": "2026-12-05T00:17:06+00:00", "event": "progress", "done": 120, "to_simulate": 120, "elapsed_s": 159.6}
+{"time_utc": "2026-12-05T00:17:07+00:00", "event": "end", "conditions": 10, "duplicate_conditions_dropped": 0, "requests": 12, "runs": 120, "simulated_now": 120, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 36, "wall_s": 160.6, "worker_s": 1625.14}

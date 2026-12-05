@@ -67,6 +67,7 @@ execution:
     keep: conditions
     conditions:
     - c0002
+    stride: 1
     replicates: 1
   chunk: 8
   batch:

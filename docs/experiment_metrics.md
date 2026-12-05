@@ -93,16 +93,28 @@ says nothing about longer horizons or other initial conditions.
 ### Disturbance events
 
 For an event at time $t_e$ (the onset or the end of a pulse or step, or a time given
-explicitly under `analysis.events`), with $\bar e_\text{pre}$ the mean error over the
-10 s before the event:
+explicitly under `analysis.events`), with $\bar e_\text{pre}$ and $\bar v_\text{pre}$ the
+mean error and velocity over the 10 s before the event (for the end of a pulse: the 10 s
+before the pulse's onset, so that both events refer to the same operating point):
 
 | Column | Definition |
 |---|---|
-| `ev_<name>_error_before_m` | $\bar e_\text{pre}$ |
+| `ev_<name>_error_before_m` | $\bar e_\text{pre}$: the pre-disturbance tracking bias |
+| `ev_<name>_peak_velocity_deviation_m_s` | $\max_{t_k \ge t_e} \lvert v_k - \bar v_\text{pre}\rvert$ |
+| `ev_<name>_return_time_s`, `ev_<name>_returned` | as the recovery time, with the band centred on the pre-disturbance operating point: $\lvert e - \bar e_\text{pre}\rvert \le$ position tolerance |
+| `ev_<name>_rms_error_after_m` | RMS of $e$ over $t \ge t_e$ |
+| `ev_<name>_residual_offset_m` | (mean of $e$ over the steady window) $- \bar e_\text{pre}$ |
+| `ev_<name>_time_sat_upper_after_s`, `..._time_sat_lower_after_s` | saturation time after the event |
+| `ev_<name>_control_energy_after_N2_s`, `..._control_variation_after_N` | $\sum F^2 \Delta t$ and $\sum\lvert\Delta F\rvert$ of the applied thrust after the event |
 | `ev_<name>_peak_deviation_m` | $\max_{t_k \ge t_e} \lvert e_k - \bar e_\text{pre}\rvert$ |
 | `ev_<name>_peak_abs_error_after_m` | $\max_{t_k \ge t_e} \lvert e_k\rvert$ |
 | `ev_<name>_recovery_time_s` | $t_r - t_e$, where $t_r$ is the first sample after the last sample outside the settling band; defined only if the band is then held for `settle_hold_s` until the end of the run; 0 if the band is never left |
 | `ev_<name>_recovered` | whether the recovery time is defined |
+
+Recovery to the commanded reference and return to the pre-disturbance operating point
+are different quantities. A controller with a steady offset outside the settling band
+never "recovers" although it returns exactly to where it was; one whose offset is inside
+the band can recover without returning.
 
 ### Response to a sinusoidal disturbance
 
@@ -124,6 +136,9 @@ $$A_e = \sqrt{a_s^2 + a_c^2}, \qquad \varphi_e = \operatorname{atan2}(a_c, a_s)
 | `h_fit_residual_rms_m` | RMS of the residual (harmonics, noise, transient) |
 | `h_amplitude_change` | $\lvert A_e^{(2)} - A_e^{(1)}\rvert / A_e$ between the two halves of $W$; large values mean the response is not yet periodic |
 | `h_window_start_s`, `h_window_end_s`, `h_window_periods` | the window used |
+| `h_error_rms_m` | RMS of $e$ over $W$ (bias and all harmonics) |
+| `h_sat_upper_fraction`, `h_sat_lower_fraction` | fraction of $W$ with the command at or above the limit, at or below zero |
+| `h_no_braking_fraction` | fraction of $W$ with $F_d \ge 0$ |
 
 **Window.** $W$ ends at the end of the run and spans a whole number of periods:
 `periods` of them if they fit after `transient_s`, otherwise as many whole periods as
@@ -230,6 +245,34 @@ the group and nothing else**:
   summary.
 - No correction for multiple comparisons is applied. A table with many groups will
   contain some intervals that exclude the true value.
+
+### Outcome classes
+
+`stats.classify` assigns every run one of five nested classes (columns `valid`,
+`objectives_met`, `outcome`): `invalid` (failed), `unbounded` (valid only), `bounded`,
+`settled`, `objectives_met`. The last requires settling and a steady-state RMS error of
+at most 10 mm, a steady-state RMS velocity of at most 1 mm/s and an overshoot of at most
+5 % (`stats.OBJECTIVES`, the benchmark scales of the tuning objective). The definitions
+and the review of the thresholds are in
+[phase3a_methodology.md](phase3a_methodology.md), Section 2. A valid run is not a
+successful one, and a bounded run is not a stable one.
+
+### Nested aggregation
+
+Runs can differ in three ways: the physical scenario, the environment's noise
+realization and the controller's own random seed. They are not interchangeable.
+
+- `stats.aggregate_replications(rows, metrics, unit)` averages each metric over the runs
+  of a unit (default: controller, family, condition, replicate), i.e. over the
+  controller seeds within one environmental realization,
+  $\bar J_i = \frac{1}{R_i}\sum_r J_{i,r}$, and returns one row per unit with the
+  number of seeds, the within-unit standard deviation and success *fractions*. These
+  rows are the observations for statistics across environments, with equal weights.
+- `stats.risk_levels(rows, metric, unit)` reports mean and CVaR at both levels: over
+  individual runs (the risk of one execution) and over unit means (the risk of the
+  expected performance across environments).
+- `stats.cluster_bootstrap(rows, metric, cluster)` resamples whole clusters
+  (environments), so that runs sharing an environment are not treated as independent.
 
 ## 4. Characteristic scales for noise levels
 

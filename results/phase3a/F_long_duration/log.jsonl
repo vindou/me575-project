@@ -1,0 +1,16 @@
+{"time_utc": "2026-12-05T00:18:37+00:00", "event": "start", "name": "F_long_duration", "reduced": false, "conditions": 9, "duplicate_conditions_dropped": 0, "requests": 12, "runs": 108}
+{"time_utc": "2026-12-05T00:19:53+00:00", "event": "progress", "done": 37, "to_simulate": 108, "elapsed_s": 75.8}
+{"time_utc": "2026-12-05T00:22:03+00:00", "event": "progress", "done": 55, "to_simulate": 108, "elapsed_s": 205.8}
+{"time_utc": "2026-12-05T00:22:36+00:00", "event": "progress", "done": 60, "to_simulate": 108, "elapsed_s": 238.6}
+{"time_utc": "2026-12-05T00:24:48+00:00", "event": "progress", "done": 67, "to_simulate": 108, "elapsed_s": 370.6}
+{"time_utc": "2026-12-05T00:25:22+00:00", "event": "progress", "done": 72, "to_simulate": 108, "elapsed_s": 404.7}
+{"time_utc": "2026-12-05T00:27:36+00:00", "event": "progress", "done": 79, "to_simulate": 108, "elapsed_s": 538.5}
+{"time_utc": "2026-12-05T00:30:24+00:00", "event": "progress", "done": 82, "to_simulate": 108, "elapsed_s": 707.1}
+{"time_utc": "2026-12-05T00:30:58+00:00", "event": "progress", "done": 87, "to_simulate": 108, "elapsed_s": 740.6}
+{"time_utc": "2026-12-05T00:33:02+00:00", "event": "progress", "done": 91, "to_simulate": 108, "elapsed_s": 865.2}
+{"time_utc": "2026-12-05T00:35:53+00:00", "event": "progress", "done": 94, "to_simulate": 108, "elapsed_s": 1035.9}
+{"time_utc": "2026-12-05T00:36:26+00:00", "event": "progress", "done": 99, "to_simulate": 108, "elapsed_s": 1069.1}
+{"time_utc": "2026-12-05T00:38:26+00:00", "event": "progress", "done": 103, "to_simulate": 108, "elapsed_s": 1189.4}
+{"time_utc": "2026-12-05T00:40:32+00:00", "event": "progress", "done": 106, "to_simulate": 108, "elapsed_s": 1315.2}
+{"time_utc": "2026-12-05T00:40:45+00:00", "event": "progress", "done": 108, "to_simulate": 108, "elapsed_s": 1327.4}
+{"time_utc": "2026-12-05T00:40:45+00:00", "event": "end", "conditions": 9, "duplicate_conditions_dropped": 0, "requests": 12, "runs": 108, "simulated_now": 108, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 108, "wall_s": 1328.18, "worker_s": 13954.1}

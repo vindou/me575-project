@@ -1,7 +1,8 @@
 {
- "git_commit": "c84b4103271890046c4a6b05bd181415a611fec5",
- "git_branch": "phase2b-experiments",
- "git_dirty": false,
+ "git_commit": "cdf9fbafecaf03d36ed864cee4ef858c0dc65126",
+ "git_branch": "phase3a-experiments",
+ "commit_source": "git",
+ "git_dirty": true,
  "python": "3.14.6",
  "packages": {
   "jax": "0.11.2",
@@ -14,7 +15,27 @@
  },
  "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
  "machine": "arm64",
- "started_utc": "2026-12-04T23:14:22+00:00",
+ "started_utc": "2026-12-05T00:13:32+00:00",
+ "control_files": {
+  "nominal": {
+   "path": "config/control/matched.yaml",
+   "sha256": "3838f0e95dfb694799b508327004f3138e120c7faa2478ca3e9beae6a36f7981"
+  },
+  "ensemble": {
+   "path": "config/control/ensemble_matched.yaml",
+   "sha256": "aaf8fa318da664f51d8a277ba3093da73bd8d8d301b81ba8e3e53155de291fdf"
+  }
+ },
+ "design_hashes": {
+  "nominal/pid": "673d5b70b4919089",
+  "nominal/lqr": "4a02fce403eddb90",
+  "nominal/mpc": "2532e5d2f27d2136",
+  "nominal/mppi": "5ff8376e2273193d",
+  "ensemble/pid": "d3037e1d70531e95",
+  "ensemble/lqr": "5425b28e3c87eb73",
+  "ensemble/mpc": "c77792aceb4949f3",
+  "ensemble/mppi": "1e13bf88ef39fe36"
+ },
  "counts": {
   "conditions": 3,
   "duplicate_conditions_dropped": 0,
@@ -26,9 +47,9 @@
   "not_completed": 0,
   "duplicate_runs": 0,
   "trajectories": 8,
-  "wall_s": 33.98,
-  "worker_s": 70.29
+  "wall_s": 48.04,
+  "worker_s": 105.14
  },
  "workers": 6,
- "finished_utc": "2026-12-04T23:14:56+00:00"
+ "finished_utc": "2026-12-05T00:14:20+00:00"
 }

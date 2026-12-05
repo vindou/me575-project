@@ -1,0 +1,135 @@
+name: C_pulse_recovery
+description: 'A force pulse is added to the nominal -10 mN at t = 600 s. Net force
+  during the pulse: -130 mN (beyond full thrust), -60, -30, -20, -15 mN (more thrust
+  needed), -5 mN (less braking), 0 (no braking), +10 and +40 mN (pushed forward, no
+  braking).
+
+  '
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 2000.0
+  disturbance.components:
+  - type: constant
+    force_N: -0.01
+  - type: pulse
+    force_N: 0.0
+    t_start_s: 600.0
+    duration_s: 10.0
+controllers:
+- pid
+- lqr
+- mpc
+- mppi
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  pulse_force:
+    path:
+    - disturbance.components.1.force_N
+    values:
+    - -0.12
+    - -0.05
+    - -0.02
+    - -0.01
+    - -0.005
+    - 0.0
+    - 0.005
+    - 0.01
+    - 0.02
+    - 0.05
+    baseline: 0.0
+    inactive: 0.0
+    label: Pulse force
+    unit: N
+  pulse_duration:
+    path:
+    - disturbance.components.1.duration_s
+    values:
+    - 2.0
+    - 10.0
+    - 30.0
+    - 100.0
+    baseline: 10.0
+    label: Pulse duration
+    unit: s
+design:
+  type: grid
+controller_seeds:
+  mppi:
+  - 0
+  - 1
+  - 2
+analysis:
+  events:
+  - name: onset
+    component: 1
+    edge: start
+  - name: end
+    component: 1
+    edge: end
+summary:
+  metrics:
+  - ev_onset_error_before_m
+  - ev_onset_peak_deviation_m
+  - ev_onset_peak_velocity_deviation_m_s
+  - ev_end_recovery_time_s
+  - ev_end_return_time_s
+  - ev_onset_rms_error_after_m
+  - ev_onset_residual_offset_m
+  - ev_onset_time_sat_upper_after_s
+  - ev_onset_time_sat_lower_after_s
+  - ev_onset_control_energy_after_N2_s
+  - ev_onset_control_variation_after_N
+execution:
+  workers: 12
+  chunk: 1
+  trajectories:
+    keep: conditions
+    conditions:
+    - c0020
+    - c0002
+    - c0006
+    - c0010
+    - c0027
+    - c0031
+    - c0035
+    stride: 8
+    replicates: 1
+  batch:
+  - pid
+  - lqr
+plots:
+- type: sensitivity
+  x: pulse_force
+  y: ev_onset_peak_deviation_m
+  where:
+    x_pulse_duration: 10.0
+  label: Peak deviation (mm)
+  scale: 1000.0
+- type: sensitivity
+  x: pulse_force
+  y: ev_end_return_time_s
+  where:
+    x_pulse_duration: 10.0
+  label: Return time after the pulse (s)
+- type: heatmap
+  x: pulse_force
+  y: pulse_duration
+  z: ev_onset_peak_deviation_m
+  label: Peak deviation (m)
+  log_color: true
+- type: success_map
+  x: pulse_force
+  y: pulse_duration
+  rate: ev_end_returned
+- type: success_map
+  x: pulse_force
+  y: pulse_duration
+  rate: ev_end_recovered
+output: results/phase3a/C_pulse_recovery
+reduced_run: false
+replications:
+  n: 1
+  seed: 0
+  vary_by_condition: false

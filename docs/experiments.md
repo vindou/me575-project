@@ -123,6 +123,7 @@ format, see [architecture.md](architecture.md)) by a dotted path; list entries b
 | `range: [lo, hi]`, `scale: linear \| log` | interval for sampled designs; with `relative: true` an interval of multipliers |
 | `levels: [{label, set: {path: value}}]` | named levels that set several paths (e.g. white or correlated noise) |
 | `path: [a, b]` | several paths receive the same value |
+| `inactive` | a level at which the factor switches its disturbance off (amplitude or pulse force 0), so that the other factors have no effect. A grid then holds one condition with this level, the other factors left at the base scenario, instead of repeating the same physical case |
 | `baseline` | the level that leaves the base scenario unchanged; needed by `sweep`, by the `is_baseline` flag and by the change-relative-to-baseline columns |
 | `label`, `unit` | for figures |
 
@@ -173,7 +174,7 @@ that stream only.
 |---|---|
 | `windows: [[t0, t1], ...]` | window metrics `w<i>_...` |
 | `harmonic: {component, periods, transient_s}` | harmonic fit of the error at the frequency of the sinusoid `disturbance.components[component]` of each condition (`h_...`) |
-| `events: [{name, component, edge: start \| end}]` or `{name, t_s}` | recovery metrics after the onset or end of a disturbance component (`ev_<name>_...`) |
+| `events: [{name, component, edge: start \| end}]` or `{name, t_s}` | recovery metrics after the onset or end of a disturbance component (`ev_<name>_...`). For an `end` event the operating point before the disturbance is taken from the 10 s before the component's onset |
 | `envelope: {factor: [lo, hi]}` | column `in_distribution`: every listed factor lies inside its Phase 2A training range; shaded in sensitivity figures |
 
 ### Execution
@@ -182,7 +183,7 @@ that stream only.
 |---|---|
 | `workers`, `chunk` | worker processes and runs per job |
 | `batch: [pid, lqr]` | controllers simulated in vectorized batches (`jax.vmap`); the iterative controllers run one by one, which is faster on CPU and exactly reproducible |
-| `trajectories` | `none`, `all`, `baseline`, or `{keep: conditions, conditions: [ids], replicates: n}`: which runs keep their arrays |
+| `trajectories` | `none`, `all`, `baseline`, or `{keep: conditions, conditions: [ids], replicates: n, stride: k}`: which runs keep their arrays. With `stride: k` every k-th plant sample is stored (instantaneous values); metrics are always computed at full rate |
 | `latency: {updates: n}` | measure controller update latency for every design |
 
 Compiled simulations are reused within a worker for runs of the same structure, so a
@@ -194,16 +195,16 @@ Everything is written to the output folder.
 
 | File | Content |
 |---|---|
-| `runs.csv` | one row per run: `run_id`, `condition`, `replicate`, `controller`, `family`, `controller_seed`, factor levels `x_<factor>`, `is_baseline`, `in_distribution`, `varied_settings`, seeds, `status`, `failed`, every metric of [experiment_metrics.md](experiment_metrics.md), `wall_s`, `cached`, `key`, `trajectory` |
+| `runs.csv` | one row per run: `run_id`, `condition`, `replicate`, `controller`, `family`, `controller_seed`, factor levels `x_<factor>`, `is_baseline`, `in_distribution`, `varied_settings`, seeds, `status`, `failed`, the outcome class (`valid`, `objectives_met`, `outcome`), every metric of [experiment_metrics.md](experiment_metrics.md), `wall_s`, `cached`, `key`, `trajectory` |
 | `summary.csv` | statistics per group (`summary.group_by`; default controller, family, condition) |
 | `conditions.json` | every condition with its full scenario definition |
 | `designs.json` | every controller design that was run: varied settings, complete settings, design record (gains, checks) |
 | `spec.yaml` | the specification as executed |
-| `provenance.json` | git commit, branch and dirty flag, Python and package versions, platform, start and end time, counts (runs, simulated, cached, failed, duplicates), wall and worker time |
+| `provenance.json` | git commit (from `EXPORTED_COMMIT` when the tree is a copy without `.git`; `commit_source` says which), branch and dirty flag, SHA-256 of each family's control file and a hash of the complete settings of every design that ran, Python and package versions, platform, start and end time, counts (runs, simulated, cached, failed, duplicates), wall and worker time |
 | `log.jsonl` | time-stamped events: start, progress, duplicate runs, failed runs, latency, end |
 | `cache.jsonl` | the evaluator's cache; makes the experiment resumable |
 | `latency.csv` | update latency per design (with `execution.latency`) |
-| `trajectories/<run_id>.npz` | arrays of the retained runs (`results.ARRAYS`: time, true and measured state, command, applied thrust, external force, saturation flags) |
+| `trajectories/<run_id>.npz` | arrays of the retained runs (`results.ARRAYS`: time, true and measured state, command, applied thrust, external force, saturation flags), the controller's scalar per-update diagnostics (`diag/integral` for PID) and `stride` |
 | `figures/` | the figures listed under `plots` |
 
 `run_id` is `<condition>-r<replicate>-<controller>-<family>-s<controller seed>`. `key`
@@ -336,4 +337,10 @@ an entry in `draw`.
   several borderline runs. Counts of that kind are sensitive to the realization and
   should be read with their intervals.
 - A cached error is not retried automatically.
-- Only the reduced versions of the templates have been executed.
+- Of these 15 templates only the reduced versions have been executed. The Phase 3A
+  studies were run in full from their own files in `config/experiments/phase3a/`, which
+  supersede templates 2, 3, 4, 8, 9 and complement 12
+  ([phase3a_methodology.md](phase3a_methodology.md)). Templates 5 to 7, 10, 11 and 13 to
+  15 belong to Phases 3B and 3C; before they are run in full they need the same review
+  (run length against the settling time of the ensemble designs, disturbance onset after
+  the maneuver).

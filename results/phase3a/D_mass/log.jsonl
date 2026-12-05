@@ -1,0 +1,7 @@
+{"time_utc": "2026-12-04T23:54:37+00:00", "event": "start", "name": "D_mass", "reduced": false, "conditions": 12, "duplicate_conditions_dropped": 0, "requests": 16, "runs": 192}
+{"time_utc": "2026-12-04T23:55:17+00:00", "event": "progress", "done": 98, "to_simulate": 192, "elapsed_s": 40.4}
+{"time_utc": "2026-12-04T23:55:55+00:00", "event": "progress", "done": 134, "to_simulate": 192, "elapsed_s": 78.6}
+{"time_utc": "2026-12-04T23:56:28+00:00", "event": "progress", "done": 158, "to_simulate": 192, "elapsed_s": 111.6}
+{"time_utc": "2026-12-04T23:57:01+00:00", "event": "progress", "done": 182, "to_simulate": 192, "elapsed_s": 143.9}
+{"time_utc": "2026-12-04T23:57:05+00:00", "event": "progress", "done": 192, "to_simulate": 192, "elapsed_s": 147.8}
+{"time_utc": "2026-12-04T23:57:05+00:00", "event": "end", "conditions": 12, "duplicate_conditions_dropped": 0, "requests": 16, "runs": 192, "simulated_now": 192, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 80, "wall_s": 148.49, "worker_s": 1615.47}

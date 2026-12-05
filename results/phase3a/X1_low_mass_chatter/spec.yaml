@@ -1,0 +1,75 @@
+name: X1_low_mass_chatter
+description: 'True mass 0.25 to 0.65 of nominal in steps of 0.05; everything else
+  nominal.
+
+  '
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+controllers:
+- pid
+- lqr
+- mpc
+- mppi
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  mass:
+    path:
+    - true_plant.mass_kg
+    relative:
+    - 0.25
+    - 0.3
+    - 0.35
+    - 0.4
+    - 0.45
+    - 0.5
+    - 0.55
+    - 0.6
+    - 0.65
+    - 1.0
+    label: True mass / nominal mass
+    unit: '-'
+    baseline: 1.0
+design:
+  type: sweep
+controller_seeds:
+  mppi:
+  - 0
+  - 1
+  - 2
+summary:
+  metrics:
+  - control_variation_N
+  - ss_rms_error_m
+  - ss_rms_velocity_m_s
+  - settling_time_s
+  - overshoot_fraction
+  - thrust_std_N
+execution:
+  workers: 12
+  chunk: 2
+  trajectories:
+    keep: conditions
+    stride: 1
+    conditions:
+    - c0002
+    - c0005
+    - c0006
+    replicates: 1
+  batch:
+  - pid
+  - lqr
+plots:
+- type: sensitivity
+  x: mass
+  y: control_variation_N
+  log_y: true
+output: results/phase3a/X1_low_mass_chatter
+reduced_run: false
+replications:
+  n: 1
+  seed: 0
+  vary_by_condition: false
+analysis: {}

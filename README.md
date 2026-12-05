@@ -25,8 +25,14 @@ Status:
 - **Phase 2A** (done): tuning on an ensemble of operating conditions with a
   risk-sensitive objective, and a comparison of the two design families on validation,
   held-out test and long-duration scenarios.
-- The disturbance, noise, plant-uncertainty and computation experiment matrices are
-  later phases; their interfaces are in place.
+- **Phase 2B** (done): one declarative framework for all controlled experiments.
+- **Phase 3A** (done): the canonical family comparison regenerated with the final
+  simulation code, and the full disturbance-rejection and plant-robustness experiments
+  (constant force, sinusoidal force, force pulse, mass, thrust limit and effectiveness,
+  long-duration regulation) with their analysis.
+- Phase 3B (measurement noise, displacement and initial conditions, combined
+  uncertainty) and Phase 3C (computation, update rate, horizons and sample budgets) have
+  not been run.
 
 Two design families are kept side by side, both loaded through the same factory:
 
@@ -47,6 +53,9 @@ Two design families are kept side by side, both loaded through the same factory:
 | [docs/phase2a_results.md](docs/phase2a_results.md) | Phase 2A: selected designs, nominal vs ensemble families on validation, test and long runs |
 | [docs/experiments.md](docs/experiments.md) | Phase 2B: declarative experiments, specification schema, datasets, figures, the 15 study templates |
 | [docs/experiment_metrics.md](docs/experiment_metrics.md) | Phase 2B: every metric, the harmonic response estimate, statistics and their interpretation |
+| [docs/phase3a_methodology.md](docs/phase3a_methodology.md) | Phase 3: frozen methodology (outcome classes, metrics, aggregation, experiment definitions, hypotheses), written before the runs |
+| [docs/phase3a_analysis.md](docs/phase3a_analysis.md) | Phase 3A: derivations (authority, minimum time, braking, offsets, local modes, disturbance response) |
+| [docs/phase3a_results.md](docs/phase3a_results.md) | Phase 3A: consistency audit, canonical dataset, results and interpretation of every experiment |
 | [docs/literature_review.md](docs/literature_review.md), [docs/references.bib](docs/references.bib) | sources for parameters and methods |
 | [docs/architecture.md](docs/architecture.md) | code structure and interfaces |
 | [docs/verification.md](docs/verification.md) | test suite, what it covers, last recorded run |
@@ -124,6 +133,22 @@ log, optional trajectories, figures) to `results/experiments/<name>`; running th
 command again resumes it. The reduced versions of all 15 templates are in the
 repository under `results/experiments/*_reduced/`. The full Phase 3 matrices have not
 been run. See [docs/experiments.md](docs/experiments.md).
+
+## Phase 3A experiments
+
+    # the canonical family comparison (the Phase 2A evaluation with the final code)
+    python experiments/evaluate_designs.py config/evaluation/phase3a_canonical.yaml --workers 12
+    # every Phase 3A experiment, full size (about 3700 runs; hours on 12 cores)
+    python experiments/run_experiment.py config/experiments/phase3a/*.yaml --workers 12
+    # old against new simulation code on the Phase 2A sets, with and without noise
+    python experiments/phase3a_consistency.py --root . --noise off --out results/phase3a/consistency/new_noise_off.json
+    # dataset integrity, then all tables, figures and numbers of the report
+    python experiments/phase3a_audit.py
+    python experiments/phase3a_analysis.py
+
+Datasets are in `results/phase3a/<experiment>/`, the report tables (CSV and LaTeX),
+figures (PDF, SVG, PNG) and `numbers.json` in `results/phase3a/report/`. See
+[docs/phase3a_results.md](docs/phase3a_results.md).
 
 ## Configuration
 

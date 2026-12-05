@@ -18,15 +18,18 @@ default.
 
 | Command | Collected | Passed | Failed | Skipped | Time |
 |---|---|---|---|---|---|
-| `python -m pytest` | 415 (20 slow deselected) | 415 | 0 | 0 | 105 s |
-| `python -m pytest -m "slow or not slow"` | 435 | 435 | 0 | 0 | 235 s |
+| `python -m pytest` | 459 (20 slow deselected) | 459 | 0 | 0 | 114 s |
+| `python -m pytest -m "slow or not slow"` | 479 | 479 | 0 | 0 | 257 s |
 
-These are the runs for Phase 2B, made with the reduced experiment datasets present
+These are the runs for Phase 3A, made after the last code change of that phase. Phase 3A
+added 44 items in `test_phase3a.py`; no existing test was changed, removed or loosened.
+The Phase 2B record was 415 fast and 435 in total, made with the reduced experiment datasets present
 (without any dataset under `results/experiments` the notebook test for
 `explore_experiment.py` is skipped: 434 passed, 1 skipped). History of the item count:
 Phase 1 239, Phase 2A 279 (40 added in `test_ensembles.py` and
 `test_ensemble_tuning.py`), Phase 2B 435 (156 added in `test_noise_models.py`,
-`test_experiment_metrics.py`, `test_experiments.py` and `test_scripts.py`).
+`test_experiment_metrics.py`, `test_experiments.py` and `test_scripts.py`), Phase 3A 479
+(44 added in `test_phase3a.py`).
 
 Existing tests changed in Phase 2A and 2B, and why:
 
@@ -78,6 +81,8 @@ Numbers of tests are pytest items; parametrized tests count once per parameter s
 | `test_benchmarking_viz.py` | 10 | latency statistics; benchmark states follow the simulated loop; synthesis timing; timing metadata; fixed styles; nominal figures; generic experiment figures; interactive figure and table |
 | `test_scripts.py` | 11 (11) | `run_sim.py` for each controller and with bad input; the tuning script without writing; the three notebooks run as scripts; a reduced experiment template through the command line with worker processes (dry run, run, resume, figures from the dataset); an invalid specification reported by the script |
 
+| `test_phase3a.py` | 44 | recovery metrics: return to the reference against return to the pre-disturbance operating point, pre-pulse window for end events, peak velocity, saturation time and effort after the event, undefined recovery; harmonic window statistics and the transient allowance; the four outcome classes; nested aggregation (mean over controller seeds within an environment first, unequal seed counts, failures kept); run-level against scenario-level tail risk; cluster bootstrap wider than treating runs as independent; LQR offset against simulation for both families, three forces and an effectiveness; sampled-data disturbance response of PID and LQR against small-signal simulation; PID modes and Routh-Hurwitz; simulated decay of the PID slow mode; LQR closed loop with the true mass; onset of the low-mass thrust alternation against simulation for both LQR designs; minimum-time profile and momentum balance; all Phase 3A templates expand and validate; the inactive factor level gives one baseline; the pulse end event refers to the time before the onset |
+
 ## Independent checks used
 
 - **Plant.** Closed-form constant-acceleration motion and the exact matrix-exponential
@@ -101,11 +106,26 @@ the commit, the package versions and the counts of simulated, cached and failed 
 They exercise the infrastructure; they are too small to support conclusions about the
 controllers.
 
+## Phase 3A datasets
+
+The full Phase 3A experiments are audited by `experiments/phase3a_audit.py` (expected
+against actual runs, unique run ids and keys, statuses, non-finite metrics, factor levels,
+control-file hashes); the result is `results/phase3a/audit.md` and is summarized in
+[phase3a_results.md](phase3a_results.md), Section 12. The consistency of the Phase 2B
+infrastructure with the Phase 2A code is checked by `experiments/phase3a_consistency.py`
+(448 noise-free runs identical to the last bit). The analysis script
+`experiments/phase3a_analysis.py` has no unit tests of its own; its tables were checked
+against the datasets by hand at the points quoted in the report, and its analytical
+helpers are those tested in `test_phase3a.py`.
+
+Defect found in Phase 3A: the pre-event window of a pulse's end event (see the results
+document, Section 2.5); covered by two tests.
+
 ## Not covered
 
-- Robustness to noise, parameter error and time-varying disturbances has not been
-  evaluated: the full experiment matrices of Phase 3 have not been run. The tests and
-  reduced experiments check that the infrastructure is correct.
+- Robustness to measurement noise, displacement and initial conditions, combined
+  uncertainty (Phase 3B) and to computation settings (Phase 3C) has not been evaluated.
+  Disturbance rejection and plant robustness were evaluated in Phase 3A.
 - Parallel execution is tested with two worker processes; behaviour after a worker
   process is killed is not tested.
 - Statistical tests of the noise generators use fixed seeds and tolerances of a few

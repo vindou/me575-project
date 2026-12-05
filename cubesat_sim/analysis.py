@@ -69,6 +69,22 @@ def modes(A, T):
                                          else math.inf for z in eig])}
 
 
+def flip_mass(loop, mass_low, mass_high):
+    """Largest mass in [mass_low, mass_high] at which the discrete loop A = loop(mass) has
+    a real eigenvalue at -1 (the sampled loop becomes unstable below it through an
+    alternating mode, fast eigenvalue ~ 1 - eta K_v T / m). None if the most negative
+    eigenvalue stays above -1 at mass_low. Assumes it is above -1 at mass_high."""
+    def fast(mass):
+        return float(np.min(np.real(np.linalg.eigvals(loop(mass)))))
+    if fast(mass_low) > -1.0:
+        return None
+    a, b = mass_low, mass_high
+    for _ in range(60):
+        mid = 0.5 * (a + b)
+        a, b = (mid, b) if fast(mid) < -1.0 else (a, mid)
+    return b
+
+
 def lqr_offset(K_position, F_d, effectiveness=1.0):
     """Steady error of the LQR loop against a constant force: eta K_p e = -F_d."""
     return -F_d / (effectiveness * K_position)

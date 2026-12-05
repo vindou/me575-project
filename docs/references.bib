@@ -222,12 +222,17 @@
 % final report.
 % ---------------------------------------------------------------------------------------
 
+% Bibliographic data of the entries below were checked on 2026-12-04 against the sources
+% given in each note (Phase 3A). "Unconfirmed" marks what could not be read in a source.
+
 @book{astrom2008feedback,
   author    = {{\AA}str{\"o}m, Karl Johan and Murray, Richard M.},
   title     = {Feedback Systems: An Introduction for Scientists and Engineers},
   publisher = {Princeton University Press},
+  address   = {Princeton, NJ},
   year      = {2008},
-  note      = {PID control, integrator windup, Routh--Hurwitz. Not verified in this session.}
+  isbn      = {978-0-691-13576-2},
+  note      = {First edition. PID control (Chapter 10), integrator windup (Section 10.4). Routh--Hurwitz appears only as Exercise 4.16; cite franklin2015feedback for it. Verified against the authors' electronic edition, https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-complete_28Sep12.pdf}
 }
 
 @book{franklin2015feedback,
@@ -236,41 +241,52 @@
   publisher = {Pearson},
   edition   = {7},
   year      = {2015},
-  note      = {Pole placement, zero-order-hold discretization, anti-windup. Not verified in this session.}
+  isbn      = {978-0-13-349659-8},
+  note      = {Routh's stability criterion (Section 3.6.3), pole placement (Sections 7.5, 7.6), zero-order-hold equivalent (Section 8.3.2), integrator antiwindup (Section 9.3.1). Verified against the publisher's table of contents, https://scsolutions.com/?p=404. Publisher's address unconfirmed.}
 }
 
 @book{anderson1990optimal,
   author    = {Anderson, Brian D. O. and Moore, John B.},
   title     = {Optimal Control: Linear Quadratic Methods},
   publisher = {Prentice Hall},
+  address   = {Englewood Cliffs, NJ},
   year      = {1990},
-  note      = {Discrete-time LQR, algebraic Riccati equation, stabilizability and detectability conditions. Not verified in this session.}
+  isbn      = {0-13-638560-5},
+  note      = {Mainly continuous time; discrete-time regulators in Sections 2.4 and 5.7. Authors, title and publisher verified from the title page of the author-hosted scan (Prentice-Hall International edition, copyright 1989, ISBN 0-13-638651-2), https://users.cecs.anu.edu.au/~john/papers/BOOK/B03.PDF; the 1990 US edition and its ISBN are from the Open Library record. That the book states the stabilizability and detectability conditions is unconfirmed (section titles only).}
 }
 
 @book{bryson1975applied,
   author    = {Bryson, Arthur E. and Ho, Yu-Chi},
   title     = {Applied Optimal Control: Optimization, Estimation, and Control},
-  publisher = {Hemisphere},
+  publisher = {Hemisphere Publishing},
+  address   = {Washington, DC},
   year      = {1975},
-  note      = {Bryson's rule for choosing quadratic weights. Not verified in this session.}
+  isbn      = {0-470-11481-9},
+  doi       = {10.1201/9781315137667},
+  note      = {Revised printing (original: Blaisdell, 1969). Bibliographic data verified (Crossref, Internet Archive metadata). That "Bryson's rule" for the quadratic weights is stated in this book, and where, is UNCONFIRMED: the text could not be opened. Do not cite it for the rule without checking a copy.}
 }
 
 @book{rawlings2017mpc,
   author    = {Rawlings, James B. and Mayne, David Q. and Diehl, Moritz M.},
   title     = {Model Predictive Control: Theory, Computation, and Design},
   publisher = {Nob Hill Publishing},
+  address   = {Madison, WI},
   edition   = {2},
   year      = {2017},
-  note      = {Receding-horizon control, terminal cost and constraint conditions for stability and recursive feasibility, offset-free MPC. Not verified in this session.}
+  isbn      = {978-0-9759377-3-0},
+  note      = {Stability and stabilizing terminal conditions (Sections 2.4, 2.6), offset-free MPC (Sections 1.5, 5.5). Verified against the authors' copy, https://sites.engineering.ucsb.edu/~jbraw/mpc/}
 }
 
 @book{nocedal2006numerical,
   author    = {Nocedal, Jorge and Wright, Stephen J.},
   title     = {Numerical Optimization},
   publisher = {Springer},
+  address   = {New York, NY},
   edition   = {2},
   year      = {2006},
-  note      = {L-BFGS and line-search methods. Not verified in this session.}
+  isbn      = {978-0-387-30303-1},
+  doi       = {10.1007/978-0-387-40065-5},
+  note      = {Line-search methods (Chapter 3), limited-memory BFGS (Section 7.2). Verified, https://link.springer.com/book/10.1007/978-0-387-40065-5}
 }
 
 @article{williams2017mppi,
@@ -281,7 +297,8 @@
   number  = {2},
   pages   = {344--357},
   year    = {2017},
-  note    = {Canonical MPPI. Not verified in this session.}
+  doi     = {10.2514/1.G001921},
+  note    = {Canonical MPPI. Bibliographic data verified (Crossref). The journal text was not read; the preprint arXiv:1509.01149 describes the algorithm.}
 }
 
 @article{williams2018information,
@@ -292,5 +309,28 @@
   number  = {6},
   pages   = {1603--1622},
   year    = {2018},
-  note    = {Information-theoretic MPPI with the control-cost term in the weights. Not verified in this session.}
+  doi     = {10.1109/TRO.2018.2865891},
+  note    = {Information-theoretic MPPI. Bibliographic data and abstract verified (Crossref, arXiv:1707.02342). The statement about the control-cost term in the weights is unconfirmed (body not read).}
+}
+
+% --- added in Phase 3A ----------------------------------------------------------------
+
+@book{athans1966optimal,
+  author    = {Athans, Michael and Falb, Peter L.},
+  title     = {Optimal Control: An Introduction to the Theory and Its Applications},
+  publisher = {McGraw-Hill},
+  address   = {New York},
+  year      = {1966},
+  isbn      = {0-07-002413-8},
+  note      = {Time-optimal control of the double-integral plant (Section 7-2). Verified from catalogue records and the contents of the Dover reprint (ISBN 978-0-486-45328-6). The book's treatment of ASYMMETRIC acceleration bounds is unconfirmed; the asymmetric case used in this project is derived in docs/phase3a_analysis.md and does not rely on it.}
+}
+
+@book{slotine1991applied,
+  author    = {Slotine, Jean-Jacques E. and Li, Weiping},
+  title     = {Applied Nonlinear Control},
+  publisher = {Prentice Hall},
+  address   = {Englewood Cliffs, NJ},
+  year      = {1991},
+  isbn      = {0-13-040890-5},
+  note      = {Describing-function analysis (Chapter 5), including the saturation nonlinearity (Section 5.2). Verified from the title page and contents.}
 }

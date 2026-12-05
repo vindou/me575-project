@@ -1,0 +1,39 @@
+% Experiment B3: 5 mN at 0.1 to 1 mHz
+\begin{tabular}{lllllllllllllllllllllllll}
+\hline
+Controller & Family & $A_d$ mN & $f$ Hz & Outcome & $A_e$ mm & $G_d$ m/N & Predicted & Ratio & Phase deg & Predicted phase & $R^2$ & Residual mm & Change & Response & Bias mm & RMS mm & Zero thrust \% & Upper \% & No braking \% & Before onset mm & Periods & gain min & gain max & peak m \\
+\hline
+pid & nominal & 5 & 0.0001 & 1 objectives\_met & 3.843 & 0.769 & 0.769 & 1.000 & -129.0 & -129.0 & 1.0000 & 0.000102 & 2.49e-05 & periodic steady state & 0.00 & 2.72 & 0 & 0 & 0 & -- & 5 & 0.769 & 0.769 & 1 \\
+pid & nominal & 5 & 0.0002 & 1 objectives\_met & 5.246 & 1.049 & 1.049 & 1.000 & -149.2 & -149.2 & 1.0000 & 2.9e-07 & 3.62e-14 & periodic steady state & 0.00 & 3.71 & 0 & 0 & 0 & -- & 5 & 1.05 & 1.05 & 1 \\
+pid & nominal & 5 & 0.0005 & 1 objectives\_met & 6.014 & 1.203 & 1.203 & 1.000 & -169.8 & -169.8 & 1.0000 & 7.25e-07 & 1.73e-15 & periodic steady state & 0.00 & 4.25 & 0 & 0 & 0 & -- & 5 & 1.2 & 1.2 & 1 \\
+pid & nominal & 5 & 0.001 & 1 objectives\_met & 6.111 & 1.222 & 1.222 & 1.000 & 179.1 & 179.1 & 1.0000 & 1.45e-06 & 2.84e-16 & periodic steady state & 0.00 & 4.32 & 0 & 0 & 0 & -- & 5 & 1.22 & 1.22 & 1 \\
+pid & ensemble & 5 & 0.0001 & 1 objectives\_met & 9.217 & 1.843 & 1.843 & 1.000 & -133.1 & -133.1 & 1.0000 & 0.000941 & 9.68e-05 & periodic steady state & 0.00 & 6.52 & 0 & 0 & 0 & -- & 5 & 1.84 & 1.84 & 1 \\
+pid & ensemble & 5 & 0.0002 & 1 objectives\_met & 12.058 & 2.412 & 2.412 & 1.000 & -153.3 & -153.3 & 1.0000 & 2.9e-07 & 1.72e-12 & periodic steady state & 0.00 & 8.53 & 0 & 0 & 0 & -- & 5 & 2.41 & 2.41 & 1 \\
+pid & ensemble & 5 & 0.0005 & 1 objectives\_met & 13.415 & 2.683 & 2.683 & 1.000 & -173.7 & -173.7 & 1.0000 & 7.25e-07 & 2.59e-16 & periodic steady state & 0.00 & 9.49 & 0 & 0 & 0 & -- & 5 & 2.68 & 2.68 & 1 \\
+pid & ensemble & 5 & 0.001 & 1 objectives\_met & 13.429 & 2.686 & 2.686 & 1.000 & 173.9 & 173.9 & 1.0000 & 1.45e-06 & 5.17e-16 & periodic steady state & 0.00 & 9.50 & 0 & 0 & 0 & -- & 5 & 2.69 & 2.69 & 1 \\
+lqr & nominal & 5 & 0.0001 & 1 settled & 5.190 & 1.038 & 1.038 & 1.000 & 179.2 & 179.2 & 1.0000 & 1.45e-07 & 6.69e-16 & periodic steady state & 10.38 & 11.01 & 0 & 0 & 0 & -- & 5 & 1.04 & 1.04 & 1 \\
+lqr & nominal & 5 & 0.0002 & 1 settled & 5.188 & 1.038 & 1.038 & 1.000 & 178.4 & 178.4 & 1.0000 & 2.9e-07 & 8.36e-16 & periodic steady state & 10.38 & 11.01 & 0 & 0 & 0 & -- & 5 & 1.04 & 1.04 & 1 \\
+lqr & nominal & 5 & 0.0005 & 1 settled & 5.178 & 1.036 & 1.036 & 1.000 & 176.0 & 176.0 & 1.0000 & 7.25e-07 & 5.03e-16 & periodic steady state & 10.38 & 11.01 & 0 & 0 & 0 & -- & 5 & 1.04 & 1.04 & 1 \\
+lqr & nominal & 5 & 0.001 & 1 settled & 5.141 & 1.028 & 1.028 & 1.000 & 172.0 & 172.0 & 1.0000 & 1.45e-06 & 3.37e-16 & periodic steady state & 10.38 & 11.00 & 0 & 0 & 0 & -- & 5 & 1.03 & 1.03 & 1 \\
+lqr & ensemble & 5 & 0.0001 & 1 settled & 7.575 & 1.515 & 1.515 & 1.000 & 178.8 & 178.8 & 1.0000 & 1.45e-07 & 8.01e-16 & periodic steady state & 15.15 & 16.07 & 0 & 0 & 0 & -- & 5 & 1.52 & 1.52 & 1 \\
+lqr & ensemble & 5 & 0.0002 & 1 settled & 7.571 & 1.514 & 1.514 & 1.000 & 177.6 & 177.6 & 1.0000 & 2.9e-07 & 1.03e-15 & periodic steady state & 15.15 & 16.07 & 0 & 0 & 0 & -- & 5 & 1.51 & 1.51 & 1 \\
+lqr & ensemble & 5 & 0.0005 & 1 settled & 7.537 & 1.507 & 1.507 & 1.000 & 174.0 & 174.0 & 1.0000 & 7.25e-07 & 2.3e-16 & periodic steady state & 15.15 & 16.06 & 0 & 0 & 0 & -- & 5 & 1.51 & 1.51 & 1 \\
+lqr & ensemble & 5 & 0.001 & 1 settled & 7.419 & 1.484 & 1.484 & 1.000 & 168.2 & 168.2 & 1.0000 & 1.45e-06 & 1.05e-15 & periodic steady state & 15.15 & 16.04 & 0 & 0 & 0 & -- & 5 & 1.48 & 1.48 & 1 \\
+mpc & nominal & 5 & 0.0001 & 1 settled & 5.082 & 1.016 & -- & -- & 179.2 & -- & 1.0000 & 1.13e-06 & 3.7e-08 & periodic steady state & 10.17 & 10.78 & 0 & 0 & 0 & -- & 5 & 1.02 & 1.02 & 1 \\
+mpc & nominal & 5 & 0.0002 & 1 settled & 5.081 & 1.016 & -- & -- & 178.4 & -- & 1.0000 & 1.43e-06 & 2.67e-08 & periodic steady state & 10.17 & 10.78 & 0 & 0 & 0 & -- & 5 & 1.02 & 1.02 & 1 \\
+mpc & nominal & 5 & 0.0005 & 1 settled & 5.071 & 1.014 & -- & -- & 176.0 & -- & 1.0000 & 2.14e-06 & 8.25e-08 & periodic steady state & 10.17 & 10.78 & 0 & 0 & 0 & -- & 5 & 1.01 & 1.01 & 1 \\
+mpc & nominal & 5 & 0.001 & 1 settled & 5.035 & 1.007 & -- & -- & 172.0 & -- & 1.0000 & 1.51e-06 & 1.96e-08 & periodic steady state & 10.17 & 10.77 & 0 & 0 & 0 & -- & 5 & 1.01 & 1.01 & 1 \\
+mpc & ensemble & 5 & 0.0001 & 1 settled & 7.477 & 1.495 & -- & -- & 178.9 & -- & 0.9998 & 0.0711 & 0.000181 & periodic steady state & 15.15 & 16.05 & 0.002 & 0 & 0 & -- & 5 & 1.5 & 1.5 & 1 \\
+mpc & ensemble & 5 & 0.0002 & 1 settled & 7.472 & 1.494 & -- & -- & 177.7 & -- & 0.9998 & 0.0675 & 0.000725 & periodic steady state & 15.15 & 16.05 & 0.004 & 0 & 0 & -- & 5 & 1.49 & 1.49 & 1 \\
+mpc & ensemble & 5 & 0.0005 & 1 settled & 7.446 & 1.489 & -- & -- & 174.2 & -- & 0.9999 & 0.0558 & 0.0026 & periodic steady state & 15.15 & 16.04 & 0 & 0 & 0 & -- & 5 & 1.49 & 1.49 & 1 \\
+mpc & ensemble & 5 & 0.001 & 1 settled & 7.330 & 1.466 & -- & -- & 168.7 & -- & 0.9999 & 0.0506 & 0.00187 & periodic steady state & 15.16 & 16.02 & 0 & 0 & 0 & -- & 5 & 1.47 & 1.47 & 1 \\
+mppi & nominal & 5 & 0.0001 & 1 settled & 9.913 & 1.983 & -- & -- & 179.2 & -- & 0.9957 & 0.462 & 0.000807 & periodic steady state & 17.47 & 18.83 & 0 & 0 & 0 & -- & 5 & 1.98 & 1.98 & 1 \\
+mppi & nominal & 5 & 0.0002 & 1 settled & 9.912 & 1.982 & -- & -- & 178.4 & -- & 0.9957 & 0.459 & 0.00132 & periodic steady state & 17.47 & 18.83 & 0 & 0 & 0 & -- & 5 & 1.98 & 1.98 & 1 \\
+mppi & nominal & 5 & 0.0005 & 1 settled & 9.903 & 1.981 & -- & -- & 176.2 & -- & 0.9957 & 0.463 & 0.000587 & periodic steady state & 17.47 & 18.83 & 0 & 0 & 0 & -- & 5 & 1.98 & 1.98 & 1 \\
+mppi & nominal & 5 & 0.001 & 1 settled & 9.849 & 1.970 & -- & -- & 172.4 & -- & 0.9958 & 0.454 & 0.00173 & periodic steady state & 17.48 & 18.82 & 0 & 0 & 0 & -- & 5 & 1.97 & 1.97 & 1 \\
+mppi & ensemble & 5 & 0.0001 & 1 settled & 8.730 & 1.746 & -- & -- & 179.0 & -- & 0.9996 & 0.126 & 0.00168 & periodic steady state & 17.76 & 18.80 & 0 & 0 & 0 & -- & 5 & 1.75 & 1.75 & 1 \\
+mppi & ensemble & 5 & 0.0002 & 1 settled & 8.721 & 1.744 & -- & -- & 177.9 & -- & 0.9996 & 0.128 & 0.00157 & periodic steady state & 17.75 & 18.79 & 0 & 0 & 0 & -- & 5 & 1.74 & 1.74 & 1 \\
+mppi & ensemble & 5 & 0.0005 & 1 settled & 8.699 & 1.740 & -- & -- & 174.8 & -- & 0.9997 & 0.115 & 0.00373 & periodic steady state & 17.76 & 18.79 & 0 & 0 & 0 & -- & 5 & 1.74 & 1.74 & 1 \\
+mppi & ensemble & 5 & 0.001 & 1 settled & 8.589 & 1.718 & -- & -- & 169.6 & -- & 0.9997 & 0.109 & 0.000108 & periodic steady state & 17.75 & 18.76 & 0 & 0 & 0 & -- & 5 & 1.72 & 1.72 & 1 \\
+\hline
+\end{tabular}

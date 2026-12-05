@@ -1,0 +1,136 @@
+name: F_long_duration
+description: '12 000 s runs: the nominal scenario; a constant force of -20, -15, -5
+  or -2 mN; a true mass of 0.8 or 1.2 of nominal; a step of -5 or +5 mN added to the
+  force at t = 6000 s.
+
+  '
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 12000.0
+  metrics.steady_window_s: 300.0
+  disturbance.components:
+  - type: constant
+    force_N: -0.01
+  - type: step
+    force_N: 0.0
+    t_start_s: 6000.0
+controllers:
+- pid
+- lqr
+- mpc
+- mppi
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  force:
+    path:
+    - disturbance.components.0.force_N
+    values:
+    - -0.02
+    - -0.015
+    - -0.01
+    - -0.005
+    - -0.002
+    baseline: -0.01
+    label: External force
+    unit: N
+  mass:
+    path:
+    - true_plant.mass_kg
+    relative:
+    - 0.8
+    - 1.0
+    - 1.2
+    label: True mass / nominal mass
+    unit: '-'
+    baseline: 1.0
+  force_step:
+    path:
+    - disturbance.components.1.force_N
+    values:
+    - -0.005
+    - 0.0
+    - 0.005
+    baseline: 0.0
+    label: Force step at 6000 s
+    unit: N
+design:
+  type: sweep
+controller_seeds:
+  mppi:
+  - 0
+  - 1
+  - 2
+analysis:
+  windows:
+  - - 240.0
+    - 300.0
+  - - 540.0
+    - 600.0
+  - - 1200.0
+    - 1500.0
+  - - 2700.0
+    - 3000.0
+  - - 5700.0
+    - 6000.0
+  - - 6300.0
+    - 6600.0
+  - - 8700.0
+    - 9000.0
+  - - 11700.0
+    - 12000.0
+  events:
+  - name: step
+    component: 1
+    edge: start
+summary:
+  metrics:
+  - w0_mean_error_m
+  - w1_mean_error_m
+  - w2_mean_error_m
+  - w3_mean_error_m
+  - w4_mean_error_m
+  - w5_mean_error_m
+  - w6_mean_error_m
+  - w7_mean_error_m
+  - w0_rms_error_m
+  - w4_rms_error_m
+  - w7_rms_error_m
+  - w7_rms_velocity_m_s
+  - ss_drift_m_s
+  - impulse_N_s
+  - ev_step_peak_deviation_m
+  - ev_step_recovery_time_s
+execution:
+  workers: 12
+  chunk: 1
+  trajectories:
+    keep: all
+    stride: 40
+    replicates: 1
+  batch:
+  - pid
+  - lqr
+plots:
+- type: sensitivity
+  x: force
+  y: w7_mean_error_m
+  label: Mean error in the last 300 s (mm)
+  scale: 1000.0
+- type: sensitivity
+  x: force
+  y: w4_mean_error_m
+  label: Mean error at 5700 to 6000 s (mm)
+  scale: 1000.0
+- type: sensitivity
+  x: mass
+  y: w7_mean_error_m
+  label: Mean error in the last 300 s (mm)
+  scale: 1000.0
+output: results/phase3a/F_long_duration
+reduced_run: false
+replications:
+  n: 1
+  seed: 0
+  vary_by_condition: false

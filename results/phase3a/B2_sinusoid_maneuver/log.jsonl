@@ -1,0 +1,18 @@
+{"time_utc": "2026-12-05T00:04:17+00:00", "event": "start", "name": "B2_sinusoid_maneuver", "reduced": false, "conditions": 41, "duplicate_conditions_dropped": 0, "requests": 12, "runs": 492}
+{"time_utc": "2026-12-05T00:04:47+00:00", "event": "progress", "done": 209, "to_simulate": 492, "elapsed_s": 30.1}
+{"time_utc": "2026-12-05T00:05:27+00:00", "event": "progress", "done": 248, "to_simulate": 492, "elapsed_s": 69.9}
+{"time_utc": "2026-12-05T00:06:03+00:00", "event": "progress", "done": 272, "to_simulate": 492, "elapsed_s": 106.4}
+{"time_utc": "2026-12-05T00:06:35+00:00", "event": "progress", "done": 297, "to_simulate": 492, "elapsed_s": 138.3}
+{"time_utc": "2026-12-05T00:07:07+00:00", "event": "progress", "done": 321, "to_simulate": 492, "elapsed_s": 170.8}
+{"time_utc": "2026-12-05T00:07:47+00:00", "event": "progress", "done": 346, "to_simulate": 492, "elapsed_s": 210.3}
+{"time_utc": "2026-12-05T00:08:57+00:00", "event": "progress", "done": 371, "to_simulate": 492, "elapsed_s": 280.3}
+{"time_utc": "2026-12-05T00:09:28+00:00", "event": "progress", "done": 393, "to_simulate": 492, "elapsed_s": 311.0}
+{"time_utc": "2026-12-05T00:10:07+00:00", "event": "progress", "done": 395, "to_simulate": 492, "elapsed_s": 350.9}
+{"time_utc": "2026-12-05T00:10:59+00:00", "event": "progress", "done": 418, "to_simulate": 492, "elapsed_s": 402.0}
+{"time_utc": "2026-12-05T00:11:34+00:00", "event": "progress", "done": 430, "to_simulate": 492, "elapsed_s": 437.6}
+{"time_utc": "2026-12-05T00:12:15+00:00", "event": "progress", "done": 442, "to_simulate": 492, "elapsed_s": 478.2}
+{"time_utc": "2026-12-05T00:12:48+00:00", "event": "progress", "done": 455, "to_simulate": 492, "elapsed_s": 511.0}
+{"time_utc": "2026-12-05T00:13:24+00:00", "event": "progress", "done": 467, "to_simulate": 492, "elapsed_s": 547.9}
+{"time_utc": "2026-12-05T00:13:57+00:00", "event": "progress", "done": 485, "to_simulate": 492, "elapsed_s": 580.2}
+{"time_utc": "2026-12-05T00:14:08+00:00", "event": "progress", "done": 492, "to_simulate": 492, "elapsed_s": 591.6}
+{"time_utc": "2026-12-05T00:14:11+00:00", "event": "end", "conditions": 41, "duplicate_conditions_dropped": 0, "requests": 12, "runs": 492, "simulated_now": 492, "read_from_cache": 0, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 594.77, "worker_s": 6891.64}

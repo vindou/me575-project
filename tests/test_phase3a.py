@@ -296,6 +296,27 @@ def test_lqr_true_mass_changes_the_closed_loop(nominal):
                for s in (0.5, 0.7, 1.3, 2.0))
 
 
+@pytest.mark.parametrize("family", ["matched", "ensemble_matched"])
+def test_low_mass_alternation_starts_at_the_predicted_mass(nominal, family):
+    """The frozen LQR gain on a lighter plant: the thrust alternates at every update
+    below the mass at which the fast eigenvalue passes -1, and not above it."""
+    settings = load_controllers(ROOT / f"config/control/{family}.yaml")["lqr"]
+    controller = build_controller("lqr", nominal.nominal_plant, nominal.reference, settings)
+    K = controller.design["K"]
+    limit = analysis.flip_mass(lambda m: analysis.lqr_closed_loop(m, K, 0.5)[0], 1.0, 11.0)
+    assert 0.45 * 11.0 < limit < 0.55 * 11.0
+    assert limit == pytest.approx(K[1] * 0.5 / 2.0, rel=0.05)        # 1 - K_v T / m = -1
+    step = {}
+    for ratio in (0.45, 0.55):
+        scenario = regulation_scenario(nominal, [{"type": "constant", "force_N": -0.01}],
+                                       400.0, mass=11.0 * ratio)
+        result = simulate(scenario, controller)
+        thrust = np.asarray(result["F_applied"])[-1000::10]         # one sample per update
+        step[ratio] = float(np.mean(np.abs(np.diff(thrust))))
+    assert step[0.45] > 0.005            # alternates by more than 5 mN
+    assert step[0.55] < 1e-6
+
+
 def test_bang_coast_and_momentum():
     t = np.linspace(0.0, 80.0, 801)
     p, v, t_switch, t_total = analysis.bang_coast(1.0, 11.0, 0.1, -0.01, t)

@@ -28,7 +28,9 @@ cubesat_sim/
   ensemble_tuning.py   staged search over ensembles
   experiments.py       declarative experiments: specification, validation, expansion
   runner.py            runs an experiment and writes its dataset
-  stats.py             statistics of experiment datasets
+  stats.py             statistics of experiment datasets, outcome classes, nested aggregation
+  analysis.py          closed-form and linear analysis (local modes, offsets, disturbance
+                       response, maneuver references); used by no controller
   config.py            YAML scenarios and controller settings, validation
   viz.py               publication figures (matplotlib)
   viz_experiments.py   figures made from experiment datasets
@@ -41,10 +43,13 @@ config/
   ensembles/           ensemble specification and the recorded scenario sets
   evaluation/          which families and sets a comparison uses
   experiments/         experiment specifications (templates of the Phase 3 studies)
+  experiments/phase3a/ the Phase 3A experiments as executed
 experiments/           Phase 1: tune_controllers.py, nominal.py, investigate.py
                        Phase 2A: make_ensembles.py, tune_ensemble.py, evaluate_designs.py,
                        mppi_sampling_check.py
                        Phase 2B: run_experiment.py, plot_experiment.py
+                       Phase 3A: phase3a_consistency.py, phase3a_audit.py,
+                       phase3a_analysis.py
 notebooks/             marimo notebooks (compare_controllers.py, view_run.py,
                        explore_experiment.py)
 tests/                 pytest suite
@@ -303,6 +308,15 @@ experiment YAML ──load_spec──► specification ──expand──► con
 - **`runner.py`** writes the dataset and its provenance and is the only place that
   knows the file layout.
 - **`stats.py`** and **`viz_experiments.py`** work on run rows and never simulate.
+
+Phase 3A added, without changing any controller or the simulator: the outcome classes
+(`stats.classify`), the two-level aggregation over controller seeds and environments
+(`stats.aggregate_replications`, `risk_levels`, `cluster_bootstrap`), more recovery and
+harmonic-window metrics, thinned trajectory files with the controllers' scalar
+diagnostics, one-condition baselines in grids (`inactive`), and hashes of the control
+files and designs in the provenance. `analysis.py` holds the linear analysis; it is
+imported only by the analysis script and the tests. The methodology that fixes how these
+are used is [phase3a_methodology.md](phase3a_methodology.md).
 
 The complete schema, the dataset and the templates are described in
 [experiments.md](experiments.md); metrics and statistics in
