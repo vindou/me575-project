@@ -1,0 +1,42 @@
+# Phase 3B, Experiment H: white Gaussian velocity measurement noise, perfect position.
+# Supersedes config/experiments/06_velocity_noise.yaml (same changes as Experiment G).
+name: H_velocity_noise
+description: >
+  Nominal plant, -10 mN, 1 m step. Velocity noise standard deviation 0 to 4 mm/s
+  (0 to 10 % of the 0.04 m/s scale); 0.5 mm/s is the upper end of the Phase 2A training
+  range. Same 20 realizations as Experiment G (the velocity component of the same
+  streams), scaled.
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+  measurement: {type: gaussian_noise, position_std_m: 0.0, velocity_std_m_s: 0.0}
+controllers: [pid, lqr, mpc, mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  velocity_noise:
+    path: measurement.velocity_std_m_s
+    values: [0.0, 0.00004, 0.0001, 0.0002, 0.0004, 0.0005, 0.0008, 0.002, 0.004]
+    baseline: 0.0
+    label: Velocity noise SD
+    unit: m/s
+design: {type: sweep}
+replications: {n: 20, seed: 3201}
+controller_seeds: {mppi: [0, 1]}
+analysis:
+  windows: [[300.0, 600.0]]
+  envelope: {velocity_noise: [0.0, 0.0005]}
+summary:
+  metrics: [w0_mean_error_m, w0_std_error_m, w0_rms_error_m, w0_rms_velocity_m_s, w0_in_band_fraction,
+            w0_thrust_std_N, w0_thrust_variation_N_per_s, w0_sat_lower_fraction,
+            w0_sat_upper_fraction, w0_control_energy_N2_s, w0_thrust_lag1_autocorrelation,
+            w0_thrust_nyquist_fraction, w0_thrust_mean_N, settling_time_s, ss_rms_error_m]
+execution: {workers: 12, chunk: 4, trajectories: {keep: conditions, replicates: 1, stride: 5,
+                               conditions: [c0002, c0005, c0007]}}
+plots:
+  - {type: sensitivity, x: velocity_noise, y: w0_rms_error_m}
+  - {type: sensitivity, x: velocity_noise, y: w0_thrust_variation_N_per_s}
+  - {type: success, x: velocity_noise, rate: settled}
+  - {type: saturation, x: velocity_noise}
+output: results/phase3b/H_velocity_noise

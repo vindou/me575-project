@@ -9,6 +9,10 @@ step = p_ref - p_0, dt the plant step and T = t[N]:
   mean_error_m, rms_error_m   mean and RMS of e over the whole run
   ss_mean_error_m             mean of e over the steady window  t >= T - steady_window_s
   ss_rms_error_m              sqrt(mean e^2) over the steady window
+  ss_std_error_m              standard deviation of e over the steady window, so that
+                              ss_rms_error_m^2 = ss_mean_error_m^2 + ss_std_error_m^2
+  ss_in_band_fraction         fraction of the steady-window samples with |e| and
+                              |v - v_ref| inside the settling tolerances
   ss_rms_velocity_m_s         sqrt(mean (v - v_ref)^2) over the steady window
   ss_max_abs_error_m          max |e| over the steady window
   ss_drift_m_s                residual drift: least-squares slope of e over the steady window
@@ -25,6 +29,11 @@ step = p_ref - p_0, dt the plant step and T = t[N]:
   iae_m_s                     integral of |e| dt (trapezoid)
   ise_m2_s                    integral of e^2 dt (trapezoid)
   peak_speed_m_s              max |v_k|
+  peak_forward_speed_m_s      max_k sign(step) v_k: the largest speed towards the reference
+  time_at_peak_forward_speed_s, error_at_peak_forward_speed_m
+                              time of that maximum and the distance left to the reference
+                              there, sign(step) e. Taken as the onset of braking: the net
+                              force changes sign at this instant        (NaN if step = 0)
   impulse_N_s                 sum F_applied[k] dt   (exact: thrust is piecewise constant).
                               Thrust impulse only; not a propellant mass (no Isp model)
   control_energy_N2_s         sum F_applied[k]^2 dt
@@ -75,6 +84,8 @@ UNITS = {
     "sat_upper_fraction": "-", "sat_lower_fraction": "-", "thrust_mean_N": "N",
     "thrust_std_N": "N", "thrust_max_N": "N", "time_no_braking_s": "s",
     "time_no_forward_s": "s", "bounded": "bool",
+    "ss_std_error_m": "m", "ss_in_band_fraction": "-", "peak_forward_speed_m_s": "m/s",
+    "time_at_peak_forward_speed_s": "s", "error_at_peak_forward_speed_m": "m",
 }
 
 
@@ -145,6 +156,10 @@ def compute_metrics(arrays, settings=None, F_cap=None):
     out["ss_mean_error_m"] = float(np.mean(e[window]))
     out["ss_rms_error_m"] = float(np.sqrt(np.mean(e[window] ** 2)))
     out["ss_rms_velocity_m_s"] = float(np.sqrt(np.mean(ev[window] ** 2)))
+    out["ss_std_error_m"] = float(np.std(e[window]))
+    out["ss_in_band_fraction"] = float(np.mean(
+        (np.abs(e[window]) <= s["position_tolerance_m"])
+        & (np.abs(ev[window]) <= s["velocity_tolerance_m_s"])))
     out["mean_error_m"] = float(np.mean(e))
     out["rms_error_m"] = float(np.sqrt(np.mean(e**2)))
     out["ss_max_abs_error_m"] = float(np.max(np.abs(e[window])))
@@ -165,6 +180,10 @@ def compute_metrics(arrays, settings=None, F_cap=None):
         t_low = _first_crossing(t, progress, s["rise_low"])
         t_high = _first_crossing(t, progress, s["rise_high"])
         out["rise_time_s"] = t_high - t_low
+        k_peak = int(np.argmax(sign * v))
+        out["peak_forward_speed_m_s"] = float(sign * v[k_peak])
+        out["time_at_peak_forward_speed_s"] = float(t[k_peak])
+        out["error_at_peak_forward_speed_m"] = float(sign * e[k_peak])
 
     outside = np.flatnonzero((np.abs(e) > s["position_tolerance_m"])
                              | (np.abs(ev) > s["velocity_tolerance_m_s"]))
@@ -196,20 +215,90 @@ def compute_metrics(arrays, settings=None, F_cap=None):
     return out
 
 
-def window_metrics(arrays, t_start, t_end):
-    """Tracking over the time window [t_start, t_end] of a run: mean, RMS and largest
-    absolute position error and RMS velocity error (true state). Used to compare a
-    finite-window accuracy with a later one in long runs."""
+def window_metrics(arrays, t_start, t_end, settings=None):
+    """Tracking and actuation over the time window [t_start, t_end] of a run (true state,
+    applied thrust). Used to compare a finite-window accuracy with a later one in long
+    runs and as the regulation evaluation window of the noise experiments.
+
+      mean_error_m, std_error_m, rms_error_m   signed bias, fluctuation about it and
+                              their combination: rms^2 = mean^2 + std^2
+      max_abs_error_m, rms_velocity_m_s
+      in_band_fraction        fraction of the samples with |e| and |v - v_ref| inside the
+                              settling tolerances of `settings`
+
+    and, if the arrays hold the thrust, from the plant intervals that start in the window:
+
+      thrust_mean_N, thrust_std_N   mean of the applied thrust and RMS fluctuation about it
+      command_std_N           the same fluctuation of the unclipped command u_cmd
+      thrust_variation_N_per_s      sum |F_j - F_(j-1)| over successive controller updates
+                              divided by the window length
+      control_energy_N2_s     sum F^2 dt
+      sat_upper_fraction, sat_lower_fraction   fraction of the time with the command at
+                              or above F_max, at or below zero
+      thrust_lag1_autocorrelation   sum x_j x_(j+1) / sum x_j^2 of the update sequence
+                              x_j = F_j - mean F. -1 for a pure period-two alternation,
+                              near 0 for uncorrelated fluctuations (NaN for constant thrust)
+      thrust_nyquist_fraction fraction of the power of x_j (periodogram, mean removed) at
+                              frequencies of at least 0.9 times the Nyquist frequency of
+                              the controller. About 0.1 for a white sequence, 1 for a pure
+                              period-two alternation (NaN for constant thrust)
+
+    These describe the thrust sequence; an alternating or noisy command is not by itself
+    an instability."""
+    s = metric_settings(settings)
     t = np.asarray(arrays["t"], dtype=float)
     inside = (t >= t_start - 1e-9) & (t <= t_end + 1e-9)
     if not np.any(inside):
         raise ValueError(f"the window [{t_start}, {t_end}] s holds no samples")
     e = (np.asarray(arrays["p_ref"], dtype=float) - np.asarray(arrays["p"], dtype=float))[inside]
     ev = (np.asarray(arrays["v"], dtype=float) - np.asarray(arrays["v_ref"], dtype=float))[inside]
-    return {"t_start_s": float(t_start), "t_end_s": float(t_end),
-            "mean_error_m": float(np.mean(e)), "rms_error_m": float(np.sqrt(np.mean(e**2))),
-            "max_abs_error_m": float(np.max(np.abs(e))),
-            "rms_velocity_m_s": float(np.sqrt(np.mean(ev**2)))}
+    out = {"t_start_s": float(t_start), "t_end_s": float(t_end),
+           "mean_error_m": float(np.mean(e)), "rms_error_m": float(np.sqrt(np.mean(e**2))),
+           "max_abs_error_m": float(np.max(np.abs(e))),
+           "rms_velocity_m_s": float(np.sqrt(np.mean(ev**2))),
+           "std_error_m": float(np.std(e)),
+           "in_band_fraction": float(np.mean((np.abs(e) <= s["position_tolerance_m"])
+                                             & (np.abs(ev) <= s["velocity_tolerance_m_s"])))}
+    if "F_applied" not in arrays:
+        return out
+    steps = (t[:-1] >= t_start - 1e-9) & (t[:-1] < t_end - 1e-9)
+    if not np.any(steps):
+        return out
+    F = np.asarray(arrays["F_applied"], dtype=float)
+    dt = float(t[1] - t[0])
+    out.update(thrust_mean_N=float(np.mean(F[steps])), thrust_std_N=float(np.std(F[steps])),
+               control_energy_N2_s=float(np.sum(F[steps] ** 2) * dt))
+    if "u_cmd" in arrays:
+        out["command_std_N"] = float(np.std(np.asarray(arrays["u_cmd"], dtype=float)[steps]))
+    for name in ("sat_upper", "sat_lower"):
+        if name in arrays:
+            out[f"{name}_fraction"] = float(np.mean(np.asarray(arrays[name])[steps]))
+    update = np.asarray(arrays["update"], dtype=bool) if "update" in arrays \
+        else np.ones(F.size, dtype=bool)
+    out.update(thrust_sequence_metrics(F[steps & update]))
+    out["thrust_variation_N_per_s"] = out.pop("variation_N") / (np.count_nonzero(steps) * dt)
+    return out
+
+
+def thrust_sequence_metrics(sequence, band=0.9):
+    """Diagnostics of a thrust sequence sampled once per controller update:
+    variation_N = sum |F_j - F_(j-1)|, thrust_lag1_autocorrelation and
+    thrust_nyquist_fraction (see window_metrics). The last two are NaN for fewer than 8
+    samples or a constant sequence."""
+    F = np.asarray(sequence, dtype=float)
+    out = {"variation_N": float(np.sum(np.abs(np.diff(F)))) if F.size > 1 else 0.0,
+           "thrust_lag1_autocorrelation": math.nan, "thrust_nyquist_fraction": math.nan}
+    x = F - np.mean(F) if F.size else F
+    power = float(np.sum(x**2))
+    if F.size < 8 or power <= 1e-24 * F.size:
+        return out
+    out["thrust_lag1_autocorrelation"] = float(np.sum(x[1:] * x[:-1]) / power)
+    spectrum = np.abs(np.fft.rfft(x)) ** 2
+    spectrum[1:(F.size + 1) // 2] *= 2.0            # one-sided: double all but DC, Nyquist
+    frequency = np.fft.rfftfreq(F.size)             # cycles per update; Nyquist = 0.5
+    out["thrust_nyquist_fraction"] = float(np.sum(spectrum[frequency >= band * 0.5 - 1e-12])
+                                           / np.sum(spectrum[1:]))
+    return out
 
 
 def result_metrics(result, settings=None):

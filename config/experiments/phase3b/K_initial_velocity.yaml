@@ -1,0 +1,65 @@
+# Phase 3B, Experiment K: initial velocity.
+# Supersedes the initial-velocity part of
+# config/experiments/10_displacement_initial_condition.yaml.
+name: K_initial_velocity
+description: >
+  (1) Initial velocity -0.04 to +0.04 m/s at the nominal 1 m step (training range
+  +/-0.01 m/s). At -10 mN and 11 kg the stopping distance from +0.04 m/s is 0.88 m, so
+  no level makes overshoot unavoidable at 1 m. (2) Six conditions with a 0.25 or 0.5 m
+  step and +0.02, +0.03 or +0.04 m/s, of which four have an unavoidable overshoot
+  m v0^2 / (2 |F_d|) - step > 0. (3) A translation check: the same 1 m step starting at
+  3 m instead of 0 m, from rest and from +0.02 m/s. Initial position error is not varied
+  separately: with the mass at rest it is the displacement of Experiment J.
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 900.0
+controllers: [pid, lqr, mpc, mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  initial_velocity:
+    path: initial_state.velocity_m_s
+    values: [-0.04, -0.02, -0.01, 0.0, 0.01, 0.02, 0.03, 0.04]
+    baseline: 0.0
+    label: Initial velocity
+    unit: m/s
+  displacement:
+    path: reference.position_m
+    values: [0.25, 0.5, 1.0]
+    baseline: 1.0
+    label: Displacement
+    unit: m
+  translation:
+    baseline: none
+    label: Translation
+    levels:
+      - {label: none, set: {}}
+      - {label: 3 m, set: {initial_state.position_m: 3.0, reference.position_m: 4.0}}
+design:
+  type: list
+  conditions:
+    - {}
+    - {initial_velocity: -0.04}
+    - {initial_velocity: -0.02}
+    - {initial_velocity: -0.01}
+    - {initial_velocity: 0.01}
+    - {initial_velocity: 0.02}
+    - {initial_velocity: 0.04}
+    - {initial_velocity: 0.02, displacement: 0.25}
+    - {initial_velocity: 0.03, displacement: 0.25}
+    - {initial_velocity: 0.04, displacement: 0.25}
+    - {initial_velocity: 0.02, displacement: 0.5}
+    - {initial_velocity: 0.03, displacement: 0.5}
+    - {initial_velocity: 0.04, displacement: 0.5}
+    - {translation: 3 m}
+    - {initial_velocity: 0.02, translation: 3 m}
+controller_seeds: {mppi: [0, 1, 2]}
+analysis:
+  envelope: {initial_velocity: [-0.01, 0.01], displacement: [0.5, 2.0]}
+summary:
+  metrics: [settling_time_s, overshoot_m, overshoot_fraction, peak_abs_error_m,
+            peak_speed_m_s, peak_forward_speed_m_s, ss_mean_error_m, ss_rms_error_m,
+            impulse_N_s, control_energy_N2_s, control_variation_N]
+execution: {workers: 12, chunk: 2, trajectories: {keep: all, stride: 4}}
+output: results/phase3b/K_initial_velocity

@@ -1,0 +1,48 @@
+# Phase 3B, Experiment I: position and velocity noise together.
+# Supersedes config/experiments/07_joint_noise.yaml. Only the 25 conditions with both
+# channels active are run here. The conditions with one channel at zero are identical to
+# runs of Experiments G and H (same scenario, same replication seed 3201, MPPI seed 0)
+# and are taken from those datasets by experiments/phase3b_analysis.py, which gives the
+# full 6 x 6 grid: position 0, 1, 5, 10, 20, 50 mm x velocity 0, 0.1, 0.2, 0.5, 0.8,
+# 2 mm/s.
+name: I_joint_noise
+description: >
+  Grid of position noise (1, 5, 10, 20, 50 mm) and velocity noise (0.1, 0.2, 0.5, 0.8,
+  2 mm/s), independent channels, nominal plant, -10 mN, 1 m step.
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 600.0
+  measurement: {type: gaussian_noise, position_std_m: 0.0, velocity_std_m_s: 0.0}
+controllers: [pid, lqr, mpc, mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  position_noise:
+    path: measurement.position_std_m
+    values: [0.001, 0.005, 0.01, 0.02, 0.05]
+    baseline: 0.0
+    label: Position noise SD
+    unit: m
+  velocity_noise:
+    path: measurement.velocity_std_m_s
+    values: [0.0001, 0.0002, 0.0005, 0.0008, 0.002]
+    baseline: 0.0
+    label: Velocity noise SD
+    unit: m/s
+design: {type: grid}
+replications: {n: 20, seed: 3201}
+controller_seeds: {mppi: [0]}
+analysis:
+  windows: [[300.0, 600.0]]
+  envelope: {position_noise: [0.0, 0.005], velocity_noise: [0.0, 0.0005]}
+summary:
+  metrics: [w0_mean_error_m, w0_std_error_m, w0_rms_error_m, w0_rms_velocity_m_s, w0_in_band_fraction,
+            w0_thrust_std_N, w0_thrust_variation_N_per_s, w0_sat_lower_fraction,
+            w0_sat_upper_fraction, w0_control_energy_N2_s, w0_thrust_lag1_autocorrelation,
+            w0_thrust_nyquist_fraction, w0_thrust_mean_N, settling_time_s, ss_rms_error_m]
+execution: {workers: 12, chunk: 4}
+plots:
+  - {type: heatmap, x: position_noise, y: velocity_noise, z: w0_rms_error_m, log_color: true}
+  - {type: success_map, x: position_noise, y: velocity_noise, rate: settled}
+output: results/phase3b/I_joint_noise

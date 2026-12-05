@@ -1,0 +1,27 @@
+# Phase 3B, Experiment L: all uncertainties together, inside the Phase 2A training ranges,
+# on a NEW scenario set (config/ensembles/phase3b/envelope.yaml, seed 20261201, checked
+# to share no seed, id or operating point with the Phase 2A train, validation,
+# regulation, test and regulation-test sets). Duration 300 s as in the Phase 2A sets, so
+# that the Phase 2A per-run objective applies unchanged.
+name: L_combined_envelope
+description: >
+  128 Sobol scenarios over true mass, constant force, displacement, thrust effectiveness,
+  initial velocity and both noise levels, each with its own recorded noise seed.
+base: config/scenarios/nominal_matched.yaml
+controllers: [pid, lqr, mpc, mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+design: {type: ensemble, file: config/ensembles/phase3b/envelope.yaml}
+controller_seeds: {mppi: [0, 1]}
+analysis:
+  windows: [[240.0, 300.0]]
+summary:
+  metrics: [iae_m_s, ss_rms_error_m, ss_mean_error_m, ss_std_error_m, settling_time_s,
+            overshoot_fraction, impulse_N_s, control_variation_N, ss_in_band_fraction]
+  group_by: [controller, family]
+execution: {workers: 12, chunk: 4}
+plots:
+  - {type: distribution, y: ss_rms_error_m, log_y: true}
+  - {type: paired, y: iae_m_s, a: nominal, b: ensemble}
+output: results/phase3b/L_combined_envelope

@@ -1,0 +1,38 @@
+# Phase 3B, Experiment J: commanded displacement.
+# Supersedes the displacement part of config/experiments/10_displacement_initial_condition.yaml
+# (changes: levels 0.1 to 5 m, 900 s runs, braking-onset metrics).
+name: J_displacement
+description: >
+  The reference displacement is the only varied quantity (nominal plant, -10 mN, from
+  rest, perfect measurements). Phase 2A training range: 0.5 to 2 m. The settling band
+  (20 mm, 2 mm/s) and the objective thresholds do not scale with the displacement.
+base: config/scenarios/nominal_matched.yaml
+overrides:
+  simulation.duration_s: 900.0
+controllers: [pid, lqr, mpc, mppi]
+families:
+  nominal: config/control/matched.yaml
+  ensemble: config/control/ensemble_matched.yaml
+factors:
+  displacement:
+    path: reference.position_m
+    values: [0.1, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0]
+    baseline: 1.0
+    label: Displacement
+    unit: m
+design: {type: sweep}
+controller_seeds: {mppi: [0, 1, 2]}
+analysis:
+  windows: [[840.0, 900.0]]
+  envelope: {displacement: [0.5, 2.0]}
+summary:
+  metrics: [rise_time_s, settling_time_s, overshoot_m, overshoot_fraction, peak_speed_m_s,
+            peak_forward_speed_m_s, error_at_peak_forward_speed_m, ss_mean_error_m,
+            ss_rms_error_m, impulse_N_s, control_energy_N2_s, control_variation_N,
+            sat_upper_fraction, sat_lower_fraction, time_sat_upper_s, iae_m_s]
+execution: {workers: 12, chunk: 2, trajectories: {keep: all, stride: 4}}
+plots:
+  - {type: sensitivity, x: displacement, y: settling_time_s, log_x: true}
+  - {type: sensitivity, x: displacement, y: overshoot_fraction, log_x: true}
+  - {type: success, x: displacement, rate: settled, log_x: true}
+output: results/phase3b/J_displacement

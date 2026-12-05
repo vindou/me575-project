@@ -187,3 +187,116 @@ def coast_overshoot(error, velocity, mass, F_d):
 def pulse_velocity_change(force, duration, mass):
     """Momentum balance: an uncompensated force pulse changes the velocity by F t / m."""
     return force * duration / mass
+
+
+# --- measurement noise (Phase 3B) -----------------------------------------------------------
+#
+# The controller sees p_hat = p + n_p and v_hat = v + n_v, so e_hat = e - n_p and
+#
+#     u[k] = k z[k] + g n[k],      z[k+1] = A z[k] + B n[k],      n = (n_p, n_v)
+#
+# with A the noise-free closed loop above. n[k] is white with covariance
+# S = diag(sigma_p^2, sigma_v^2) and independent of z[k].
+
+def pid_noise_model(mass, Kp, Ki, Kd, T, effectiveness=1.0):
+    """(A, B, k, g) of the PID loop driven by measurement noise, z = (e, v, I). The noisy
+    error also enters the integral state: I[k+1] = I[k] + T (e[k] - n_p[k])."""
+    A, _ = pid_closed_loop(mass, Kp, Ki, Kd, T, effectiveness)
+    b, _ = _plant_columns(mass, T, effectiveness)
+    k, g = np.array([Kp, -Kd, Ki]), np.array([-Kp, -Kd])
+    B = np.zeros((3, 2))
+    B[:2, :] = np.outer(b, g)
+    B[2, 0] = -T
+    return A, B, k, g
+
+
+def lqr_noise_model(mass, K, T, effectiveness=1.0):
+    """(A, B, k, g) of the fixed-gain loop u = K_p e_hat - K_v v_hat, z = (e, v)."""
+    A, _ = lqr_closed_loop(mass, K, T, effectiveness)
+    b, _ = _plant_columns(mass, T, effectiveness)
+    k, g = np.array([K[0], -K[1]]), np.array([-K[0], -K[1]])
+    return A, np.outer(b, g), k, g
+
+
+def direct_command_std(Kp, Kv, sigma_p, sigma_v):
+    """Standard deviation of the noise term of the command alone,
+    sqrt(Kp^2 sigma_p^2 + Kv^2 sigma_v^2): the direct amplification, before the loop
+    responds."""
+    return math.hypot(Kp * sigma_p, Kv * sigma_v)
+
+
+def noise_response(model, sigma_p, sigma_v, mass, T, dt=None, effectiveness=1.0):
+    """Stationary second moments of an unsaturated, Schur-stable loop driven by white
+    measurement noise. model = (A, B, k, g) from pid_noise_model or lqr_noise_model.
+
+    P solves the discrete Lyapunov equation P = A P A' + B S B'. Returned:
+
+      std_error_m, std_velocity_m_s   of the true state at the update instants
+      std_error_sampled_m, std_velocity_sampled_m_s   RMS over the plant samples of a
+                         controller period (step dt, default T), as metrics.py measures
+      std_command_N      sqrt(k P k' + g S g')
+      direct_std_N       sqrt(g S g'), the direct term alone
+      lag1_autocorrelation   Cov(u[k+1], u[k]) / Var(u) = (k A P k' + k B S g') / Var(u)
+      variation_N_per_s  E|u[k+1] - u[k]| / T = sqrt(2 / pi) sqrt(2 (Var u - Cov)) / T
+                         (Gaussian)
+      P                  the state covariance
+
+    Raises ValueError if the loop is not Schur stable."""
+    from scipy.linalg import solve_discrete_lyapunov
+    A, B, k, g = model
+    if np.max(np.abs(np.linalg.eigvals(A))) >= 1.0:
+        raise ValueError("the loop is not Schur stable; no stationary covariance")
+    S = np.diag([sigma_p**2, sigma_v**2])
+    P = solve_discrete_lyapunov(A, B @ S @ B.T)
+    var_u = float(k @ P @ k + g @ S @ g)
+    cov_u = float(k @ A @ P @ k + k @ B @ S @ g)
+    n = 1 if dt is None else int(round(T / dt))
+    var_e, var_v = 0.0, 0.0
+    for i in range(n):
+        tau = i * T / n
+        ce, cv = -effectiveness * tau**2 / (2.0 * mass), effectiveness * tau / mass
+        row_e, row_v = np.zeros(A.shape[0]), np.zeros(A.shape[0])
+        row_e[:2], row_v[1] = [1.0, -tau], 1.0
+        row_e, row_v = row_e + ce * k, row_v + cv * k
+        var_e += float(row_e @ P @ row_e + ce**2 * (g @ S @ g)) / n
+        var_v += float(row_v @ P @ row_v + cv**2 * (g @ S @ g)) / n
+    return {"std_error_m": math.sqrt(P[0, 0]), "std_velocity_m_s": math.sqrt(P[1, 1]),
+            "std_error_sampled_m": math.sqrt(var_e), "std_velocity_sampled_m_s": math.sqrt(var_v),
+            "std_command_N": math.sqrt(var_u), "direct_std_N": math.sqrt(float(g @ S @ g)),
+            "lag1_autocorrelation": cov_u / var_u if var_u > 0.0 else math.nan,
+            "variation_N_per_s": math.sqrt(2.0 / math.pi)
+            * math.sqrt(max(0.0, 2.0 * (var_u - cov_u))) / T,
+            "P": P}
+
+
+def clipped_gaussian_mean(mean, std, low=0.0):
+    """E[max(low, X)] for X ~ N(mean, std^2): the mean thrust when a Gaussian command is
+    clipped from below. It exceeds `mean`, so a loop without integral action must lower
+    its mean command, i.e. shift its mean error, to keep the mean thrust in balance."""
+    if std <= 0.0:
+        return max(low, mean)
+    from scipy.stats import norm
+    a = (mean - low) / std
+    return low + (mean - low) * norm.cdf(a) + std * norm.pdf(a)
+
+
+# --- braking distance -----------------------------------------------------------------------
+
+def stopping_distance(velocity, mass, F_d):
+    """Distance travelled before stopping with zero thrust from a forward velocity:
+    m v^2 / (2 |F_d|) (infinite if the force does not oppose the motion)."""
+    if velocity <= 0.0:
+        return 0.0
+    return math.inf if F_d >= 0.0 else mass * velocity**2 / (2.0 * abs(F_d))
+
+
+def braking_ratio(peak_velocity, mass, F_d, distance):
+    """beta = m v_peak^2 / (2 |F_d| distance): the stopping distance from the peak
+    velocity as a fraction of the commanded displacement."""
+    return stopping_distance(peak_velocity, mass, F_d) / distance
+
+
+def minimum_overshoot(distance, initial_velocity, mass, F_d):
+    """Overshoot no controller can avoid when the mass starts `distance` short of the
+    reference with a forward velocity: max(0, m v0^2 / (2 |F_d|) - distance)."""
+    return max(0.0, stopping_distance(initial_velocity, mass, F_d) - distance)

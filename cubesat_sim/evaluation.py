@@ -167,7 +167,9 @@ def run_job(job):
         try:
             metrics = result_metrics(result)
             if windows and metrics["finite"]:
-                metrics["windows"] = [window_metrics(result.arrays, a, b) for a, b in windows]
+                metrics["windows"] = [window_metrics(result.arrays, a, b,
+                                                     result.meta.get("metrics_settings"))
+                                      for a, b in windows]
             if analyses and analyses[i] and metrics["finite"]:
                 metrics.update(run_analysis(result, analyses[i]))
             if paths and paths[i]:

@@ -24,3 +24,7 @@ EXPORTED_COMMIT
 !results/phase3a/
 results/phase3a/*/cache.jsonl
 results/phase3a/*/trajectories/
+# Phase 3B: as Phase 3A
+!results/phase3b/
+results/phase3b/*/cache.jsonl
+results/phase3b/*/trajectories/

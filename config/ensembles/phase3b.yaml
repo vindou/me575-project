@@ -1,0 +1,42 @@
+# Scenario ensembles of Phase 3B (Experiments L and M). Generate with
+#   python experiments/make_ensembles.py config/ensembles/phase3b.yaml
+# Both sets are new: they are checked against every Phase 2A set (separate_from) for
+# shared seeds, scenario ids, operating points and noise seeds.
+# Ranges are engineering benchmark assumptions [ASSUMPTION]; the expanded ones are
+# hypothetical stress-test values, not spacecraft operating conditions from the literature.
+base: config/scenarios/nominal_matched.yaml
+method: sobol
+output: config/ensembles/phase3b
+separate_from:
+  - config/ensembles/phase2a/train.yaml
+  - config/ensembles/phase2a/validation.yaml
+  - config/ensembles/phase2a/regulation.yaml
+  - config/ensembles/phase2a/test.yaml
+  - config/ensembles/phase2a/regulation_test.yaml
+
+splits:
+  # Experiment L: the Phase 2A training ranges, 300 s as the Phase 2A sets
+  envelope:
+    n: 128
+    seed: 20261201
+    ranges:
+      mass_kg: [9.9, 12.1]
+      force_N: [-0.015, -0.005]
+      step_m: [0.5, 2.0]
+      effectiveness: [0.9, 1.1]
+      initial_velocity_m_s: [-0.01, 0.01]
+      position_noise_std_m: [0.0, 0.005]
+      velocity_noise_std_m_s: [0.0, 0.0005]
+  # Experiment M: expanded ranges, 900 s
+  expanded:
+    n: 256
+    seed: 20261202
+    duration_s: 900.0
+    ranges:
+      mass_kg: [7.7, 14.3]
+      force_N: [-0.025, -0.002]
+      step_m: [0.25, 5.0]
+      effectiveness: [0.7, 1.3]
+      initial_velocity_m_s: [-0.03, 0.03]
+      position_noise_std_m: [0.0, 0.02]
+      velocity_noise_std_m_s: [0.0, 0.002]

@@ -26,31 +26,41 @@ def main():
     made = {}
     for name, split in spec["splits"].items():
         made[name] = ensembles.sample_ensemble(
-            name, spec["base"], spec["ranges"], split["n"], split["seed"],
+            name, spec["base"], split.get("ranges", spec.get("ranges")), split["n"],
+            split["seed"],
             method=spec.get("method", "sobol"), anchor=split.get("anchor", False),
             duration_s=split.get("duration_s"), metrics=split.get("metrics"))
         ensembles.save_ensemble(made[name], out / f"{name}.yaml")
-    ensembles.check_separate(*made.values())
+    # a specification may give ranges per split, and name recorded sets that the new
+    # ones must be separate from (no shared seed, id, operating point or noise seed)
+    others = [ensembles.load_ensemble(path) for path in spec.get("separate_from", ())]
+    ensembles.check_separate(*others, *made.values())
 
     lines = [f"# Scenario ensembles ({spec_path.as_posix()})", "",
              "Derived quantities of every scenario (true plant and force): minimum time "
              "T* of the maneuver, duty cycle of the hold thrust, and the distance needed "
-             "to stop from the initial velocity as a fraction of the displacement.", "",
+             "to stop from the initial velocity as a fraction of the displacement. T* is "
+             "over the scenarios in which the mass can stop within the step; the last "
+             "column counts the others.", "",
              "| split | scenarios | duration [s] | T* min [s] | T* median [s] | T* max [s] | "
-             "hold duty min | hold duty max | stop distance / step, max |",
-             "|---|---|---|---|---|---|---|---|---|"]
+             "hold duty min | hold duty max | stop distance / step, max | "
+             "unavoidable overshoot |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for name, ensemble in made.items():
-        t_star, duty, stop = [], [], []
+        t_star, duty, stop, unstoppable = [], [], [], 0
         for row, scenario in zip(ensemble["scenarios"], ensembles.scenarios_of(ensemble)):
             plant, force = scenario.true_plant, row["force_N"]
-            t_star.append(minimum_time_maneuver(row["step_m"], plant, force,
-                                                v0=row["initial_velocity_m_s"])["t_total_s"])
+            try:
+                t_star.append(minimum_time_maneuver(
+                    row["step_m"], plant, force, v0=row["initial_velocity_m_s"])["t_total_s"])
+            except ValueError:        # cannot stop within the step: overshoot is unavoidable
+                unstoppable += 1
             duty.append(equilibrium(plant, force)["duty_eq"])
             v0 = max(row["initial_velocity_m_s"], 0.0)
             stop.append(stopping_distance(v0, plant, force) / row["step_m"])
-        lines.append(f"| {name} | {len(t_star)} | {ensemble['duration_s']:.0f} | "
+        lines.append(f"| {name} | {len(duty)} | {ensemble['duration_s']:.0f} | "
                      f"{min(t_star):.1f} | {np.median(t_star):.1f} | {max(t_star):.1f} | "
-                     f"{min(duty):.3f} | {max(duty):.3f} | {max(stop):.3f} |")
+                     f"{min(duty):.3f} | {max(duty):.3f} | {max(stop):.3f} | {unstoppable} |")
     (out / "summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
