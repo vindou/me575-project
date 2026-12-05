@@ -67,6 +67,7 @@ Two design families are kept side by side, both loaded through the same factory:
 | [docs/phase3c_methodology.md](docs/phase3c_methodology.md) | Phase 3C: frozen methodology for the computation, update-interval and sensitivity experiments, written before the runs; corrections found afterwards in its last section |
 | [docs/phase3c_analysis.md](docs/phase3c_analysis.md) | Phase 3C: derivations (operation counts, stability limits of the sampled loop, receding-horizon offset, optimality gap, MPPI weights) |
 | [docs/phase3c_results.md](docs/phase3c_results.md) | Phase 3C: timing, stability and sensitivity results, hypotheses, limitations |
+| [docs/project_reference.md](docs/project_reference.md) | **Phase 4A: consolidated technical reference for the final report** (all phases cross-checked, figure and table catalog, report outline, questions and answers, known inconsistencies, resource index). Start here |
 | [docs/literature_review.md](docs/literature_review.md), [docs/references.bib](docs/references.bib) | sources for parameters and methods |
 | [docs/architecture.md](docs/architecture.md) | code structure and interfaces |
 | [docs/verification.md](docs/verification.md) | test suite, what it covers, last recorded run |
@@ -142,8 +143,9 @@ controller designs are fixed.
 Each run writes a dataset (`runs.csv`, `summary.csv`, conditions, designs, provenance,
 log, optional trajectories, figures) to `results/experiments/<name>`; running the
 command again resumes it. The reduced versions of all 15 templates are in the
-repository under `results/experiments/*_reduced/`. The full Phase 3 matrices have not
-been run. See [docs/experiments.md](docs/experiments.md).
+repository under `results/experiments/*_reduced/`. These templates were not run in
+full: the full studies were run from the Phase 3A, 3B and 3C experiment files (sections
+below), which supersede them. See [docs/experiments.md](docs/experiments.md).
 
 ## Phase 3A experiments
 
