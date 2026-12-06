@@ -8,6 +8,12 @@
 > which it supersedes and which remain valid only as reduced-order results. The file was
 > named `docs/project_reference.md` until the full-scope recovery
 > (`docs/recovery_plan.md`).
+>
+> **Reading note (added in the documentation revision after the recovery).** Statements
+> below that "the thruster cannot brake" and that the opposing force is "the only
+> braking" hold for this fixed-attitude, one-axis model. They are not limits of the
+> integrated spacecraft, which can in principle reverse its thrust direction by
+> reorientation ([integrated_model.md](integrated_model.md), Section 4).
 
 # Project reference: one-axis CubeSat positioning with one-directional thrust
 

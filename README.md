@@ -4,7 +4,8 @@ A 6U CubeSat (11 kg) is controlled by **four reaction wheels** (attitude) and **
 body-fixed thruster that pushes in one direction only** (translation). The direction of
 the thrust in space is set by the attitude, so the two control problems are coupled: the
 spacecraft has to point before it can move, and thrust delivered while it points the
-wrong way leaves a lateral velocity that no actuator can remove.
+wrong way leaves a lateral velocity that can be removed only by re-pointing the thrust
+axis on purpose, which the controllers here do not do.
 
 Four controller families command all five actuators and are compared on the same
 simulated maneuvers:
@@ -25,7 +26,11 @@ plant parameters.
 result is a statement about flight readiness or six-degree-of-freedom controllability.
 The constant −10 mN force used in the benchmark is a hypothetical condition that gives
 the one-directional thruster something to brake against; it is not an orbital
-environment force.
+environment force. The controllers hold one fixed attitude reference and do not plan
+reorientations, so in these experiments braking comes only from that force. That is a
+limit of the prescribed task, not of the spacecraft: it could brake by turning its
+thrust axis around (at least 360 s at the 0.5 deg/s rate limit, by analysis; not
+simulated). See [docs/integrated_model.md](docs/integrated_model.md), Section 4.
 
 ## Where to start
 
@@ -33,7 +38,8 @@ environment force.
 |---|---|
 | [docs/project_reference.md](docs/project_reference.md) | **Consolidated technical reference of the integrated study.** Start here |
 | [docs/recovery_report.md](docs/recovery_report.md) | what the full-scope recovery did, what it found, what it superseded |
-| [docs/integrated_model.md](docs/integrated_model.md) | equations of motion, parameters, actuator limits, what the actuators cannot do |
+| [docs/integrated_model.md](docs/integrated_model.md) | equations of motion, parameters, actuator limits, actuator authority at four levels (actuator, one instant, prescribed task, spacecraft over a maneuver) |
+| [docs/literature_review.md](docs/literature_review.md) | literature basis of the spacecraft class, hardware and controllers; parameter provenance; claim-to-source table; references recommended for the report |
 | [docs/integrated_controllers.md](docs/integrated_controllers.md) | the four controller families and their derivations; what can be said about stability |
 | [docs/requirements.md](docs/requirements.md) | frozen requirements and benchmark objectives; hard limits against soft penalties |
 | [docs/integrated_tuning.md](docs/integrated_tuning.md) | objective, scenario ensembles, search, frozen designs |
@@ -53,11 +59,14 @@ runs; [docs/recovery_results.md](docs/recovery_results.md)):
 - Under a constant torque the PID holds the attitude; the others show an offset
   proportional to the torque, largest for MPPI.
 - MPC and MPPI thrust before the axis is aligned and leave 1.4 to 6.2 mm/s of lateral
-  speed that this spacecraft cannot remove.
+  speed that no controller removes afterwards (that would take a deliberate re-pointing).
 - On 32 held-out scenarios both PID designs and the ensemble MPC settle all of them, LQR
   two thirds, MPPI about one in nine.
-- No design can stop without an opposing force, finish a 90° slew within 600 s, or hold
-  attitude once the wheels are full; these are limits of the actuator set.
+- No design can stop without an opposing force or finish a 90° slew within 600 s. These
+  are limits of the prescribed task (fixed attitude reference, 0.5 deg/s rate limit) and
+  of controllers without maneuver planning, not of the spacecraft.
+- No design can hold attitude once the wheels are full; nothing in the model unloads
+  momentum.
 - Median update latencies on one shared host: 0.1 ms (PID, LQR), 11 to 13 ms (MPC), 91
   to 93 ms (MPPI), against a 500 ms update interval. Measurements, not guarantees.
 
@@ -148,8 +157,8 @@ and the controllers command the thruster only.
 
 A point mass (11 kg, 6U-class) moves along one axis. Its single thruster pushes in the
 positive direction only, between 0 and 0.1 N. A constant external force of −10 mN
-opposes it; this is a hypothetical benchmark condition, and it is the only way the
-vehicle can decelerate. Four controllers move the mass 1 m and hold it there:
+opposes it; this is a hypothetical benchmark condition, and in this fixed-attitude
+model it is the only way the vehicle can decelerate. Four controllers move the mass 1 m and hold it there:
 
 | Controller | Method |
 |---|---|
@@ -214,7 +223,8 @@ Two design families are kept side by side, both loaded through the same factory:
 | [docs/phase3c_analysis.md](docs/phase3c_analysis.md) | Phase 3C: derivations (operation counts, stability limits of the sampled loop, receding-horizon offset, optimality gap, MPPI weights) |
 | [docs/phase3c_results.md](docs/phase3c_results.md) | Phase 3C: timing, stability and sensitivity results, hypotheses, limitations |
 | [docs/project_reference_translational_only.md](docs/project_reference_translational_only.md) | Phase 4A: consolidated reference of the translational-only study (historical) |
-| [docs/literature_review.md](docs/literature_review.md), [docs/references.bib](docs/references.bib) | sources for parameters and methods |
+| [docs/literature_review.md](docs/literature_review.md) | literature basis of the integrated spacecraft, parameter provenance, claim-to-source table |
+| [docs/references.bib](docs/references.bib), [docs/source_verification.md](docs/source_verification.md) | BibTeX database (publication fields only); what was read of each source |
 | [docs/architecture.md](docs/architecture.md) | code structure and interfaces |
 | [docs/verification.md](docs/verification.md) | test suite, what it covers, last recorded run |
 

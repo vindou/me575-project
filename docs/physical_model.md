@@ -9,6 +9,13 @@ Labels: **[LITERATURE]** value from a cited source; **[ASSUMPTION]** engineering
 assumption of the project; **[HYPOTHETICAL]** benchmark condition that is not physically
 derived; **[DERIVED]** computed from the other values.
 
+> **Scope note (documentation revision after the full-scope recovery).** This document
+> describes the one-dimensional point-mass model of the translational study. That model
+> has no attitude, so within it the opposing force is the only way to decelerate. This
+> is a property of the reduced model and of a fixed thrust direction, not of the
+> integrated spacecraft, which can in principle reverse its thrust direction by
+> reorientation ([integrated_model.md](integrated_model.md), Section 4).
+
 ## 1. Governing equations
 
 A 6U CubeSat is modeled as a point mass moving along one axis. The state is
@@ -27,7 +34,7 @@ plant applies the limit itself, whatever the controller requests.
 
 This is not an orbital-mechanics or attitude model: there is no gravity gradient,
 Coriolis coupling, thrust-vector pointing or propellant mass change
-([literature_review.md](literature_review.md), Section 9).
+([literature_review.md](literature_review.md), Section 19).
 
 ### State-space form
 
@@ -77,7 +84,7 @@ Baseline configuration (`config/plant/cubesat_6u.yaml`,
 `config/scenarios/nominal_*.yaml`). These values are provisional project assumptions and
 were not changed in this phase.
 
-| Parameter | Value | Label | Literature assessment (details in literature_review.md, Section 6) |
+| Parameter | Value | Label | Literature assessment (details in literature_review.md, Section 16) |
 |---|---:|---|---|
 | Mass $m$ | 11 kg | ASSUMPTION | Plausible for a 6U (CubeSat Design Specification typical maximum 12 kg) |
 | Maximum thrust $F_{\max}$ | 0.1 N | ASSUMPTION | Plausible as one 0.1 N-class monopropellant thruster or several cold-gas thrusters; high for one cold-gas thruster |
@@ -89,7 +96,7 @@ were not changed in this phase.
 | Plant step $\Delta t$ | 0.05 s | ASSUMPTION | Of the order of a valve response time |
 | Duration | 300 s | ASSUMPTION | About 6 minimum-time maneuvers |
 
-Candidate values for later revisions are listed in literature_review.md, Section 7. They
+Candidate values for later revisions are listed in literature_review.md, Section 17. They
 can be adopted by editing the plant and scenario files; no code depends on the numbers.
 
 ## 3. Equilibrium and feasibility
@@ -200,7 +207,7 @@ The controllers are not told this force (controller_derivations.md, Section 1).
 
 ## 5. Limitations
 
-The main limitations (literature_review.md, Section 9, gives the full list and sources):
+The main limitations (literature_review.md, Section 19, gives the full list and sources):
 no relative orbital dynamics; no attitude dynamics or thrust-vector pointing; no pulse
 modulation, minimum impulse bit or valve delay; constant mass; a single axis; a
 unilateral thruster where flight systems use opposed thrusters; no sensor model in the

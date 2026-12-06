@@ -62,10 +62,14 @@ attitude-only model with the thruster off, wheel-set authority (9.24 mN·m per b
 6.53 mN·m in the worst direction; 34.6 mN·m·s per axis), local controllability (attitude
 6 of 6; full state 8 of 12 without thrust and 12 of 12 at the equilibrium thrust).
 
-Structural facts that no controller changes: thrust acts along one body axis in one
-direction; braking exists only through the external force or by turning around; lateral
-velocity can be removed only by re-pointing; nothing unloads wheel momentum. No
-fictitious lateral actuator and no momentum-unloading device was added.
+Actuator structure: thrust acts along one body axis in one direction, so the
+translation is instantaneously underactuated; nothing unloads wheel momentum. All
+controllers hold a fixed attitude reference, so in the experiments braking exists only
+through the external force and lateral velocity is not corrected. Turning the thrust
+axis around to brake, or re-pointing to remove lateral velocity, is possible for the
+spacecraft in principle and was not implemented or simulated
+(`docs/integrated_model.md`, Section 4). No fictitious lateral actuator and no
+momentum-unloading device was added.
 
 ## 5. Controllers (R2)
 
@@ -167,8 +171,8 @@ benchmark. Results with all tables: [recovery_results.md](recovery_results.md).
    (formula checked against the simulation). Large slews therefore produce overshoots of
    meters, and 90° and 150° slews are not completed within 600 s by any design.
 3. **Thruster gating.** PID and LQR do not thrust until aligned; MPC and MPPI weigh
-   alignment in their cost, thrust earlier and leave lateral velocity that cannot be
-   removed.
+   alignment in their cost, thrust earlier and leave lateral velocity that is not
+   removed afterwards.
 4. **Loop stiffness.** The tuned MPPI has the softest effective attitude loop: largest
    torque offset, smallest attitude-noise transmission. The ensemble LQR is the opposite.
 5. **Sampled-data limits.** The update intervals at which the PID and LQR designs lose
@@ -216,8 +220,10 @@ Reported in full in [recovery_results.md](recovery_results.md), Section 8. The m
 - No LQR, MPC or MPPI design meets all objectives in the nominal maneuver; no MPC or
   MPPI design does in any test scenario.
 - First-round MPC and MPPI searches failed on the ensemble.
-- No design can stop without an opposing force, complete a 90° slew within 600 s, or
-  hold attitude after the wheels saturate.
+- No design can stop without an opposing force or complete a 90° slew within 600 s
+  (limits of the fixed attitude reference, the 0.5 deg/s rate limit and controllers
+  without maneuver planning, not of the spacecraft), or hold attitude after the wheels
+  saturate (nothing unloads momentum).
 - The MPC fails with half the inertia and with velocity noise of 1 mm/s (nominal design).
 - Longer horizons degrade both MPC and MPPI at fixed budgets.
 
@@ -299,3 +305,48 @@ writing the final IEEE report (model, controllers, tuning, stability, method, re
 comparison by cause, figure and table catalog, suggested outline, questions and answers,
 limitations, reproduction, resource index). The final report itself was not written, as
 instructed.
+
+## 16. Documentation revision after the recovery (literature and interpretation)
+
+Made after stages R1 to R5, on documentation only. No controller, frozen configuration,
+dataset or number was changed.
+
+**Corrected interpretation.** The recovery documents said that the thruster "cannot
+brake", that lateral velocity "cannot be removed", and that these were limits of the
+actuator set. That generalized a property of the prescribed task to the spacecraft. The
+documents now separate four levels ([integrated_model.md](integrated_model.md),
+Section 4): unilateral body-frame thrust; instantaneous translational underactuation;
+authority under the prescribed, constant attitude reference; and maneuver-level
+reachability through reorientation. All four controller families regulate to the fixed
+reference and none generates attitude references, so the dependence on the opposing
+force for braking, and the uncorrected lateral velocity, are limits of the task and of
+these architectures. Reorientation-based braking was bounded by analysis (a thrust
+reversal takes at least 360 s at the 0.5 deg/s limit; about 60 s at published slew
+rates; nothing simulated) and is **not demonstrated**.
+
+**Literature.** [literature_review.md](literature_review.md) was restructured around
+the integrated spacecraft: the published spacecraft class (reaction wheels and one
+unilateral body-fixed thruster), dynamics and wheel arrays, hardware, propulsion,
+controller foundations, a parameter-provenance table, a claim-to-source table and a
+list of references for the final report. Twenty-six references were added.
+[references.bib](references.bib) now holds publication fields only; what was read of
+each source is in [source_verification.md](source_verification.md).
+
+**Findings of the provenance audit.**
+
+- Confirmed from the manufacturer's datasheet: wheel torque 4 mN·m and momentum
+  15 mN·m·s (BCT RWp015). The manufacturer pairs that wheel class with a 3U, not a 6U.
+- Confirmed: the pyramid geometry (journal version of Navabi and Hosseini) and the
+  reason for the 35.26° angle (Markley et al., 2010).
+- Not supported: the 0.5 deg/s slew-rate limit (published rates for this size are 3 to
+  10 deg/s); the inertia (uniform box of 0.1 × 0.2 × 0.3 m, while the 6U envelope is
+  100.0 × 226.3 × 366.0 mm); a continuously throttled 100 mN thruster as hardware; every
+  objective value.
+- Unresolved: the target angles of the Navabi benchmark as used by the project do not
+  appear in the journal version, and the conference paper could not be re-read.
+- Several sources, including three of the four papers on underactuated translational
+  control, could be read at abstract level only; claims attributed to them are limited
+  accordingly.
+
+**Still unsupported or undemonstrated**: listed in
+[literature_review.md](literature_review.md), Section 9.2.

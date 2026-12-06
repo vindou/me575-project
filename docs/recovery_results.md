@@ -14,8 +14,15 @@ hardware-in-the-loop or flight data exist in this project. The constant −10 mN
 force of the benchmark is a hypothetical bias chosen to make the regulation problem
 non-trivial for a thruster that can only push one way; it is not an estimate of an
 orbital disturbance. Nothing here shows six-degree-of-freedom controllability or flight
-readiness: the spacecraft can translate only along its thrust axis, and lateral velocity
-that appears during a maneuver cannot be removed without re-pointing.
+readiness.
+
+**Scope of the statements about braking and lateral velocity.** All controllers hold one
+prescribed attitude reference, and none plans a reorientation. Braking by turning the
+thrust axis around and removal of lateral velocity by re-pointing are possible for this
+spacecraft in principle, but were not implemented or simulated
+(`docs/integrated_model.md`, Section 4). Statements below such as "the only brake"
+therefore describe the prescribed task and the implemented controllers, not the
+spacecraft.
 
 Evidence labels, as in the other project documents: **[A]** assumption; **[V]** verified
 numerically by a test or an analysis script; **[E]** result of a numerical experiment;
@@ -129,8 +136,10 @@ What the table shows:
   thruster on the pointing error (0.5 and 0.9 deg nominal, 1.5 and 1.4 deg ensemble) and
   stay below 0.6 mm/s. The
   optimizing controllers trade alignment against progress through their cost and thrust
-  earlier. MPPI exceeds the 1 mm/s objective by a factor of about six. Lateral velocity
-  cannot be removed afterwards by this actuator set **[V]**.
+  earlier. MPPI exceeds the 1 mm/s objective by a factor of about six. No controller
+  removes the lateral velocity afterwards: that would need a deliberate re-pointing of
+  the thrust axis, which is outside the prescribed task (`docs/integrated_model.md`,
+  Section 4.4).
 - **MPC and MPPI exceed the 0.5 deg/s slew limit slightly** (0.505 to 0.529 deg/s). The
   limit is a soft penalty for them and a command limit for PID and LQR.
 - Wheel momentum stays below 17 % of the limit for every design; the thruster impulse is
@@ -155,7 +164,8 @@ Sources: `tables/nominal_attitude.md`, `tables/nominal_translation.md`. **[E]**
   PID ens, LQR and MPC settle. **Both MPPI designs overshoot by about 120 % of the step**
   and the nominal MPPI does not settle (20 mm offset). The cause is visible in the data:
   MPPI thrusts at 0.1 N for the first 7.5 s and reaches 60 mm/s with 0.77 m to go, while
-  the only braking available is the −10 mN force, 0.91 mm/s². The stopping distance
+  the only braking available at the fixed attitude reference is the −10 mN force,
+  0.91 mm/s². The stopping distance
   v²/(2a) = 1.98 m exceeds the remaining distance by 1.21 m, which is the overshoot
   (by analysis). The other designs stay below 36 mm/s. That the 10 s horizon is too short to
   see the braking distance is the likely reason **[U]**.
@@ -167,14 +177,16 @@ Source: `tables/nominal_off_axis.md`, 600 s and 1200 s runs. **[E]**
 A 45 deg slew at 0.45 deg/s takes about 100 s, during which the force pushes the
 spacecraft back about 4.6 m (nominal PID: first thrust at 100.5 s at −4.59 m, as
 predicted **[V]**). All designs then approach fast and overshoot by 2 to 8 m (200 to
-825 % of the step), because braking authority is only the 10 mN force. At 600 s the
+825 % of the step), because, at the fixed attitude reference, braking authority is only
+the 10 mN force. At 600 s the
 nominal PID is bounded and the ensemble PID is not bounded; at 1200 s both have settled
 (1160 s and 629 s). LQR, MPC and MPPI settle within 600 s. MPPI ends with 13 mm/s
 lateral speed.
 
 The maneuver is feasible but none of the designs handles it well; they were tuned for
-slews up to 30 deg. The overshoot is a property of the task (no braking thrust) combined
-with controllers that do not plan the approach over the full braking distance.
+slews up to 30 deg. The overshoot is a property of the prescribed task (fixed attitude
+reference, hence no braking thrust) combined with controllers that do not plan the
+approach over the full braking distance.
 
 ## 4. Recovery 3A: disturbances and plant variations
 
@@ -201,15 +213,18 @@ Source: `pivots.md`, A1; Figure 2 left. Steady-state position error RMS in mm. *
   only bounded. The nominal PID removes the offset and meets the objectives from −15 to
   −30 mN; at −40 mN it settles with 15.8 mm still decaying. The ensemble PID has a much
   smaller integral gain and has not converged within the run at −30 and −40 mN.
-- **Smaller force.** The force is the only brake. At −5 mN the nominal PID and LQR
+- **Smaller force.** At the fixed attitude reference the force is the only brake. At −5 mN the nominal PID and LQR
   overshoot by 65 to 68 %; at −2 mN they overshoot by more than 200 % and do not return
   within the run; at 0 mN no design can stop and all eight are not bounded (overshoot
   600 to 940 %). The ensemble designs and the optimizing controllers approach more
   slowly and still settle at −2 mN, with 43 to 106 % overshoot. **A nominal design tuned
   at −10 mN relies on that braking force being there.**
-- The 0 mN column is a limit of the actuator set, not of the controllers: with a
-  unidirectional thruster and no opposing force, any forward velocity is permanent
-  **[V]**.
+- The 0 mN column is a limit of the prescribed task, not of the tuning: with the thrust
+  axis held on the positioning axis and no opposing force, any forward velocity is
+  permanent **[V]**. It is not a limit of the spacecraft. Stopping would need a braking
+  burn after a 180° slew, which takes at least 360 s at the 0.5 deg/s limit (by
+  analysis; `docs/integrated_model.md`, Section 4.4). No controller here generates such
+  a maneuver, and none was simulated.
 
 ### 4.2 Constant body torque
 
@@ -558,7 +573,7 @@ structural facts, not by the sophistication of the method:
    of the study. An MPC or LQR with a disturbance estimate or integral state would not
    have this handicap; that was not built or tested.
 2. **The thruster gate.** PID and LQR do not thrust until the axis is aligned; MPC and
-   MPPI may, and pay in lateral velocity that the spacecraft cannot remove.
+   MPPI may, and pay in lateral velocity that they do not remove afterwards.
 3. **Effective loop stiffness chosen by the tuning.** It sets the torque offset and the
    noise transmission in opposite directions, and it sets how far the update interval
    can be stretched.
@@ -578,7 +593,8 @@ All of these are in the datasets and are not excluded from any table.
    scenario; no LQR design does in the nominal maneuver.
 3. First-round MPC and MPPI searches selected designs that did not settle the ensemble
    (0/16); a second round was required.
-4. With zero external force no design can complete the maneuver (no braking); with
+4. With zero external force no design can complete the maneuver (no braking at the
+   fixed attitude reference, and no design re-points to brake); with
    −2 mN the nominal PID and LQR do not return within the run.
 5. Slews of 90 and 150 deg are not completed by any design within 600 s; the 45 deg slew
    produces overshoot of 2 to 8 m.
@@ -602,6 +618,18 @@ All of these are in the datasets and are not excluded from any table.
   minimum impulse bit, delays, quantization) are absent.
 - **The disturbances are parametric and hypothetical**: constant or sinusoidal force and
   torque, not an orbital environment model. Relative orbital dynamics are not modelled.
+- **Fixed attitude reference.** Every controller regulates to one prescribed attitude.
+  Braking by reorientation and lateral correction by re-pointing are possible for the
+  spacecraft in principle and were neither implemented nor simulated; statements about
+  braking and lateral velocity describe the prescribed task
+  (`docs/integrated_model.md`, Section 4).
+- **Assumptions without a source.** The 0.5 deg/s slew-rate limit is conservative by a
+  factor of 6 to 20 against published rates for this size of spacecraft; the push-back
+  during slews and the failure of large slews depend on it. The inertia is that of an
+  idealized uniform box smaller than the 6U envelope. The thrust is the average of a
+  pulsed thruster; with a 5 mN·s minimum impulse bit and one pulse per update the
+  smallest non-zero average is 10 mN, so millimetre-level steady-state results are
+  results of the averaged model (`docs/literature_review.md`, Sections 4, 5 and 7).
 - **Hard limits and soft penalties.** Thrust [0, 0.1 N], wheel torque ±4 mN·m and wheel
   momentum ±15 mN·m·s are enforced by the plant for every controller. The slew-rate limit
   (0.5 deg/s), the momentum warning level and the lateral-speed objective are soft: PID

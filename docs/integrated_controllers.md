@@ -8,6 +8,8 @@ any future information. All run at T_c = 0.5 s with the commands held between up
 (`docs/requirements.md`, Section 5).
 
 Code: `cubesat_sim/integrated/controllers/`. Tests: `tests/test_integrated_controllers.py`.
+Citation keys refer to `docs/references.bib`; `docs/literature_review.md`, Section 6,
+says how far each source was read and what this project does differently.
 
 | Family | Attitude part | Translation part | How the two are coupled |
 |---|---|---|---|
@@ -18,6 +20,24 @@ Code: `cubesat_sim/integrated/controllers/`. Tests: `tests/test_integrated_contr
 
 The first two are decoupled designs joined by a gate. The last two are joint designs.
 This difference is part of what the experiments compare.
+
+**Scope: regulation to a prescribed attitude reference.** All four families regulate to
+one constant attitude reference q_ref, which puts the thrust axis on the positioning
+axis (`docs/integrated_model.md`, Section 5). None of them contains an
+attitude-reference generator or a maneuver planner. The PID and LQR never ask for
+another attitude. The MPC and MPPI optimize wheel torques and thrust over a 10 s
+horizon with a cost that penalizes every departure from q_ref, so a reorientation for a
+braking burn (at least 360 s at the rate limit) is outside what they can plan.
+Consequently, in every experiment the thruster only accelerates the spacecraft along
+the positioning axis, deceleration comes from the external force, and lateral velocity
+is not corrected. These are properties of the prescribed task and of these
+architectures, not of the spacecraft: `docs/integrated_model.md`, Section 4, separates
+the unilateral thrust, the instantaneous underactuation, the authority under the fixed
+reference and the maneuver-level reachability through reorientation, which was
+analysed and not demonstrated. In the underactuated-spacecraft literature the missing
+piece is a guidance layer that converts a desired inertial force into an attitude
+reference and a thrust magnitude [@hakima2020thesis; @eyer2009thesis]; nothing of that kind is implemented
+here.
 
 ## 1. Shared pieces
 
@@ -37,7 +57,9 @@ phases.
 thrust axis is within `thrust_gate_deg` of **a**; otherwise it is zero and the position
 integrator is frozen. The gate is the only link between the two loops. A wide gate
 starts the translation early and leaves lateral velocity; a narrow gate waits, while the
-external force pushes the spacecraft back.
+external force pushes the spacecraft back. Withholding thrust until the thrust axis is
+on target is flown practice: CanX-4 and CanX-5 did not execute a thrust above 6°
+pointing error or 0.3 deg/s [@roth2016canx45].
 
 ## 2. PID family
 
@@ -54,12 +76,17 @@ design places its roots at (s² + 2ζω_n s + ω_n²)(s + α):
     k_d = 2ζω_n + α,   k_p = ω_n² + 2ζω_n α,   k_i = ω_n² α
 
 The tuned parameters are ω_n, ζ and α. This is a PID law: it has an integral state on
-the rotation error. With α = 0 it reduces to the PD law of the historical attitude
+the rotation error. Its proportional and derivative part is quaternion-error feedback
+with rate damping [@wie1985quaternion; @wen1991attitude]; the stability results of
+those papers are for continuous-time laws without an integrator and are not claimed
+here. With α = 0 it reduces to the PD law of the historical attitude
 controller, and the tests check that equality.
 
 **Slew-rate limit.** With the error limited to L = k_d ω_max / k_p, the commanded torque
 during a large slew is J (k_p L − k_d ω), which is zero at |ω| = ω_max. A large slew
-therefore proceeds at about ω_max instead of at a rate proportional to the error. This
+therefore proceeds at about ω_max instead of at a rate proportional to the error
+(limiting the attitude-error term for this purpose is known from [@wie2002rapid]; the
+limiter here was derived for this law). This
 is a design feature of the law, not a guarantee: the plant does not enforce the rate.
 
 **Anti-windup.** The integrator is frozen while the error is being limited or a wheel
@@ -80,7 +107,8 @@ constant force.
 
 This is Albert's controller (`cubesat_sim/attitude/controller.py`: `fl_terms`,
 `lqr_double_integrator`), which follows the input-output feedback linearization of
-Navabi and Hosseini. It is used here unchanged in its core; the tests check that the
+Navabi and Hosseini [@navabi2017fl; @navabi2018modares]; the theory is in
+[@khalil2002nonlinear]. It is used here unchanged in its core; the tests check that the
 integrated controller returns the same wheel torques as Albert's function.
 
 Output: the vector part q_v of the quaternion. Differentiating the kinematics twice with
@@ -149,7 +177,7 @@ means coasting, while the true spacecraft is pushed back.
     input    = r_wheel |w|² + r_thrust d²
 
 - v_lat is the velocity component perpendicular to **a**. The q_lat term is the only
-  place where these controllers see that off-axis thrust is lost for good.
+  place where these controllers see the cost of off-axis thrust.
 - The wheel torque and thrust limits are **hard**: every plan is inside them by
   construction, and the plant enforces them again.
 - The slew-rate and wheel-momentum terms are **soft penalties**. They discourage rates
@@ -160,8 +188,8 @@ means coasting, while the true spacecraft is pushed back.
 
 ### MPC: nonlinear shooting with L-BFGS
 
-At every update the plan is optimized from the measured state by L-BFGS (optax) on the
-rollout cost, the first interval is applied, and the shifted plan warm-starts the next
+At every update the plan is optimized from the measured state by L-BFGS (optax)
+[@liu1989limited; @nocedal2006numerical] on the rollout cost, the first interval is applied, and the shifted plan warm-starts the next
 update. The iteration count is fixed, so the computation per update is bounded by
 construction; the result after that many iterations is used whether or not it has
 converged.
@@ -176,7 +204,7 @@ converged.
   optimizer leaves a small torque along the null vector of A, which accumulates as wheel
   momentum.
 
-This is a nonlinear MPC without terminal constraint, terminal set or stability proof,
+This is a nonlinear MPC [@rawlings2017mpc] without terminal constraint, terminal set or stability proof,
 and without constraint handling for the states. No stability or recursive-feasibility
 guarantee is claimed.
 
@@ -188,7 +216,8 @@ and thrust; wheel noise projected onto the range of Aᵀ), roll them out on the 
 model, weight them by a softmax of their costs normalized by the median-to-minimum
 spread, and average. The noise shrinks geometrically over the rounds.
 
-As in the 1D study this differs from the canonical MPPI of Williams et al.: normalized
+As in the 1D study this differs from the canonical MPPI of Williams et al.
+[@williams2017mppi; @williams2018information]: normalized
 cost spread, several annealed rounds per update, no control-cost correction term, and
 clipping of the samples. It is an annealed importance-sampling optimizer in the MPPI
 family, not the path-integral control law, and is described as such.
@@ -210,6 +239,9 @@ Limits of these statements:
 
 - They are local. They say nothing about large slews, the error limit, the gate,
   saturation or the one-sided thruster.
+- They concern regulation about the fixed attitude reference. They say nothing about
+  reachability of the translation through reorientation (`docs/integrated_model.md`,
+  Section 4.4).
 - The axial loop is linear only while the thrust stays strictly between 0 and F_max.
   With a constant opposing force the equilibrium duty cycle is 10 %, so small deviations
   are inside the linear range; large ones are not.

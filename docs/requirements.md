@@ -32,17 +32,21 @@ is told about.
   step, −10 mN force along **a**, 300 s.
 
 The −10 mN force is a hypothetical benchmark condition [A]. It is not an orbital
-environment force. It exists because a single unidirectional thruster cannot brake, so
-some opposing force is needed for a position step to be a well-posed regulation task.
+environment force. It exists because the task prescribes a fixed attitude reference: with the
+thrust axis held on **a**, the unidirectional thruster cannot decelerate the spacecraft,
+so some opposing force is needed for a position step to be a well-posed regulation task.
+The spacecraft itself could brake by turning its thrust axis around; that takes at least
+360 s at the rate limit R4 and is not part of the task or of any controller
+(`docs/integrated_model.md`, Section 4).
 
 ## 3. Requirements
 
 | # | Quantity | Requirement | Kind | Source |
 |---|---|---|---|---|
-| R1 | Wheel torque | \|u_i\| ≤ 4 mN·m | hard, enforced by the plant | BCT RWp015 peak torque [P] |
-| R2 | Wheel momentum | \|h_i\| ≤ 15 mN·m·s | hard, enforced by the plant | BCT RWp015 capacity [P] |
-| R3 | Thrust | 0 ≤ F ≤ 100 mN | hard, enforced by the plant | project assumption [A] |
-| R4 | Body rate during a slew | \|ω\| ≤ 0.5 deg/s | soft: every controller is designed to respect it, the plant does not enforce it, and the excess is measured | historical attitude model of this project [A] |
+| R1 | Wheel torque | \|u_i\| ≤ 4 mN·m | hard, enforced by the plant | BCT RWp015 maximum torque [@bct_rw_2025] [P] |
+| R2 | Wheel momentum | \|h_i\| ≤ 15 mN·m·s | hard, enforced by the plant | BCT RWp015 maximum momentum [@bct_rw_2025] [P] |
+| R3 | Thrust | 0 ≤ F ≤ 100 mN | hard, enforced by the plant | project selection of a published thrust class [@ecaps_100mn; @vacco_argomoon] [A] |
+| R4 | Body rate during a slew | \|ω\| ≤ 0.5 deg/s | soft: every controller is designed to respect it, the plant does not enforce it, and the excess is measured | historical attitude model of this project [A]; no source gives this value, and published rates for this size are 3 to 10 deg/s (`docs/literature_review.md`, Section 4.3) |
 | R5 | Wheel momentum warning level | \|h_i\| ≤ 0.8 h_max | soft: measured and penalized | project assumption [A] |
 | R6 | Attitude settling band | error ≤ 60 arcsec and rate ≤ 0.01 deg/s, held 10 s | evaluation | project assumption [A] |
 | R7 | Translation settling band | \|position error\| ≤ 20 mm and \|velocity\| ≤ 2 mm/s, held 10 s | evaluation | Phases 1–3 of this project [A] |
@@ -59,9 +63,11 @@ and R8 to R13 hold.
 
 ### Why R13 exists
 
-No actuator can push the spacecraft sideways. Any thrust delivered while the thrust axis
-is off the positioning axis leaves a lateral velocity that nothing can remove later, and
-the spacecraft then drifts away from the axis without bound. Thrust of impulse I at a
+No actuator can push the spacecraft sideways at a given attitude. Any thrust delivered
+while the thrust axis is off the positioning axis leaves a lateral velocity. Removing it
+later requires tilting the thrust axis on purpose while thrusting, which the prescribed
+task and the implemented controllers do not do (`docs/integrated_model.md`,
+Section 4.4); left uncorrected, the spacecraft drifts away from the axis without bound. Thrust of impulse I at a
 pointing error θ leaves a lateral speed of I sin θ / m. R13 bounds that loss. It also
 makes the attitude and translation tasks genuinely coupled: a controller that thrusts
 early gains time and loses lateral accuracy.

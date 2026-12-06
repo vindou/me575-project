@@ -66,7 +66,8 @@ Definitions: `config/integrated/experiments/`. Datasets: `results/integrated/pha
 
 The second duration of the A0 cases separates a slow design from one that never settles.
 
-The 0 mN level of A1 removes the only means of braking. The largest torques of A2 and F
+The 0 mN level of A1 removes the only means of braking available at the fixed attitude
+reference. The largest torques of A2 and F
 fill the wheels within the run: with no momentum-unloading actuator in the model, loss
 of attitude control at that point is the expected physical outcome, not a controller
 defect. The thrust-line offset in D creates a torque proportional to the thrust that no
