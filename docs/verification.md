@@ -12,7 +12,24 @@ default.
 
 ## Last recorded run
 
-2026-12-04, Apple-silicon laptop (macOS, arm64), CPU, float64. Python 3.14.6, jax
+2026-12-05, Apple-silicon laptop (macOS, arm64), CPU, float64, after the full-scope
+recovery (integrated model, restored attitude package).
+
+| Command | Collected | Passed | Failed | Skipped | Time |
+|---|---|---|---|---|---|
+| `python -m pytest` | 767 (28 slow deselected) | 767 | 0 | 0 | 299 s |
+| `python -m pytest -m slow` | 28 | 28 | 0 | 0 | 194 s |
+
+Total 795 tests. The recovery added 230 items (5 slow): 159 restored attitude tests
+(`tests/attitude/`) and 71 items in `test_integrated_plant.py`,
+`test_integrated_controllers.py` and `test_integrated_tuning.py` (26, 16 and 12 test
+functions, some parametrized). No test of the translational-only study was changed,
+removed or loosened; its 565 tests still pass. See "Integrated model" below for what the
+new tests cover.
+
+### Record before the recovery (translational-only study)
+
+2026-12-04, same machine. Python 3.14.6, jax
 0.11.2, optax 0.2.8, numpy 2.5.3, scipy 1.18.1, matplotlib 3.11.2, plotly 7.1.0, marimo
 0.25.1, pytest 9.1.1.
 
@@ -165,6 +182,34 @@ removed. The stability limits are verified two ways: against the eigenvalues of 
 sampled loop in the tests, and against 240 simulated cells in the results. Timing
 measurements are not verifiable by repetition to the digit; two sessions per host show
 their spread.
+
+## Integrated model (full-scope recovery)
+
+All of the following is numerical verification. There is no hardware.
+
+| File | Tests | What is checked |
+|---|---|---|
+| `tests/test_integrated_plant.py` | 26 | parameters and wheel geometry; allocation rank, null space, minimum norm; torque authority and momentum capacity against hand calculation; wheel saturation time under constant torque; quaternion norm and sign invariance; thrust along the rotated body axis and its axial/lateral split; one-directional, bounded thrust; conservation of inertial angular momentum without external torque and its change by the torque impulse with one; r × F torque of an offset thrust; linear momentum balance; wheel torque limit, effectiveness and momentum block with exact bookkeeping; **reduction to the 1D plant** at a fixed aligned attitude and **to the historical attitude plant** with the thruster off; fourth-order convergence; reference attitude; scenario construction and input rejection; disturbance directions; sensor noise and bias; reproducibility with seeds |
+| `tests/test_integrated_controllers.py` | 16 | factory dispatch; invariance to the quaternion sign; zero command at the reference; PID pole placement; **PID attitude part equals the historical PD law when the integral pole is zero**; slew-rate limit and anti-windup; pointing gate; **LQR attitude part equals Albert's feedback-linearization law** and yields the double integrator on the nominal model; refusal of a singular reference; predictive cost against a hand rollout; prediction model without external loads; MPC plan inside the limits and without null-space torque; MPPI seeded, bounded, null-space projected; all five actuators used in a combined maneuver; attitude error moves thrust off the axis in closed loop |
+| `tests/test_integrated_tuning.py` | 12 | objective file and dispatch; characteristic time; objective terms and the unsettled penalty; infeasible runs; regulation terms; ensemble reproducibility, range checks, separation of tuning and test sets; classification with the integrated objectives; latency benchmark; figures; every experiment scenario loads |
+| `tests/attitude/` | 159 | the restored attitude-only package: dynamics, quaternion algebra, physics invariants, integrator, limits, JAX transformations, horizon controllers, feedback-linearization LQR |
+
+Checks outside the test suite:
+
+| Script | Output | What it shows |
+|---|---|---|
+| `experiments/attitude_benchmark.py` | `results/attitude_benchmark/navabi.json` | the LQR gains of the Navabi and Hosseini benchmark (0.0316, 0.2535) are reproduced to four decimals |
+| `experiments/reduced_order_check.py` | `results/integrated/reduced_order_check.md` | the integrated closed loop with the historical axial gains reproduces the stored 1D PID and LQR runs (position difference 0) |
+| `experiments/integrated_analysis.py` | `results/integrated/analysis/analysis.md` | actuator structure, controllability ranks, sampled-data stability of the frozen PID and LQR designs |
+| `experiments/integrated_checks.py` | `results/integrated/analysis/checks.md` | thrust limit cycle beyond the axial sampled-data limit; push-back during the slew against F t²/(2m) |
+| `experiments/freeze_designs.py --check` | console | frozen control files equal the search reports |
+| `experiments/integrated_audit.py` | `results/integrated/audit.md` | dataset bookkeeping: planned runs present, limits and unit quaternion in every run, angular momentum conserved without torque, frozen designs used |
+
+Not covered for the integrated model: the experiment, report, audit and analysis
+scripts have no tests of their own (the audit and `--check` are their verification); the
+MPC and MPPI closed loops have no stability test, only bounded-run and limit tests; no
+test exercises wheel failure, thrust misalignment in angle or an estimator, because the
+model has none.
 
 ## Not covered
 

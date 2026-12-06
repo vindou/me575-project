@@ -17,6 +17,7 @@ factors:
   frequency:
     path: disturbance.torque.0.frequency_hz
     values: [0.003, 0.01, 0.03, 0.1, 0.3]
+    baseline: 0.01
     label: Torque frequency
     unit: Hz
 design: {type: sweep}

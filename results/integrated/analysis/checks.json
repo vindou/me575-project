@@ -1,0 +1,158 @@
+{
+ "limit_cycle": [
+  {
+   "family": "nominal",
+   "update_interval_s": 0.5,
+   "linear_axial_limit_s": 1.7951200216246583,
+   "beyond_axial_limit": false,
+   "thrust_min_mN": 9.999656094203807,
+   "thrust_max_mN": 9.999942517317935,
+   "fraction_thrust_off": 0.0,
+   "position_peak_to_peak_mm": 0.09557317175556967,
+   "mean_error_mm": 2.0586882139711493,
+   "max_attitude_error_deg_last_60_s": 4.3038934478039916e-08
+  },
+  {
+   "family": "nominal",
+   "update_interval_s": 1.0,
+   "linear_axial_limit_s": 1.7951200216246583,
+   "beyond_axial_limit": false,
+   "thrust_min_mN": 9.999996708733585,
+   "thrust_max_mN": 10.000046878315807,
+   "fraction_thrust_off": 0.0,
+   "position_peak_to_peak_mm": 0.11564690158605284,
+   "mean_error_mm": 3.518365580268079,
+   "max_attitude_error_deg_last_60_s": 2.7158187543480894e-08
+  },
+  {
+   "family": "nominal",
+   "update_interval_s": 2.0,
+   "linear_axial_limit_s": 1.7951200216246583,
+   "beyond_axial_limit": true,
+   "thrust_min_mN": 0.0,
+   "thrust_max_mN": 22.090473364020887,
+   "fraction_thrust_off": 0.36666666666666664,
+   "position_peak_to_peak_mm": 1.280895492901335,
+   "mean_error_mm": 3.2392114332610022,
+   "max_attitude_error_deg_last_60_s": 2.5257632474386035e-08
+  },
+  {
+   "family": "ensemble",
+   "update_interval_s": 0.5,
+   "linear_axial_limit_s": 0.9195777484194351,
+   "beyond_axial_limit": false,
+   "thrust_min_mN": 9.964868678750818,
+   "thrust_max_mN": 9.989806175736296,
+   "fraction_thrust_off": 0.0,
+   "position_peak_to_peak_mm": 5.316548950641042,
+   "mean_error_mm": 7.863849117651256,
+   "max_attitude_error_deg_last_60_s": 8.037124613273417e-16
+  },
+  {
+   "family": "ensemble",
+   "update_interval_s": 1.0,
+   "linear_axial_limit_s": 0.9195777484194351,
+   "beyond_axial_limit": true,
+   "thrust_min_mN": 0.0,
+   "thrust_max_mN": 21.594692050072048,
+   "fraction_thrust_off": 0.31666666666666665,
+   "position_peak_to_peak_mm": 5.161902535919416,
+   "mean_error_mm": 6.677818342862629,
+   "max_attitude_error_deg_last_60_s": 1.440171683412097e-16
+  },
+  {
+   "family": "ensemble",
+   "update_interval_s": 2.0,
+   "linear_axial_limit_s": 0.9195777484194351,
+   "beyond_axial_limit": true,
+   "thrust_min_mN": 0.0,
+   "thrust_max_mN": 0.0,
+   "fraction_thrust_off": 1.0,
+   "position_peak_to_peak_mm": 20166.3625000022,
+   "mean_error_mm": 63372.04564393927,
+   "max_attitude_error_deg_last_60_s": 125.26245448290418
+  }
+ ],
+ "pushback": [
+  {
+   "scenario": "nominal_combined",
+   "family": "nominal",
+   "controller": "pid",
+   "first_thrust_s": 45.0,
+   "predicted_position_at_first_thrust_m": -0.9204545454545454,
+   "simulated_position_at_first_thrust_m": -0.9204545454545455,
+   "simulated_lowest_position_m": -1.0227281132594392,
+   "simulated_highest_position_m": 0.9977631771186153
+  },
+  {
+   "scenario": "nominal_combined",
+   "family": "nominal",
+   "controller": "lqr",
+   "first_thrust_s": 47.0,
+   "predicted_position_at_first_thrust_m": -1.0040909090909091,
+   "simulated_position_at_first_thrust_m": -1.0040909090909085,
+   "simulated_lowest_position_m": -1.1156583915388039,
+   "simulated_highest_position_m": 1.0079070710318998
+  },
+  {
+   "scenario": "nominal_combined",
+   "family": "ensemble",
+   "controller": "pid",
+   "first_thrust_s": 53.0,
+   "predicted_position_at_first_thrust_m": -1.2768181818181819,
+   "simulated_position_at_first_thrust_m": -1.2768181818181776,
+   "simulated_lowest_position_m": -1.4187098150416848,
+   "simulated_highest_position_m": 0.9792814682152338
+  },
+  {
+   "scenario": "nominal_combined",
+   "family": "ensemble",
+   "controller": "lqr",
+   "first_thrust_s": 38.0,
+   "predicted_position_at_first_thrust_m": -0.6563636363636364,
+   "simulated_position_at_first_thrust_m": -0.6563636363636375,
+   "simulated_lowest_position_m": -0.7292998035838241,
+   "simulated_highest_position_m": 0.9792571132332897
+  },
+  {
+   "scenario": "off_axis",
+   "family": "nominal",
+   "controller": "pid",
+   "first_thrust_s": 100.5,
+   "predicted_position_at_first_thrust_m": -4.591022727272728,
+   "simulated_position_at_first_thrust_m": -4.591022727272677,
+   "simulated_lowest_position_m": -5.101138856772371,
+   "simulated_highest_position_m": 8.48799675368234
+  },
+  {
+   "scenario": "off_axis",
+   "family": "nominal",
+   "controller": "lqr",
+   "first_thrust_s": 104.5,
+   "predicted_position_at_first_thrust_m": -4.963750000000001,
+   "simulated_position_at_first_thrust_m": -4.963749999999945,
+   "simulated_lowest_position_m": -5.515287396955172,
+   "simulated_highest_position_m": 9.2545915624825
+  },
+  {
+   "scenario": "off_axis",
+   "family": "ensemble",
+   "controller": "pid",
+   "first_thrust_s": 126.0,
+   "predicted_position_at_first_thrust_m": -7.216363636363638,
+   "simulated_position_at_first_thrust_m": -7.216363636363527,
+   "simulated_lowest_position_m": -8.018231574007714,
+   "simulated_highest_position_m": 6.936614533040052
+  },
+  {
+   "scenario": "off_axis",
+   "family": "ensemble",
+   "controller": "lqr",
+   "first_thrust_s": 88.0,
+   "predicted_position_at_first_thrust_m": -3.520000000000001,
+   "simulated_position_at_first_thrust_m": -3.5199999999999605,
+   "simulated_lowest_position_m": -3.911126263462025,
+   "simulated_highest_position_m": 2.99075325966042
+  }
+ ]
+}

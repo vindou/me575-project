@@ -44,3 +44,27 @@ controllers:
     r_wheel: 0.006652115880305422
     r_thrust: 0.0009161214646961375
     w_rate_limit: 601.196867799947
+  mppi:
+    update_interval_s: 0.5
+    first_iterations: 40
+    q_position: 1.0
+    w_momentum: 10.0
+    horizon_s: 10.0
+    samples: 1024
+    iterations: 8
+    noise_knots: 2
+    sigma_wheel: 0.00042310123523882516
+    sigma_thrust: 0.37508937252000685
+    final_sigma_fraction: 0.020862715097900095
+    temperature: 0.12003470706879785
+    q_attitude: 0.08857135412925907
+    q_rate: 0.5618452297921646
+    q_velocity: 0.011075796482326152
+    q_lateral: 150.72090728367982
+    q_terminal_attitude: 4.743762087931026
+    q_terminal_rate: 0.45253962127240316
+    q_terminal_position: 4.942109816507175
+    q_terminal_velocity: 0.7803263073396755
+    r_wheel: 0.0002754018395404446
+    r_thrust: 0.00034560468526956555
+    w_rate_limit: 416.7066716220323

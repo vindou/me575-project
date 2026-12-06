@@ -1,0 +1,48 @@
+{
+ "families": {
+  "nominal": {
+   "file": "config/integrated/control/nominal.yaml",
+   "file_sha256": "5a9eadc6fbff230749481240ef2bb9eeac3b65517294046c7ec5deb3728d43a4",
+   "designs": {
+    "pid": {
+     "settings_sha256": "6c51deb05241adf9e3dc00c06fa3a4cc70284208ba6837977a24faffc6c39acd",
+     "report": "results/integrated/tuning/nominal/pid.json"
+    },
+    "lqr": {
+     "settings_sha256": "510e7232fb329a562c64441d425ed149cec3e87c488f2d2441ff7b1c37cfbe95",
+     "report": "results/integrated/tuning/nominal/lqr.json"
+    },
+    "mpc": {
+     "settings_sha256": "f2b4217b97c2489a2b119944fcd5cf27bc0b6ef0c9b2ef29ed78939ad56cede1",
+     "report": "results/integrated/tuning/nominal_r2/mpc.json"
+    },
+    "mppi": {
+     "settings_sha256": "bafe2983622fd0f1d67c782297236d07d4445a11a9682e16b86219bc7fa6d3f7",
+     "report": "results/integrated/tuning/nominal_r2/mppi.json"
+    }
+   }
+  },
+  "ensemble": {
+   "file": "config/integrated/control/ensemble.yaml",
+   "file_sha256": "6f1e160f71ae7beff8d1ec7c2a63b1efdf32cf40481bf30c635c4e5e94cc9a8f",
+   "designs": {
+    "pid": {
+     "settings_sha256": "53338b562e556b28d904b597f5a2f24e9eed8ea12ad0da42809620f031802d15",
+     "report": "results/integrated/tuning/ensemble/pid.json"
+    },
+    "lqr": {
+     "settings_sha256": "d349db1664e232d0274be845e56f09c1b00a8a15436a610ebce9b0581b81d9db",
+     "report": "results/integrated/tuning/ensemble/lqr.json"
+    },
+    "mpc": {
+     "settings_sha256": "693ccd6a5c6b599c2690c4f2f9dbbffed52d36bf4f954eafc07d4e9df3a4f369",
+     "report": "results/integrated/tuning/ensemble_r2/mpc.json"
+    },
+    "mppi": {
+     "settings_sha256": "4ef21f189c901d2adc020547e71501a076fa461eba0d02e3e19e01f360690c04",
+     "report": "results/integrated/tuning/ensemble_r2/mppi.json"
+    }
+   }
+  }
+ }
+}

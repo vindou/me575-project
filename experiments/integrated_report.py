@@ -33,7 +33,8 @@ import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.colors import BoundaryNorm, ListedColormap  # noqa: E402
-from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.lines import Line2D
+from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 from cubesat_sim import viz  # noqa: E402
 from cubesat_sim.integrated import viz as iviz  # noqa: E402
@@ -42,6 +43,7 @@ from cubesat_sim.stats import OUTCOMES, number  # noqa: E402
 CONTROLLERS = ("pid", "lqr", "mpc", "mppi")
 FAMILIES = ("nominal", "ensemble")
 DESIGNS = [(c, f) for c in CONTROLLERS for f in FAMILIES]
+ATT_FLOOR = 0.01      # arcsec: plotting floor of attitude errors on logarithmic axes
 FORMATS = ("pdf", "png", "svg")
 LEVEL = {name: i for i, name in enumerate(OUTCOMES)}
 # sequential single-hue ramp for the ordered outcome levels (light = worse)
@@ -115,12 +117,15 @@ def design_legend(fig, ncol=4):
     fig.legend(handles=handles, loc="outside upper center", ncol=ncol)
 
 
-def curve(ax, rows, x, y, scale=1.0, agg=median, where=None):
-    """One line per design: aggregate of metric y against factor column x."""
+def curve(ax, rows, x, y, scale=1.0, agg=median, where=None, floor=None):
+    """One line per design: aggregate of metric y against factor column x. `floor` is a
+    lower plotting limit for logarithmic axes (values below it are drawn at the floor)."""
     for c, f in DESIGNS:
         mine = [r for r in select(rows, c, f) if where is None or where(r)]
         levels = sorted({val(r, x) for r in mine if math.isfinite(val(r, x))})
         ys = [agg([scale * val(r, y) for r in mine if val(r, x) == level]) for level in levels]
+        if floor is not None:
+            ys = [max(v, floor) if math.isfinite(v) else v for v in ys]
         s = viz.STYLE[c]
         ax.plot(levels, ys, color=s["color"], marker=s["marker"],
                 linestyle=iviz.FAMILY_LINESTYLE[f],
@@ -233,7 +238,7 @@ def figure_disturbance(root, out, catalog, missing):
         curve(axes[0, 0], force, "x_force", "settling_time_s", scale=1.0)
         curve(axes[1, 0], force, "x_force", "ss_rms_error_m", scale=1e3)
         curve(axes[0, 1], torque, "x_torque", "peak_wheel_momentum_frac")
-        curve(axes[1, 1], torque, "x_torque", "ss_rms_att_error_arcsec")
+        curve(axes[1, 1], torque, "x_torque", "ss_rms_att_error_arcsec", floor=ATT_FLOOR)
         for ax in axes[:, 0]:
             ax.axvspan(-0.015, -0.005, zorder=0, color="0.93", linewidth=0)
             ax.set_xlabel("External force [N]")
@@ -255,6 +260,7 @@ def figure_disturbance(root, out, catalog, missing):
     catalog.append(("fig2_disturbances", "Sensitivity to the constant axial force (left, 400 s "
                     "runs) and to a constant body torque (right, 600 s runs). A missing "
                     "settling-time point means the run did not settle. Gray: tuning range. "
+                    "Attitude errors below 0.01 arcsec are drawn at 0.01 arcsec. "
                     "Dashed: objectives (10 mm, 30 arcsec) and the momentum capacity.",
                     "phase3a/A1_force, phase3a/A2_torque"))
 
@@ -345,12 +351,20 @@ def figure_noise(root, out, catalog, missing):
         fig, axes = viz.figure(2, 2, width="double", height=4.2)
         for ax, (x, y, scale, xlabel, ylabel, envelope, objective) in zip(axes.ravel(), panels):
             others = [c for c in xs if c != x]
-            curve(ax, rows, x, y, scale=scale,
+            curve(ax, rows, x, y, scale=scale, floor=ATT_FLOOR if "att" in y else None,
                   where=lambda r, others=others: all(r[c] == base[c] for c in others))
             ax.axvspan(*envelope, zorder=0, color="0.93", linewidth=0)
             ax.axhline(objective, **viz.REFERENCE)
-            ax.set_xscale("symlog", linthresh=sorted({val(r, x) for r in rows} - {0.0})[0])
+            levels = sorted({val(r, x) for r in rows})
+            ax.set_xscale("symlog", linthresh=levels[1])
+            ax.set_xlim(-0.3 * levels[1], 1.3 * levels[-1])
+            ax.set_xticks(levels, [f"{v:g}" for v in levels])
+            ax.tick_params(axis="x", which="minor", bottom=False)
+            ax.tick_params(axis="x", labelrotation=30)
             ax.set_yscale("log")
+            ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+            ax.yaxis.set_minor_formatter(FuncFormatter(
+                lambda v, _: f"{v:g}" if f"{v:.0e}"[0] in "25" else ""))
             ax.set(xlabel=xlabel, ylabel=ylabel)
         design_legend(fig, ncol=6)
     save(fig, out / "figures" / "fig4_sensor_noise")
@@ -395,6 +409,7 @@ def figure_generalization(root, out, catalog, missing):
     catalog.append(("fig5_generalization", "Maneuvers other than the nominal one (600 s runs): "
                     "initial attitude error (left) and displacement (right). A missing "
                     "settling-time point means the run did not settle. Gray: tuning range. "
+                    "Attitude errors below 0.01 arcsec are drawn at 0.01 arcsec. "
                     "Dashed: objectives.", "phase3b/J_generalization"))
 
 
@@ -460,7 +475,7 @@ def figure_computation(root, out, catalog, missing, summary):
         # update interval
         ax = axes[1, 0]
         curve(ax, update, "x_update_interval", "ss_rms_att_error_arcsec",
-              where=lambda r: r["x_scenario"] == "nominal")
+              where=lambda r: r["x_scenario"] == "nominal", floor=ATT_FLOOR)
         ax.set(xscale="log", yscale="log", xlabel="Update interval [s]",
                ylabel="SS attitude RMS [arcsec]")
         ax.axhline(30.0, **viz.REFERENCE)

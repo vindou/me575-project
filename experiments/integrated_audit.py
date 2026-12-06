@@ -6,7 +6,11 @@ Usage:
 Checks, for every dataset under results/integrated/phase3*/ :
   - the run table holds exactly the planned runs (log.jsonl), each once;
   - no run failed, is missing or is non-finite without being counted;
-  - every valid run respects the actuator limits (constraints_ok);
+  - every valid run respects the actuator limits and keeps a unit quaternion
+    (constraints_ok);
+  - in the experiments without external torque and without thrust-line offset, the
+    inertial angular momentum is conserved in every finite run (change below 1e-8 N m s:
+    the wheels only exchange momentum with the body);
   - the control files used are the frozen ones (provenance.json against
     config/integrated/control/frozen.json);
 and once:
@@ -33,6 +37,12 @@ from cubesat_sim import ensembles  # noqa: E402
 from cubesat_sim.stats import OUTCOMES  # noqa: E402
 
 RESULTS = ROOT / "results" / "integrated"
+# experiments with no external torque and no thrust-line offset in any condition
+TORQUE_FREE = ("A0_nominal_attitude", "A0_nominal_combined", "A0_nominal_off_axis",
+               "A0_nominal_translation", "A1_force", "G_sensor_noise", "H_combined_noise",
+               "J_generalization", "O_update_interval", "P_mpc_horizon", "Q_mpc_iterations",
+               "R_mppi_samples", "S_mppi_iterations", "T_mppi_horizon")
+MOMENTUM_TOLERANCE_NMS = 1e-8
 CONTROL = ROOT / "config" / "integrated" / "control"
 
 
@@ -69,6 +79,13 @@ def audit_dataset(folder, frozen):
               and not true(r["constraints_ok"])]
     if limits:
         problems.append(f"{len(limits)} finite runs outside the actuator limits")
+    momentum = None
+    if folder.name in TORQUE_FREE:
+        momentum = max((float(r["angular_momentum_change_Nms"]) for r in rows
+                        if r["status"] == "ok" and true(r["finite"])), default=0.0)
+        if not momentum <= MOMENTUM_TOLERANCE_NMS:
+            problems.append(f"angular momentum changed by {momentum:.3g} N m s without "
+                            "external torque")
     provenance = json.loads((folder / "provenance.json").read_text())
     for family, entry in (provenance.get("control_files") or {}).items():
         expected = frozen["families"].get(family, {}).get("file_sha256")
@@ -78,6 +95,7 @@ def audit_dataset(folder, frozen):
     return {"experiment": folder.name, "set": folder.parent.name, "runs": len(rows),
             "conditions": end.get("conditions"), "failed": len(failed),
             "non_finite": len(nonfinite), "limit_violations": len(limits),
+            "max_momentum_change_Nms": momentum,
             "outcomes": {name: counts.get(name, 0) for name in OUTCOMES},
             "commit": provenance.get("git_commit"), "problems": problems}
 
@@ -129,10 +147,12 @@ def main():
     lines += ["", f"Tuning and test ensembles separate: "
               f"{'yes' if report['ensembles_separate'] else 'NO'}.", "", "## Datasets", "",
               "| set | experiment | conditions | runs | failed | non-finite | limit violations | "
-              + " | ".join(OUTCOMES) + " |", "|---|---|---|---|---|---|---|" + "---|" * len(OUTCOMES)]
+              "max momentum change without torque [N m s] | "
+              + " | ".join(OUTCOMES) + " |", "|---|---|---|---|---|---|---|---|" + "---|" * len(OUTCOMES)]
     for d in report["datasets"]:
         lines.append(f"| {d['set']} | {d['experiment']} | {d['conditions']} | {d['runs']} | "
                      f"{d['failed']} | {d['non_finite']} | {d['limit_violations']} | "
+                     f"{'–' if d['max_momentum_change_Nms'] is None else format(d['max_momentum_change_Nms'], '.2g')} | "
                      + " | ".join(str(d['outcomes'][name]) for name in OUTCOMES) + " |")
     if report["problems"]:
         lines += ["", "## Problems", "", *[f"- {p}" for p in report["problems"]]]

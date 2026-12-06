@@ -113,12 +113,16 @@ references. These are listed as limitations in `docs/project_reference.md`.
 ## 5. Checks before results are used
 
 `experiments/integrated_audit.py` verifies for every dataset: all planned runs present
-and unique, no failed or non-finite run unaccounted for, actuator limits respected in
-every run, the frozen design hashes unchanged, the control files identical to the search
-reports, and the summary numbers in the documents equal to the datasets. Its output is
-`results/integrated/audit.md`.
+and unique, no failed or non-finite run unaccounted for, actuator limits and unit
+quaternion respected in every run, angular momentum conserved in the experiments without
+external torque, the frozen design hashes unchanged and the control files identical to
+the search reports. Its output is `results/integrated/audit.md`.
 
 ## 6. Corrections after this document was written
+
+- **Audit.** An earlier version of Section 5 said the audit also compares the numbers in
+  the documents with the datasets. It does not. The tables of `docs/recovery_results.md`
+  are copied from the generated tables in `results/integrated/report/tables/`.
 
 - **O update interval.** The planned largest level was 4 s. The frozen MPC designs have
   a 10 s horizon, and a horizon must be a whole number (at least 2) of update intervals,

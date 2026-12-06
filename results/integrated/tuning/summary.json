@@ -1,0 +1,852 @@
+{
+ "nominal/pid": {
+  "reports": [
+   "results/integrated/tuning/nominal/pid.json"
+  ],
+  "origin": "refine",
+  "settings": {
+   "update_interval_s": 0.5,
+   "anti_windup": true,
+   "att_wn_rad_s": 0.3624926100375011,
+   "att_zeta": 0.7320012109047676,
+   "att_integral_rad_s": 0.051366477731682444,
+   "max_rate_deg_s": 0.45101636931913536,
+   "thrust_gate_deg": 0.5039069173843479,
+   "Kp": 0.38652173430313336,
+   "Ki": 0.0002161731578722928,
+   "Kd": 12.236732612454572
+  },
+  "levels": {
+   "train": {
+    "J": 2.80280408263009,
+    "mean": 2.80280408263009,
+    "cvar": 2.80280408263009,
+    "worst": 2.80280408263009,
+    "settled": 1,
+    "n": 1,
+    "terms": {
+     "tracking": 0.9283922852901278,
+     "steady": 0.2501057853109157,
+     "velocity": 0.013003472775108006,
+     "overshoot": 0.0,
+     "actuation": 0.16520411596314002,
+     "att_tracking": 0.7856779197226409,
+     "att_steady": 0.0003886877813690188,
+     "att_rate": 1.6965765745690487e-05,
+     "slew": 0.0,
+     "wheels": 0.016653484768841976,
+     "momentum": 0.0,
+     "lateral": 0.13653547896337836,
+     "settling": 0.5068258862888226
+    }
+   },
+   "validation": {
+    "J": 2.80280408263009,
+    "mean": 2.80280408263009,
+    "cvar": 2.80280408263009,
+    "worst": 2.80280408263009,
+    "settled": 1,
+    "n": 1,
+    "terms": {
+     "tracking": 0.9283922852901278,
+     "steady": 0.2501057853109157,
+     "velocity": 0.013003472775108006,
+     "overshoot": 0.0,
+     "actuation": 0.16520411596314002,
+     "att_tracking": 0.7856779197226409,
+     "att_steady": 0.0003886877813690188,
+     "att_rate": 1.6965765745690487e-05,
+     "slew": 0.0,
+     "wheels": 0.016653484768841976,
+     "momentum": 0.0,
+     "lateral": 0.13653547896337836,
+     "settling": 0.5068258862888226
+    }
+   },
+   "regulation": {
+    "J": 0.11798226065989617,
+    "mean": 0.11798226065989618,
+    "cvar": 0.11798226065989618,
+    "worst": 0.11798226065989618,
+    "settled": 1,
+    "n": 1,
+    "terms": {
+     "steady": 0.11731401087370003,
+     "velocity": 0.0006682497861961598,
+     "att_steady": 2.668498953057446e-26,
+     "att_rate": 1.1614543610313757e-27,
+     "momentum": 0.0,
+     "settling": 0.0
+    }
+   }
+  },
+  "candidates": 3601,
+  "simulated_runs": 3619,
+  "worker_time_h": 0.19287817565795395,
+  "at_boundary": [
+   "thrust_gate_deg = 0.504 (lower bound 0.5)"
+  ]
+ },
+ "nominal/lqr": {
+  "reports": [
+   "results/integrated/tuning/nominal/lqr.json"
+  ],
+  "origin": "refine",
+  "settings": {
+   "update_interval_s": 0.5,
+   "bryson": {
+    "force_N": 0.1,
+    "position_m": 0.0057367659467026065,
+    "velocity_m_s": 0.00017927837267395024
+   },
+   "att_R": 1.0,
+   "att_q_error": 0.009605494573895876,
+   "att_q_rate": 0.003760571943313265,
+   "max_rate_deg_s": 0.42159585436041297,
+   "thrust_gate_deg": 0.8837196077425261
+  },
+  "levels": {
+   "train": {
+    "J": 4.186136911930635,
+    "mean": 4.186136911930635,
+    "cvar": 4.186136911930635,
+    "worst": 4.186136911930635,
+    "settled": 1,
+    "n": 1,
+    "terms": {
+     "tracking": 0.9850622086188291,
+     "steady": 1.440465013811406,
+     "velocity": 0.009805460238923558,
+     "overshoot": 0.15814142063799608,
+     "actuation": 0.17036576045877555,
+     "att_tracking": 0.8343942134940504,
+     "att_steady": 1.4079787866361548e-19,
+     "att_rate": 5.611058937180208e-20,
+     "slew": 0.0,
+     "wheels": 0.012826196284914056,
+     "momentum": 0.0,
+     "lateral": 0.13478179159907952,
+     "settling": 0.4402948467866613
+    }
+   },
+   "validation": {
+    "J": 4.186136911930635,
+    "mean": 4.186136911930635,
+    "cvar": 4.186136911930635,
+    "worst": 4.186136911930635,
+    "settled": 1,
+    "n": 1,
+    "terms": {
+     "tracking": 0.9850622086188291,
+     "steady": 1.440465013811406,
+     "velocity": 0.009805460238923558,
+     "overshoot": 0.15814142063799608,
+     "actuation": 0.17036576045877555,
+     "att_tracking": 0.8343942134940504,
+     "att_steady": 1.4079787866361548e-19,
+     "att_rate": 5.611058937180208e-20,
+     "slew": 0.0,
+     "wheels": 0.012826196284914056,
+     "momentum": 0.0,
+     "lateral": 0.13478179159907952,
+     "settling": 0.4402948467866613
+    }
+   },
+   "regulation": {
+    "J": 1.4681497491376254,
+    "mean": 1.4681497491376256,
+    "cvar": 1.4681497491376256,
+    "worst": 1.4681497491376256,
+    "settled": 1,
+    "n": 1,
+    "terms": {
+     "steady": 1.468149749136549,
+     "velocity": 1.0766478728940584e-12,
+     "att_steady": 8.99534473672686e-119,
+     "att_rate": 2.833182258873036e-119,
+     "momentum": 0.0,
+     "settling": 0.0
+    }
+   }
+  },
+  "candidates": 3600,
+  "simulated_runs": 3616,
+  "worker_time_h": 0.1679760867610134,
+  "at_boundary": []
+ },
+ "nominal/mpc": {
+  "reports": [
+   "results/integrated/tuning/nominal/mpc.json",
+   "results/integrated/tuning/nominal_r2/mpc.json"
+  ],
+  "origin": "refine",
+  "settings": {
+   "update_interval_s": 0.5,
+   "first_iterations": 50,
+   "q_position": 1.0,
+   "w_momentum": 10.0,
+   "horizon_s": 10.0,
+   "iterations": 40,
+   "wheel_scale": 0.0033132118885290445,
+   "q_attitude": 0.5101464231755825,
+   "q_rate": 0.28253451700770205,
+   "q_velocity": 0.2459381300191958,
+   "q_lateral": 992.7586164338398,
+   "q_terminal_attitude": 3.5190126272112465,
+   "q_terminal_rate": 0.06125960879936264,
+   "q_terminal_position": 1.4834715814230417,
+   "q_terminal_velocity": 0.4390290888997714,
+   "r_wheel": 0.006652115880305422,
+   "r_thrust": 0.0009161214646961375,
+   "w_rate_limit": 601.196867799947
+  },
+  "levels": {
+   "train": {
+    "J": 5.19555018883756,
+    "mean": 5.19555018883756,
+    "cvar": 5.19555018883756,
+    "worst": 5.19555018883756,
+    "settled": 1,
+    "n": 1,
+    "terms": {
+     "tracking": 0.7855571336668083,
+     "steady": 0.6071324255420453,
+     "velocity": 0.02373898635365236,
+     "overshoot": 0.0,
+     "actuation": 0.19908274699466777,
+     "att_tracking": 0.6774466300118147,
+     "att_steady": 0.6515977917555683,
+     "att_rate": 0.004811044134922357,
+     "slew": 0.16874675680768877,
+     "wheels": 0.04051098262758842,
+     "momentum": 0.0,
+     "lateral": 1.4127239056948833,
+     "settling": 0.6242017852479204
+    }
+   },
+   "validation": {
+    "J": 5.19555018883756,
+    "mean": 5.19555018883756,
+    "cvar": 5.19555018883756,
+    "worst": 5.19555018883756,
+    "settled": 1,
+    "n": 1,
+    "terms": {
+     "tracking": 0.7855571336668083,
+     "steady": 0.6071324255420453,
+     "velocity": 0.02373898635365236,
+     "overshoot": 0.0,
+     "actuation": 0.19908274699466777,
+     "att_tracking": 0.6774466300118147,
+     "att_steady": 0.6515977917555683,
+     "att_rate": 0.004811044134922357,
+     "slew": 0.16874675680768877,
+     "wheels": 0.04051098262758842,
+     "momentum": 0.0,
+     "lateral": 1.4127239056948833,
+     "settling": 0.6242017852479204
+    }
+   },
+   "regulation": {
+    "J": 1.2994859825811818,
+    "mean": 1.2994859825811818,
+    "cvar": 1.2994859825811818,
+    "worst": 1.2994859825811818,
+    "settled": 1,
+    "n": 1,
+    "terms": {
+     "steady": 0.6638365843490821,
+     "velocity": 0.015526325067760957,
+     "att_steady": 0.6147833284540185,
+     "att_rate": 0.005339744710320105,
+     "momentum": 0.0,
+     "settling": 0.0
+    }
+   },
+   "round1_validation": {
+    "J": 7.871925385527365,
+    "mean": 7.871925385527365,
+    "cvar": 7.871925385527365,
+    "worst": 7.871925385527365,
+    "settled": 1,
+    "n": 1,
+    "terms": {
+     "tracking": 0.6573547583921825,
+     "steady": 0.5566526171597695,
+     "velocity": 0.04950016188756704,
+     "overshoot": 0.0,
+     "actuation": 0.16909407555708236,
+     "att_tracking": 0.749826025984116,
+     "att_steady": 0.8474402012051127,
+     "att_rate": 0.013433761070256072,
+     "slew": 0.18696893166757614,
+     "wheels": 0.04935064475930699,
+     "momentum": 0.0,
+     "lateral": 4.141732208614311,
+     "settling": 0.45057199923008456
+    }
+   }
+  },
+  "candidates": 363,
+  "simulated_runs": 385,
+  "worker_time_h": 1.5551396889402753,
+  "at_boundary": [
+   "horizon_s = 10 (lowest choice)",
+   "iterations = 40 (highest choice)",
+   "q_velocity = 0.246 (upper bound 0.3)",
+   "q_terminal_attitude = 3.52 (lower bound 3)",
+   "q_terminal_rate = 0.0613 (lower bound 0.05)"
+  ]
+ },
+ "nominal/mppi": {
+  "reports": [
+   "results/integrated/tuning/nominal/mppi.json",
+   "results/integrated/tuning/nominal_r2/mppi.json"
+  ],
+  "origin": "refine",
+  "settings": {
+   "update_interval_s": 0.5,
+   "first_iterations": 40,
+   "q_position": 1.0,
+   "w_momentum": 10.0,
+   "horizon_s": 10.0,
+   "samples": 1024,
+   "iterations": 8,
+   "noise_knots": 2,
+   "sigma_wheel": 0.00042310123523882516,
+   "sigma_thrust": 0.37508937252000685,
+   "final_sigma_fraction": 0.020862715097900095,
+   "temperature": 0.12003470706879785,
+   "q_attitude": 0.08857135412925907,
+   "q_rate": 0.5618452297921646,
+   "q_velocity": 0.011075796482326152,
+   "q_lateral": 150.72090728367982,
+   "q_terminal_attitude": 4.743762087931026,
+   "q_terminal_rate": 0.45253962127240316,
+   "q_terminal_position": 4.942109816507175,
+   "q_terminal_velocity": 0.7803263073396755,
+   "r_wheel": 0.0002754018395404446,
+   "r_thrust": 0.00034560468526956555,
+   "w_rate_limit": 416.7066716220323
+  },
+  "levels": {
+   "train": {
+    "J": 10.551742453289108,
+    "mean": 10.55174245328911,
+    "cvar": 10.55174245328911,
+    "worst": 10.55174245328911,
+    "settled": 1,
+    "n": 1,
+    "terms": {
+     "tracking": 0.751484443694905,
+     "steady": 1.8424400768044729,
+     "velocity": 0.0588852315205961,
+     "overshoot": 0.0,
+     "actuation": 0.10710304790783194,
+     "att_tracking": 0.9211237804022924,
+     "att_steady": 0.36301787876549285,
+     "att_rate": 0.02451650970721801,
+     "slew": 0.08963256294186514,
+     "wheels": 0.006995750502573948,
+     "momentum": 0.0,
+     "lateral": 5.705546595975024,
+     "settling": 0.6809965750668385
+    }
+   },
+   "validation": {
+    "J": 10.442339398485629,
+    "mean": 10.442339398485629,
+    "cvar": 10.442339398485629,
+    "worst": 10.442339398485629,
+    "settled": 1,
+    "n": 1,
+    "terms": {
+     "tracking": 0.7506696154014517,
+     "steady": 1.8880206988262571,
+     "velocity": 0.0366093172338377,
+     "overshoot": 0.0,
+     "actuation": 0.1043927382210285,
+     "att_tracking": 0.9219352272799382,
+     "att_steady": 0.26663144758681384,
+     "att_rate": 0.021088754919589343,
+     "slew": 0.09113738668666674,
+     "wheels": 0.00709563237835196,
+     "momentum": 0.0,
+     "lateral": 5.7065767723357865,
+     "settling": 0.6481818076159079
+    }
+   },
+   "regulation": {
+    "J": 2.2778642218296157,
+    "mean": 2.2778642218296157,
+    "cvar": 2.2778642218296157,
+    "worst": 2.2778642218296157,
+    "settled": 1,
+    "n": 1,
+    "terms": {
+     "steady": 1.8722137236447194,
+     "velocity": 0.04827270069567701,
+     "att_steady": 0.33583309536264166,
+     "att_rate": 0.021544702126577643,
+     "momentum": 0.0,
+     "settling": 0.0
+    }
+   },
+   "round1_validation": {
+    "J": 24.30657456691981,
+    "mean": 24.30657456691981,
+    "cvar": 24.30657456691981,
+    "worst": 24.30657456691981,
+    "settled": 0,
+    "n": 1,
+    "terms": {
+     "tracking": 0.31208698626317904,
+     "steady": 2.956307850306459,
+     "velocity": 0.19804623388843362,
+     "overshoot": 1.940107677797167,
+     "actuation": 0.17781645153230044,
+     "att_tracking": 0.6644172844418841,
+     "att_steady": 1.7045487824183243,
+     "att_rate": 0.26374974415843044,
+     "slew": 1.1186232334648185,
+     "wheels": 0.02334199039071533,
+     "momentum": 0.0,
+     "lateral": 9.947528332258099,
+     "settling": 5.0
+    }
+   }
+  },
+  "candidates": 361,
+  "simulated_runs": 379,
+  "worker_time_h": 8.588293515099112,
+  "at_boundary": [
+   "samples = 1024 (highest choice)",
+   "noise_knots = 2 (lowest choice)",
+   "final_sigma_fraction = 0.0209 (lower bound 0.02)"
+  ]
+ },
+ "ensemble/pid": {
+  "reports": [
+   "results/integrated/tuning/ensemble/pid.json"
+  ],
+  "origin": "refine",
+  "settings": {
+   "update_interval_s": 0.5,
+   "anti_windup": true,
+   "att_wn_rad_s": 0.5856528088716421,
+   "att_zeta": 0.9972293183237892,
+   "att_integral_rad_s": 0.11329890429521147,
+   "max_rate_deg_s": 0.3474418520029156,
+   "thrust_gate_deg": 1.473680091210575,
+   "Kp": 0.4936016990018586,
+   "Ki": 7.370721904177826e-05,
+   "Kd": 23.791667142609107
+  },
+  "levels": {
+   "train": {
+    "J": 7.326659049855085,
+    "mean": 6.778330597858233,
+    "cvar": 8.606092104514406,
+    "worst": 9.638766051566924,
+    "settled": 16,
+    "n": 16,
+    "terms": {
+     "tracking": 1.2243209884443,
+     "steady": 0.8680557493459167,
+     "velocity": 0.22451081568745992,
+     "overshoot": 0.1683542638760698,
+     "actuation": 1.1081909347919647,
+     "att_tracking": 0.9103936953337186,
+     "att_steady": 0.27723991437574197,
+     "att_rate": 0.1610347932167664,
+     "slew": 0.0,
+     "wheels": 0.11579361164210791,
+     "momentum": 0.0,
+     "lateral": 0.5139240323735568,
+     "settling": 1.2065117987706302
+    }
+   },
+   "validation": {
+    "J": 7.523098288064611,
+    "mean": 7.1955152508060785,
+    "cvar": 8.287458708334524,
+    "worst": 9.001057067425359,
+    "settled": 16,
+    "n": 16,
+    "terms": {
+     "tracking": 1.118241084036339,
+     "steady": 0.9381733801885569,
+     "velocity": 0.23716574781081676,
+     "overshoot": 0.29031420768515587,
+     "actuation": 1.2451371529277184,
+     "att_tracking": 0.9037889856330739,
+     "att_steady": 0.30006321309815603,
+     "att_rate": 0.1764649231919801,
+     "slew": 0.0,
+     "wheels": 0.12045422035978759,
+     "momentum": 0.0,
+     "lateral": 0.6688136411831633,
+     "settling": 1.1968986946913305
+    }
+   },
+   "regulation": {
+    "J": 1.69907956327628,
+    "mean": 1.3556262009170061,
+    "cvar": 2.500470742114586,
+    "worst": 2.500470742114586,
+    "settled": 4,
+    "n": 4,
+    "terms": {
+     "steady": 0.8188065446220922,
+     "velocity": 0.21460734853466698,
+     "att_steady": 0.20124922250088279,
+     "att_rate": 0.12096308525936406,
+     "momentum": 0.0,
+     "settling": 0.0
+    }
+   }
+  },
+  "candidates": 3601,
+  "simulated_runs": 36988,
+  "worker_time_h": 0.8826181021096676,
+  "at_boundary": []
+ },
+ "ensemble/lqr": {
+  "reports": [
+   "results/integrated/tuning/ensemble/lqr.json"
+  ],
+  "origin": "refine",
+  "settings": {
+   "update_interval_s": 0.5,
+   "bryson": {
+    "force_N": 0.1,
+    "position_m": 0.013566897948512324,
+    "velocity_m_s": 0.00034444410493607075
+   },
+   "att_R": 1.0,
+   "att_q_error": 0.6479962437385702,
+   "att_q_rate": 0.00569027081750155,
+   "max_rate_deg_s": 0.48783806705904714,
+   "thrust_gate_deg": 1.441975866891561
+  },
+  "levels": {
+   "train": {
+    "J": 9.316249810430353,
+    "mean": 8.119916340098774,
+    "cvar": 12.107694574537375,
+    "worst": 12.476287901567067,
+    "settled": 11,
+    "n": 16,
+    "terms": {
+     "tracking": 0.8337638490679123,
+     "steady": 1.6303552672779336,
+     "velocity": 0.1857615402745575,
+     "overshoot": 0.349317080679744,
+     "actuation": 1.0891875519826746,
+     "att_tracking": 0.6484578383686039,
+     "att_steady": 0.3103360378176145,
+     "att_rate": 0.221867547530109,
+     "slew": 0.001233029425069154,
+     "wheels": 0.16579031395212532,
+     "momentum": 0.0,
+     "lateral": 0.36099021324254965,
+     "settling": 2.3228560704798817
+    }
+   },
+   "validation": {
+    "J": 9.799236783421655,
+    "mean": 8.85377361553479,
+    "cvar": 12.005317508491007,
+    "worst": 12.46570244723255,
+    "settled": 11,
+    "n": 16,
+    "terms": {
+     "tracking": 0.7942877299322487,
+     "steady": 1.6593066412825588,
+     "velocity": 0.21449933761482756,
+     "overshoot": 0.6879603776646886,
+     "actuation": 1.2090474571867251,
+     "att_tracking": 0.6392181815037024,
+     "att_steady": 0.33830278188796253,
+     "att_rate": 0.25008963910050014,
+     "slew": 0.011912708876221808,
+     "wheels": 0.17498800828913105,
+     "momentum": 0.0,
+     "lateral": 0.49236300225760155,
+     "settling": 2.3817977499386203
+    }
+   },
+   "regulation": {
+    "J": 5.1277708432053295,
+    "mean": 3.734261871697243,
+    "cvar": 8.379291776724198,
+    "worst": 8.379291776724198,
+    "settled": 3,
+    "n": 4,
+    "terms": {
+     "steady": 1.905811639172843,
+     "velocity": 0.20603061301066855,
+     "att_steady": 0.21666067400167716,
+     "att_rate": 0.1557589455120539,
+     "momentum": 0.0,
+     "settling": 1.25
+    }
+   }
+  },
+  "candidates": 3600,
+  "simulated_runs": 36960,
+  "worker_time_h": 0.9227245917062585,
+  "at_boundary": [
+   "max_rate_deg_s = 0.488 (upper bound 0.5)"
+  ]
+ },
+ "ensemble/mpc": {
+  "reports": [
+   "results/integrated/tuning/ensemble/mpc.json",
+   "results/integrated/tuning/ensemble_r2/mpc.json"
+  ],
+  "origin": "broad",
+  "settings": {
+   "update_interval_s": 0.5,
+   "first_iterations": 50,
+   "q_position": 1.0,
+   "w_momentum": 10.0,
+   "horizon_s": 10.0,
+   "iterations": 40,
+   "wheel_scale": 0.0010984106327578255,
+   "q_attitude": 0.16776749157195292,
+   "q_rate": 0.19496394375936965,
+   "q_velocity": 0.29529745707984906,
+   "q_lateral": 228.69608591024482,
+   "q_terminal_attitude": 7.384128757683086,
+   "q_terminal_rate": 0.0798551804617283,
+   "q_terminal_position": 2.4032915894476514,
+   "q_terminal_velocity": 0.7768942516391473,
+   "r_wheel": 0.012407397955931513,
+   "r_thrust": 2.0832392485665868e-05,
+   "w_rate_limit": 237.81459340864052
+  },
+  "levels": {
+   "train": {
+    "J": 9.748809356289673,
+    "mean": 9.002127054732945,
+    "cvar": 11.49106805992204,
+    "worst": 11.900869706678899,
+    "settled": 16,
+    "n": 16,
+    "terms": {
+     "tracking": 0.6096055149601965,
+     "steady": 1.0551945196906154,
+     "velocity": 0.2263654999008124,
+     "overshoot": 0.011316520681861827,
+     "actuation": 1.3813318973781317,
+     "att_tracking": 0.7901291967190555,
+     "att_steady": 0.661479285313732,
+     "att_rate": 0.13977347628042888,
+     "slew": 0.33447683421547936,
+     "wheels": 0.13114827505440024,
+     "momentum": 0.0,
+     "lateral": 2.8607264687069254,
+     "settling": 0.800579565831304
+    }
+   },
+   "validation": {
+    "J": 11.907255437525098,
+    "mean": 10.278435421588085,
+    "cvar": 15.707835474711464,
+    "worst": 29.26877732831985,
+    "settled": 16,
+    "n": 16,
+    "terms": {
+     "tracking": 0.5970660241517303,
+     "steady": 1.1409723572189483,
+     "velocity": 0.2511382052311442,
+     "overshoot": 1.3735771231930836,
+     "actuation": 1.5491128955741,
+     "att_tracking": 0.7897145043020417,
+     "att_steady": 0.6285083011715954,
+     "att_rate": 0.14733084409107997,
+     "slew": 0.2752184353024703,
+     "wheels": 0.1304901817116143,
+     "momentum": 0.0,
+     "lateral": 2.6137122062416003,
+     "settling": 0.7815943433986751
+    }
+   },
+   "regulation": {
+    "J": 2.4046133417545916,
+    "mean": 2.154459565212062,
+    "cvar": 2.9883054870204946,
+    "worst": 2.9883054870204946,
+    "settled": 4,
+    "n": 4,
+    "terms": {
+     "steady": 1.228225839000433,
+     "velocity": 0.21568313642578077,
+     "att_steady": 0.600747896315569,
+     "att_rate": 0.10980269347027923,
+     "momentum": 0.0,
+     "settling": 0.0
+    }
+   },
+   "round1_validation": {
+    "J": 17.113119927155594,
+    "mean": 15.686988270924815,
+    "cvar": 20.440760458360753,
+    "worst": 26.112942372244664,
+    "settled": 0,
+    "n": 16,
+    "terms": {
+     "tracking": 0.6786919901198432,
+     "steady": 3.6079356606109263,
+     "velocity": 0.26191802024455335,
+     "overshoot": 1.3532474403363157,
+     "actuation": 0.8385640463581522,
+     "att_tracking": 0.7056655103923201,
+     "att_steady": 0.8307772039867137,
+     "att_rate": 0.1135385769214071,
+     "slew": 0.05111797549958507,
+     "wheels": 0.05909679130904539,
+     "momentum": 0.0,
+     "lateral": 2.186435055145954,
+     "settling": 5.0
+    }
+   }
+  },
+  "candidates": 227,
+  "simulated_runs": 1544,
+  "worker_time_h": 3.5827228816602714,
+  "at_boundary": [
+   "horizon_s = 10 (lowest choice)",
+   "iterations = 40 (highest choice)",
+   "q_velocity = 0.295 (upper bound 0.3)"
+  ]
+ },
+ "ensemble/mppi": {
+  "reports": [
+   "results/integrated/tuning/ensemble/mppi.json",
+   "results/integrated/tuning/ensemble_r2/mppi.json"
+  ],
+  "origin": "refine",
+  "settings": {
+   "update_interval_s": 0.5,
+   "first_iterations": 40,
+   "q_position": 1.0,
+   "w_momentum": 10.0,
+   "horizon_s": 10.0,
+   "samples": 1024,
+   "iterations": 8,
+   "noise_knots": 2,
+   "sigma_wheel": 0.00025535324933713215,
+   "sigma_thrust": 0.47832637173590986,
+   "final_sigma_fraction": 0.03161520280878959,
+   "temperature": 0.10975771993040023,
+   "q_attitude": 0.07637390767100954,
+   "q_rate": 0.6226557689255988,
+   "q_velocity": 0.009737078895396458,
+   "q_lateral": 163.3281741517237,
+   "q_terminal_attitude": 4.168761666654613,
+   "q_terminal_rate": 0.495042380226971,
+   "q_terminal_position": 5.737805139339724,
+   "q_terminal_velocity": 0.8196626536185043,
+   "r_wheel": 0.0007574057199068791,
+   "r_thrust": 0.00035133759412594556,
+   "w_rate_limit": 811.8787890644186
+  },
+  "levels": {
+   "train": {
+    "J": 23.79443377746881,
+    "mean": 21.386445459632135,
+    "cvar": 29.413073185754396,
+    "worst": 35.9227786575126,
+    "settled": 3,
+    "n": 16,
+    "terms": {
+     "tracking": 0.7211880964328299,
+     "steady": 1.4733651684781632,
+     "velocity": 0.19518907727452878,
+     "overshoot": 1.9442498920360518,
+     "actuation": 0.7161760948969671,
+     "att_tracking": 1.744246974130162,
+     "att_steady": 4.742511743481593,
+     "att_rate": 0.05846025300718535,
+     "slew": 0.029206251116361354,
+     "wheels": 0.010713465360999246,
+     "momentum": 0.0,
+     "lateral": 5.518234141020337,
+     "settling": 4.23290430239696
+    }
+   },
+   "validation": {
+    "J": 24.57001246872814,
+    "mean": 22.587108735749595,
+    "cvar": 29.196787845678088,
+    "worst": 33.77121257106359,
+    "settled": 1,
+    "n": 16,
+    "terms": {
+     "tracking": 0.6737016620953865,
+     "steady": 2.296018198449407,
+     "velocity": 0.21680691926623688,
+     "overshoot": 2.747318368369466,
+     "actuation": 0.8005297380347984,
+     "att_tracking": 1.6605375527199828,
+     "att_steady": 4.399828972596619,
+     "att_rate": 0.05869953806242071,
+     "slew": 0.023626012204709123,
+     "wheels": 0.010565803881201334,
+     "momentum": 0.0,
+     "lateral": 4.960095271976072,
+     "settling": 4.7393806980932975
+    }
+   },
+   "regulation": {
+    "J": 9.678928688936836,
+    "mean": 7.861360074299655,
+    "cvar": 13.919922123090256,
+    "worst": 13.919922123090256,
+    "settled": 2,
+    "n": 4,
+    "terms": {
+     "steady": 1.5150449356048252,
+     "velocity": 0.1724141622855917,
+     "att_steady": 3.6235794259529674,
+     "att_rate": 0.050321550456269785,
+     "momentum": 0.0,
+     "settling": 2.5
+    }
+   },
+   "round1_validation": {
+    "J": 32.79934879399843,
+    "mean": 28.720977953976636,
+    "cvar": 42.31554742071596,
+    "worst": 55.04747172816173,
+    "settled": 0,
+    "n": 16,
+    "terms": {
+     "tracking": 0.5271627235883277,
+     "steady": 4.910718093216612,
+     "velocity": 0.27090781619602555,
+     "overshoot": 4.944791148220718,
+     "actuation": 0.2608383417253027,
+     "att_tracking": 1.0977437681286215,
+     "att_steady": 3.398259297616518,
+     "att_rate": 0.11977895111428927,
+     "slew": 3.00201968785987,
+     "wheels": 0.019248133283656835,
+     "momentum": 0.0,
+     "lateral": 5.169509993026696,
+     "settling": 5.0
+    }
+   }
+  },
+  "candidates": 177,
+  "simulated_runs": 1196,
+  "worker_time_h": 18.72580369970028,
+  "at_boundary": [
+   "samples = 1024 (highest choice)",
+   "noise_knots = 2 (lowest choice)",
+   "sigma_thrust = 0.478 (upper bound 0.5)"
+  ]
+ }
+}
