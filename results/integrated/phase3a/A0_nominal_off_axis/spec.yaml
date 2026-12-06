@@ -1,0 +1,75 @@
+name: A0_nominal_off_axis
+description: 'Nominal case: 1 m step along an axis 45 deg from the initial thrust
+  direction, 600 s. All eight frozen designs, perfect measurements, constant -10 mN
+  force. Run at the scenario''s duration and at twice that, so that a slow design
+  is not mistaken for one that never settles.'
+base: config/integrated/scenarios/off_axis.yaml
+controllers:
+- pid
+- lqr
+- mpc
+- mppi
+families:
+  nominal: config/integrated/control/nominal.yaml
+  ensemble: config/integrated/control/ensemble.yaml
+controller_seeds:
+  mppi:
+  - 0
+  - 1
+factors:
+  duration:
+    path:
+    - simulation.duration_s
+    values:
+    - 600.0
+    - 1200.0
+    baseline: 600.0
+    label: Duration
+    unit: s
+design:
+  type: sweep
+summary:
+  metrics:
+  - settling_time_s
+  - trans_settling_time_s
+  - att_settling_time_s
+  - overshoot_fraction
+  - ss_mean_error_m
+  - ss_rms_error_m
+  - ss_rms_velocity_m_s
+  - iae_m_s
+  - ss_rms_att_error_arcsec
+  - ss_rms_rate_deg_s
+  - att_iae_deg_s
+  - peak_rate_deg_s
+  - rate_limit_excess_deg_s
+  - final_lateral_speed_m_s
+  - final_lateral_m
+  - thrust_weighted_err_deg
+  - peak_wheel_momentum_frac
+  - final_wheel_momentum_frac
+  - time_wheel_at_limit_s
+  - wheel_torque_rms_Nm
+  - wheel_sat_fraction
+  - impulse_N_s
+  - control_variation_N
+  - peak_abs_error_m
+execution:
+  workers: 12
+  chunk: 1
+  trajectories:
+    keep: all
+    stride: 2
+    replicates: 1
+  batch:
+  - pid
+  - lqr
+output: results/integrated/phase3a/A0_nominal_off_axis
+reduced_run: false
+overrides: {}
+replications:
+  n: 1
+  seed: 0
+  vary_by_condition: false
+analysis: {}
+plots: []

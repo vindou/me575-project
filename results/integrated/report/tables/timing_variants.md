@@ -1,0 +1,30 @@
+| controller | factor | value | median [ms] | p99 [ms] | max [ms] |
+|---|---|---|---|---|---|
+| mpc | horizon_s | 5.0 | 7.58 | 33.4 | 44.2 |
+| mpc | horizon_s | 10.0 | 11.8 | 25.8 | 34.3 |
+| mpc | horizon_s | 20.0 | 22.1 | 44.8 | 75.8 |
+| mpc | horizon_s | 30.0 | 31.9 | 89.7 | 182 |
+| mpc | horizon_s | 40.0 | 41.8 | 141 | 664 |
+| mpc | horizon_s | 60.0 | 61.2 | 91.8 | 167 |
+| mpc | iterations | 1 | 1.5 | 3.12 | 3.92 |
+| mpc | iterations | 2 | 1.94 | 3.58 | 4.63 |
+| mpc | iterations | 5 | 2.8 | 5.14 | 6.6 |
+| mpc | iterations | 10 | 3.41 | 6.22 | 6.98 |
+| mpc | iterations | 20 | 5.44 | 7.9 | 9.8 |
+| mpc | iterations | 50 | 12.4 | 26.9 | 39.1 |
+| mppi | samples | 32 | 2.85 | 5.63 | 5.77 |
+| mppi | samples | 64 | 4.32 | 6.46 | 6.54 |
+| mppi | samples | 128 | 8.2 | 11.1 | 11.6 |
+| mppi | samples | 256 | 17.8 | 20.4 | 21.1 |
+| mppi | samples | 512 | 34.1 | 37.7 | 41 |
+| mppi | samples | 1024 | 69.9 | 83.1 | 102 |
+| mppi | iterations | 1 | 8.79 | 12.2 | 12.8 |
+| mppi | iterations | 2 | 17.6 | 23.3 | 25.1 |
+| mppi | iterations | 4 | 34.2 | 48.5 | 53.2 |
+| mppi | iterations | 8 | 71.7 | 96.4 | 99.6 |
+| mppi | iterations | 16 | 137 | 163 | 166 |
+| mppi | horizon_s | 5.0 | 37.7 | 46.2 | 53.3 |
+| mppi | horizon_s | 10.0 | 67.3 | 83.9 | 89.5 |
+| mppi | horizon_s | 20.0 | 124 | 168 | 173 |
+| mppi | horizon_s | 30.0 | 180 | 215 | 240 |
+| mppi | horizon_s | 40.0 | 243 | 289 | 310 |

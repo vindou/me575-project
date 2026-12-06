@@ -1,0 +1,2 @@
+{"time_utc": "2026-12-06T04:09:11+00:00", "event": "start", "name": "L2_regulation_test", "reduced": false, "conditions": 4, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 32}
+{"time_utc": "2026-12-06T04:09:11+00:00", "event": "end", "conditions": 4, "duplicate_conditions_dropped": 0, "requests": 8, "runs": 32, "simulated_now": 0, "read_from_cache": 32, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 32, "wall_s": 0.17, "worker_s": 0.0}

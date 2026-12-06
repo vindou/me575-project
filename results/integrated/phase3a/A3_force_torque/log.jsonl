@@ -1,0 +1,2 @@
+{"time_utc": "2026-12-06T04:09:04+00:00", "event": "start", "name": "A3_force_torque", "reduced": false, "conditions": 9, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 90}
+{"time_utc": "2026-12-06T04:09:05+00:00", "event": "end", "conditions": 9, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 90, "simulated_now": 0, "read_from_cache": 90, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 10, "wall_s": 0.43, "worker_s": 0.0}

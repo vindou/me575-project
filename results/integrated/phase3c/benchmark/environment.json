@@ -1,0 +1,37 @@
+{
+ "cpu": "AMD EPYC-Milan Processor",
+ "machine": "x86_64",
+ "logical_cpus": 12,
+ "physical_cpus": null,
+ "memory_bytes": 47004315648,
+ "os": "Linux 7.0.0-44-generic",
+ "python": "3.12.3",
+ "jax": "0.11.2",
+ "jaxlib": "0.11.2",
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "optax": "0.2.8",
+ "backend": "cpu",
+ "devices": [
+  "cpu:0"
+ ],
+ "accelerator": "none used (CPU backend)",
+ "float_precision": "float64",
+ "threads": {
+  "XLA_FLAGS": null,
+  "OMP_NUM_THREADS": null,
+  "MKL_NUM_THREADS": null,
+  "JAX_PLATFORMS": null
+ },
+ "thread_note": "defaults: XLA's CPU thread pool may use all logical cores for one update; no limit was set",
+ "processes": "one Python process, controllers benchmarked one after another, no experiment workers",
+ "timer": "time.perf_counter",
+ "load_average_start": [
+  1.5009765625,
+  6.22314453125,
+  12.52099609375
+ ],
+ "date": "2026-12-05",
+ "scenario": "config/integrated/scenarios/nominal_combined.yaml",
+ "updates": 400
+}

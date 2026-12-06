@@ -1,0 +1,1269 @@
+[
+ {
+  "id": "c0000",
+  "levels": {
+   "torque": 0.0
+  },
+  "scenario": {
+   "model": "cubesat",
+   "name": "A2_torque",
+   "nominal_plant": {
+    "description": "6U CubeSat, four reaction wheels (pyramid), one thruster along body +z",
+    "mass_kg": 11.0,
+    "inertia_kg_m2": [
+     [
+      0.1192,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0917,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0458
+     ]
+    ],
+    "wheels": {
+     "beta_from_xy_deg": 35.2644,
+     "azimuth_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+     ],
+     "u_max_Nm": 0.004,
+     "h_max_Nms": 0.015,
+     "rotor_inertia_kg_m2": 2.39e-05
+    },
+    "thruster": {
+     "F_max_N": 0.1,
+     "axis_body": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "true_plant": {
+    "description": "6U CubeSat, four reaction wheels (pyramid), one thruster along body +z",
+    "mass_kg": 11.0,
+    "inertia_kg_m2": [
+     [
+      0.1192,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0917,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0458
+     ]
+    ],
+    "wheels": {
+     "beta_from_xy_deg": 35.2644,
+     "azimuth_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+     ],
+     "u_max_Nm": 0.004,
+     "h_max_Nms": 0.015,
+     "rotor_inertia_kg_m2": 2.39e-05
+    },
+    "thruster": {
+     "F_max_N": 0.1,
+     "axis_body": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "initial_state": {
+    "attitude_error": {
+     "axis": [
+      1.0,
+      1.0,
+      -1.0
+     ],
+     "angle_deg": 20.0
+    },
+    "rate_deg_s": [
+     0.2,
+     -0.15,
+     0.1
+    ],
+    "wheel_momentum_Nms": [
+     0.002,
+     -0.001,
+     0.0015,
+     -0.0005
+    ]
+   },
+   "reference": {
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "position_m": 1.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 600.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01
+     }
+    ],
+    "torque": [
+     {
+      "type": "constant",
+      "torque_Nm": 0.0,
+      "axis": [
+       0.5773502691896258,
+       0.5773502691896258,
+       0.5773502691896258
+      ]
+     }
+    ]
+   },
+   "measurement": {
+    "type": "identity"
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1,
+    "attitude_tolerance_arcsec": 60.0,
+    "rate_tolerance_deg_s": 0.01,
+    "max_slew_rate_deg_s": 0.5,
+    "wheel_momentum_warning_frac": 0.8,
+    "bound_final_attitude_deg": 1.0
+   }
+  },
+  "is_baseline": true,
+  "in_distribution": true,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0001",
+  "levels": {
+   "torque": 1e-06
+  },
+  "scenario": {
+   "model": "cubesat",
+   "name": "A2_torque",
+   "nominal_plant": {
+    "description": "6U CubeSat, four reaction wheels (pyramid), one thruster along body +z",
+    "mass_kg": 11.0,
+    "inertia_kg_m2": [
+     [
+      0.1192,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0917,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0458
+     ]
+    ],
+    "wheels": {
+     "beta_from_xy_deg": 35.2644,
+     "azimuth_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+     ],
+     "u_max_Nm": 0.004,
+     "h_max_Nms": 0.015,
+     "rotor_inertia_kg_m2": 2.39e-05
+    },
+    "thruster": {
+     "F_max_N": 0.1,
+     "axis_body": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "true_plant": {
+    "description": "6U CubeSat, four reaction wheels (pyramid), one thruster along body +z",
+    "mass_kg": 11.0,
+    "inertia_kg_m2": [
+     [
+      0.1192,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0917,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0458
+     ]
+    ],
+    "wheels": {
+     "beta_from_xy_deg": 35.2644,
+     "azimuth_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+     ],
+     "u_max_Nm": 0.004,
+     "h_max_Nms": 0.015,
+     "rotor_inertia_kg_m2": 2.39e-05
+    },
+    "thruster": {
+     "F_max_N": 0.1,
+     "axis_body": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "initial_state": {
+    "attitude_error": {
+     "axis": [
+      1.0,
+      1.0,
+      -1.0
+     ],
+     "angle_deg": 20.0
+    },
+    "rate_deg_s": [
+     0.2,
+     -0.15,
+     0.1
+    ],
+    "wheel_momentum_Nms": [
+     0.002,
+     -0.001,
+     0.0015,
+     -0.0005
+    ]
+   },
+   "reference": {
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "position_m": 1.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 600.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01
+     }
+    ],
+    "torque": [
+     {
+      "type": "constant",
+      "torque_Nm": 1e-06,
+      "axis": [
+       0.5773502691896258,
+       0.5773502691896258,
+       0.5773502691896258
+      ]
+     }
+    ]
+   },
+   "measurement": {
+    "type": "identity"
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1,
+    "attitude_tolerance_arcsec": 60.0,
+    "rate_tolerance_deg_s": 0.01,
+    "max_slew_rate_deg_s": 0.5,
+    "wheel_momentum_warning_frac": 0.8,
+    "bound_final_attitude_deg": 1.0
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": true,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0002",
+  "levels": {
+   "torque": 2e-06
+  },
+  "scenario": {
+   "model": "cubesat",
+   "name": "A2_torque",
+   "nominal_plant": {
+    "description": "6U CubeSat, four reaction wheels (pyramid), one thruster along body +z",
+    "mass_kg": 11.0,
+    "inertia_kg_m2": [
+     [
+      0.1192,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0917,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0458
+     ]
+    ],
+    "wheels": {
+     "beta_from_xy_deg": 35.2644,
+     "azimuth_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+     ],
+     "u_max_Nm": 0.004,
+     "h_max_Nms": 0.015,
+     "rotor_inertia_kg_m2": 2.39e-05
+    },
+    "thruster": {
+     "F_max_N": 0.1,
+     "axis_body": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "true_plant": {
+    "description": "6U CubeSat, four reaction wheels (pyramid), one thruster along body +z",
+    "mass_kg": 11.0,
+    "inertia_kg_m2": [
+     [
+      0.1192,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0917,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0458
+     ]
+    ],
+    "wheels": {
+     "beta_from_xy_deg": 35.2644,
+     "azimuth_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+     ],
+     "u_max_Nm": 0.004,
+     "h_max_Nms": 0.015,
+     "rotor_inertia_kg_m2": 2.39e-05
+    },
+    "thruster": {
+     "F_max_N": 0.1,
+     "axis_body": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "initial_state": {
+    "attitude_error": {
+     "axis": [
+      1.0,
+      1.0,
+      -1.0
+     ],
+     "angle_deg": 20.0
+    },
+    "rate_deg_s": [
+     0.2,
+     -0.15,
+     0.1
+    ],
+    "wheel_momentum_Nms": [
+     0.002,
+     -0.001,
+     0.0015,
+     -0.0005
+    ]
+   },
+   "reference": {
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "position_m": 1.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 600.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01
+     }
+    ],
+    "torque": [
+     {
+      "type": "constant",
+      "torque_Nm": 2e-06,
+      "axis": [
+       0.5773502691896258,
+       0.5773502691896258,
+       0.5773502691896258
+      ]
+     }
+    ]
+   },
+   "measurement": {
+    "type": "identity"
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1,
+    "attitude_tolerance_arcsec": 60.0,
+    "rate_tolerance_deg_s": 0.01,
+    "max_slew_rate_deg_s": 0.5,
+    "wheel_momentum_warning_frac": 0.8,
+    "bound_final_attitude_deg": 1.0
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": true,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0003",
+  "levels": {
+   "torque": 5e-06
+  },
+  "scenario": {
+   "model": "cubesat",
+   "name": "A2_torque",
+   "nominal_plant": {
+    "description": "6U CubeSat, four reaction wheels (pyramid), one thruster along body +z",
+    "mass_kg": 11.0,
+    "inertia_kg_m2": [
+     [
+      0.1192,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0917,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0458
+     ]
+    ],
+    "wheels": {
+     "beta_from_xy_deg": 35.2644,
+     "azimuth_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+     ],
+     "u_max_Nm": 0.004,
+     "h_max_Nms": 0.015,
+     "rotor_inertia_kg_m2": 2.39e-05
+    },
+    "thruster": {
+     "F_max_N": 0.1,
+     "axis_body": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "true_plant": {
+    "description": "6U CubeSat, four reaction wheels (pyramid), one thruster along body +z",
+    "mass_kg": 11.0,
+    "inertia_kg_m2": [
+     [
+      0.1192,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0917,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0458
+     ]
+    ],
+    "wheels": {
+     "beta_from_xy_deg": 35.2644,
+     "azimuth_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+     ],
+     "u_max_Nm": 0.004,
+     "h_max_Nms": 0.015,
+     "rotor_inertia_kg_m2": 2.39e-05
+    },
+    "thruster": {
+     "F_max_N": 0.1,
+     "axis_body": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "initial_state": {
+    "attitude_error": {
+     "axis": [
+      1.0,
+      1.0,
+      -1.0
+     ],
+     "angle_deg": 20.0
+    },
+    "rate_deg_s": [
+     0.2,
+     -0.15,
+     0.1
+    ],
+    "wheel_momentum_Nms": [
+     0.002,
+     -0.001,
+     0.0015,
+     -0.0005
+    ]
+   },
+   "reference": {
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "position_m": 1.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 600.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01
+     }
+    ],
+    "torque": [
+     {
+      "type": "constant",
+      "torque_Nm": 5e-06,
+      "axis": [
+       0.5773502691896258,
+       0.5773502691896258,
+       0.5773502691896258
+      ]
+     }
+    ]
+   },
+   "measurement": {
+    "type": "identity"
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1,
+    "attitude_tolerance_arcsec": 60.0,
+    "rate_tolerance_deg_s": 0.01,
+    "max_slew_rate_deg_s": 0.5,
+    "wheel_momentum_warning_frac": 0.8,
+    "bound_final_attitude_deg": 1.0
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": false,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0004",
+  "levels": {
+   "torque": 1e-05
+  },
+  "scenario": {
+   "model": "cubesat",
+   "name": "A2_torque",
+   "nominal_plant": {
+    "description": "6U CubeSat, four reaction wheels (pyramid), one thruster along body +z",
+    "mass_kg": 11.0,
+    "inertia_kg_m2": [
+     [
+      0.1192,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0917,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0458
+     ]
+    ],
+    "wheels": {
+     "beta_from_xy_deg": 35.2644,
+     "azimuth_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+     ],
+     "u_max_Nm": 0.004,
+     "h_max_Nms": 0.015,
+     "rotor_inertia_kg_m2": 2.39e-05
+    },
+    "thruster": {
+     "F_max_N": 0.1,
+     "axis_body": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "true_plant": {
+    "description": "6U CubeSat, four reaction wheels (pyramid), one thruster along body +z",
+    "mass_kg": 11.0,
+    "inertia_kg_m2": [
+     [
+      0.1192,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0917,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0458
+     ]
+    ],
+    "wheels": {
+     "beta_from_xy_deg": 35.2644,
+     "azimuth_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+     ],
+     "u_max_Nm": 0.004,
+     "h_max_Nms": 0.015,
+     "rotor_inertia_kg_m2": 2.39e-05
+    },
+    "thruster": {
+     "F_max_N": 0.1,
+     "axis_body": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "initial_state": {
+    "attitude_error": {
+     "axis": [
+      1.0,
+      1.0,
+      -1.0
+     ],
+     "angle_deg": 20.0
+    },
+    "rate_deg_s": [
+     0.2,
+     -0.15,
+     0.1
+    ],
+    "wheel_momentum_Nms": [
+     0.002,
+     -0.001,
+     0.0015,
+     -0.0005
+    ]
+   },
+   "reference": {
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "position_m": 1.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 600.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01
+     }
+    ],
+    "torque": [
+     {
+      "type": "constant",
+      "torque_Nm": 1e-05,
+      "axis": [
+       0.5773502691896258,
+       0.5773502691896258,
+       0.5773502691896258
+      ]
+     }
+    ]
+   },
+   "measurement": {
+    "type": "identity"
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1,
+    "attitude_tolerance_arcsec": 60.0,
+    "rate_tolerance_deg_s": 0.01,
+    "max_slew_rate_deg_s": 0.5,
+    "wheel_momentum_warning_frac": 0.8,
+    "bound_final_attitude_deg": 1.0
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": false,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0005",
+  "levels": {
+   "torque": 2e-05
+  },
+  "scenario": {
+   "model": "cubesat",
+   "name": "A2_torque",
+   "nominal_plant": {
+    "description": "6U CubeSat, four reaction wheels (pyramid), one thruster along body +z",
+    "mass_kg": 11.0,
+    "inertia_kg_m2": [
+     [
+      0.1192,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0917,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0458
+     ]
+    ],
+    "wheels": {
+     "beta_from_xy_deg": 35.2644,
+     "azimuth_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+     ],
+     "u_max_Nm": 0.004,
+     "h_max_Nms": 0.015,
+     "rotor_inertia_kg_m2": 2.39e-05
+    },
+    "thruster": {
+     "F_max_N": 0.1,
+     "axis_body": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "true_plant": {
+    "description": "6U CubeSat, four reaction wheels (pyramid), one thruster along body +z",
+    "mass_kg": 11.0,
+    "inertia_kg_m2": [
+     [
+      0.1192,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0917,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0458
+     ]
+    ],
+    "wheels": {
+     "beta_from_xy_deg": 35.2644,
+     "azimuth_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+     ],
+     "u_max_Nm": 0.004,
+     "h_max_Nms": 0.015,
+     "rotor_inertia_kg_m2": 2.39e-05
+    },
+    "thruster": {
+     "F_max_N": 0.1,
+     "axis_body": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "initial_state": {
+    "attitude_error": {
+     "axis": [
+      1.0,
+      1.0,
+      -1.0
+     ],
+     "angle_deg": 20.0
+    },
+    "rate_deg_s": [
+     0.2,
+     -0.15,
+     0.1
+    ],
+    "wheel_momentum_Nms": [
+     0.002,
+     -0.001,
+     0.0015,
+     -0.0005
+    ]
+   },
+   "reference": {
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "position_m": 1.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 600.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01
+     }
+    ],
+    "torque": [
+     {
+      "type": "constant",
+      "torque_Nm": 2e-05,
+      "axis": [
+       0.5773502691896258,
+       0.5773502691896258,
+       0.5773502691896258
+      ]
+     }
+    ]
+   },
+   "measurement": {
+    "type": "identity"
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1,
+    "attitude_tolerance_arcsec": 60.0,
+    "rate_tolerance_deg_s": 0.01,
+    "max_slew_rate_deg_s": 0.5,
+    "wheel_momentum_warning_frac": 0.8,
+    "bound_final_attitude_deg": 1.0
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": false,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ },
+ {
+  "id": "c0006",
+  "levels": {
+   "torque": 5e-05
+  },
+  "scenario": {
+   "model": "cubesat",
+   "name": "A2_torque",
+   "nominal_plant": {
+    "description": "6U CubeSat, four reaction wheels (pyramid), one thruster along body +z",
+    "mass_kg": 11.0,
+    "inertia_kg_m2": [
+     [
+      0.1192,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0917,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0458
+     ]
+    ],
+    "wheels": {
+     "beta_from_xy_deg": 35.2644,
+     "azimuth_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+     ],
+     "u_max_Nm": 0.004,
+     "h_max_Nms": 0.015,
+     "rotor_inertia_kg_m2": 2.39e-05
+    },
+    "thruster": {
+     "F_max_N": 0.1,
+     "axis_body": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "true_plant": {
+    "description": "6U CubeSat, four reaction wheels (pyramid), one thruster along body +z",
+    "mass_kg": 11.0,
+    "inertia_kg_m2": [
+     [
+      0.1192,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0917,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0458
+     ]
+    ],
+    "wheels": {
+     "beta_from_xy_deg": 35.2644,
+     "azimuth_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+     ],
+     "u_max_Nm": 0.004,
+     "h_max_Nms": 0.015,
+     "rotor_inertia_kg_m2": 2.39e-05
+    },
+    "thruster": {
+     "F_max_N": 0.1,
+     "axis_body": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "initial_state": {
+    "attitude_error": {
+     "axis": [
+      1.0,
+      1.0,
+      -1.0
+     ],
+     "angle_deg": 20.0
+    },
+    "rate_deg_s": [
+     0.2,
+     -0.15,
+     0.1
+    ],
+    "wheel_momentum_Nms": [
+     0.002,
+     -0.001,
+     0.0015,
+     -0.0005
+    ]
+   },
+   "reference": {
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "position_m": 1.0
+   },
+   "simulation": {
+    "dt_s": 0.05,
+    "duration_s": 600.0
+   },
+   "disturbance": {
+    "components": [
+     {
+      "type": "constant",
+      "force_N": -0.01
+     }
+    ],
+    "torque": [
+     {
+      "type": "constant",
+      "torque_Nm": 5e-05,
+      "axis": [
+       0.5773502691896258,
+       0.5773502691896258,
+       0.5773502691896258
+      ]
+     }
+    ]
+   },
+   "measurement": {
+    "type": "identity"
+   },
+   "seeds": {
+    "controller": 0,
+    "measurement": 1,
+    "disturbance": 2
+   },
+   "metrics": {
+    "position_tolerance_m": 0.02,
+    "velocity_tolerance_m_s": 0.002,
+    "settle_hold_s": 10.0,
+    "steady_window_s": 60.0,
+    "rise_low": 0.1,
+    "rise_high": 0.9,
+    "bound_error_m": 10.0,
+    "bound_final_error_m": 0.1,
+    "attitude_tolerance_arcsec": 60.0,
+    "rate_tolerance_deg_s": 0.01,
+    "max_slew_rate_deg_s": 0.5,
+    "wheel_momentum_warning_frac": 0.8,
+    "bound_final_attitude_deg": 1.0
+   }
+  },
+  "is_baseline": false,
+  "in_distribution": false,
+  "recorded_seeds": false,
+  "controller_assignments": []
+ }
+]

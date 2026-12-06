@@ -1,0 +1,2 @@
+{"time_utc": "2026-12-06T04:09:05+00:00", "event": "start", "name": "D_plant", "reduced": false, "conditions": 31, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 310}
+{"time_utc": "2026-12-06T04:09:07+00:00", "event": "end", "conditions": 31, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 310, "simulated_now": 0, "read_from_cache": 310, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 10, "wall_s": 1.53, "worker_s": 0.0}

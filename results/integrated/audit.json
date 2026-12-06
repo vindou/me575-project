@@ -1,0 +1,449 @@
+{
+ "designs": {
+  "nominal/pid": {
+   "sha256": "6c51deb05241adf9e3dc00c06fa3a4cc70284208ba6837977a24faffc6c39acd",
+   "report": "results/integrated/tuning/nominal/pid.json",
+   "matches_search_report": true
+  },
+  "nominal/lqr": {
+   "sha256": "510e7232fb329a562c64441d425ed149cec3e87c488f2d2441ff7b1c37cfbe95",
+   "report": "results/integrated/tuning/nominal/lqr.json",
+   "matches_search_report": true
+  },
+  "nominal/mpc": {
+   "sha256": "f2b4217b97c2489a2b119944fcd5cf27bc0b6ef0c9b2ef29ed78939ad56cede1",
+   "report": "results/integrated/tuning/nominal_r2/mpc.json",
+   "matches_search_report": true
+  },
+  "nominal/mppi": {
+   "sha256": "bafe2983622fd0f1d67c782297236d07d4445a11a9682e16b86219bc7fa6d3f7",
+   "report": "results/integrated/tuning/nominal_r2/mppi.json",
+   "matches_search_report": true
+  },
+  "ensemble/pid": {
+   "sha256": "53338b562e556b28d904b597f5a2f24e9eed8ea12ad0da42809620f031802d15",
+   "report": "results/integrated/tuning/ensemble/pid.json",
+   "matches_search_report": true
+  },
+  "ensemble/lqr": {
+   "sha256": "d349db1664e232d0274be845e56f09c1b00a8a15436a610ebce9b0581b81d9db",
+   "report": "results/integrated/tuning/ensemble/lqr.json",
+   "matches_search_report": true
+  },
+  "ensemble/mpc": {
+   "sha256": "693ccd6a5c6b599c2690c4f2f9dbbffed52d36bf4f954eafc07d4e9df3a4f369",
+   "report": "results/integrated/tuning/ensemble_r2/mpc.json",
+   "matches_search_report": true
+  },
+  "ensemble/mppi": {
+   "sha256": "4ef21f189c901d2adc020547e71501a076fa461eba0d02e3e19e01f360690c04",
+   "report": "results/integrated/tuning/ensemble_r2/mppi.json",
+   "matches_search_report": true
+  }
+ },
+ "datasets": [
+  {
+   "experiment": "A0_nominal_attitude",
+   "set": "phase3a",
+   "runs": 20,
+   "conditions": 2,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": 1.4301432180637346e-16,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 2,
+    "settled": 18,
+    "objectives_met": 0
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "A0_nominal_combined",
+   "set": "phase3a",
+   "runs": 20,
+   "conditions": 2,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": 1.2359243765756386e-16,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 2,
+    "settled": 15,
+    "objectives_met": 3
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "A0_nominal_off_axis",
+   "set": "phase3a",
+   "runs": 20,
+   "conditions": 2,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": 1.2902035605202644e-17,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 1,
+    "settled": 18,
+    "objectives_met": 0
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "A0_nominal_translation",
+   "set": "phase3a",
+   "runs": 20,
+   "conditions": 2,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": 1.2913453827135488e-20,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 4,
+    "settled": 14,
+    "objectives_met": 2
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "A1_force",
+   "set": "phase3a",
+   "runs": 80,
+   "conditions": 8,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": 1.3400423061159472e-16,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 12,
+    "bounded": 31,
+    "settled": 30,
+    "objectives_met": 7
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "A2_torque",
+   "set": "phase3a",
+   "runs": 70,
+   "conditions": 7,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": null,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 20,
+    "bounded": 21,
+    "settled": 17,
+    "objectives_met": 12
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "A3_force_torque",
+   "set": "phase3a",
+   "runs": 90,
+   "conditions": 9,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": null,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 12,
+    "bounded": 35,
+    "settled": 29,
+    "objectives_met": 14
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "A4_sinusoid_torque",
+   "set": "phase3a",
+   "runs": 50,
+   "conditions": 5,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": null,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 18,
+    "settled": 25,
+    "objectives_met": 7
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "D_plant",
+   "set": "phase3a",
+   "runs": 310,
+   "conditions": 31,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": null,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 10,
+    "bounded": 34,
+    "settled": 211,
+    "objectives_met": 55
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "F_long",
+   "set": "phase3a",
+   "runs": 24,
+   "conditions": 3,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": null,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 8,
+    "bounded": 3,
+    "settled": 9,
+    "objectives_met": 4
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "G_sensor_noise",
+   "set": "phase3b",
+   "runs": 690,
+   "conditions": 23,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": 3.934622207204432e-15,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 15,
+    "bounded": 177,
+    "settled": 390,
+    "objectives_met": 108
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "H_combined_noise",
+   "set": "phase3b",
+   "runs": 150,
+   "conditions": 5,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": 2.9933315213604267e-15,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 8,
+    "bounded": 54,
+    "settled": 68,
+    "objectives_met": 20
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "J_generalization",
+   "set": "phase3b",
+   "runs": 200,
+   "conditions": 20,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": 3.3692070877160646e-15,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 24,
+    "bounded": 7,
+    "settled": 143,
+    "objectives_met": 26
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "L2_regulation_test",
+   "set": "phase3b",
+   "runs": 32,
+   "conditions": 4,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": null,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 7,
+    "settled": 20,
+    "objectives_met": 5
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "L_test_ensemble",
+   "set": "phase3b",
+   "runs": 320,
+   "conditions": 32,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": null,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 139,
+    "settled": 149,
+    "objectives_met": 32
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "O_update_interval",
+   "set": "phase3c",
+   "runs": 96,
+   "conditions": 12,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": 9.80848350516185e-11,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 21,
+    "bounded": 20,
+    "settled": 34,
+    "objectives_met": 21
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "P_mpc_horizon",
+   "set": "phase3c",
+   "runs": 24,
+   "conditions": 12,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": 1.7463360539528134e-16,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 14,
+    "settled": 10,
+    "objectives_met": 0
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "Q_mpc_iterations",
+   "set": "phase3c",
+   "runs": 24,
+   "conditions": 12,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": 1.52935892093854e-16,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 7,
+    "bounded": 8,
+    "settled": 9,
+    "objectives_met": 0
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "R_mppi_samples",
+   "set": "phase3c",
+   "runs": 72,
+   "conditions": 12,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": 7.136603809643462e-17,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 13,
+    "settled": 59,
+    "objectives_met": 0
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "S_mppi_iterations",
+   "set": "phase3c",
+   "runs": 60,
+   "conditions": 10,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": 7.984771765638283e-17,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 30,
+    "settled": 30,
+    "objectives_met": 0
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  },
+  {
+   "experiment": "T_mppi_horizon",
+   "set": "phase3c",
+   "runs": 60,
+   "conditions": 10,
+   "failed": 0,
+   "non_finite": 0,
+   "limit_violations": 0,
+   "max_momentum_change_Nms": 5.721033962967324e-17,
+   "outcomes": {
+    "invalid": 0,
+    "unbounded": 12,
+    "bounded": 24,
+    "settled": 24,
+    "objectives_met": 0
+   },
+   "commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+   "problems": []
+  }
+ ],
+ "problems": [],
+ "ensembles_separate": true,
+ "total_runs": 2432,
+ "passed": true
+}

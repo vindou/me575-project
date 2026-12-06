@@ -1,0 +1,105 @@
+name: H_combined_noise
+description: All four sensors noisy together, as a multiple of the upper end of the
+  tuning ranges (20 arcsec, 0.002 deg/s, 5 mm, 0.5 mm/s).
+base: config/integrated/scenarios/nominal_combined.yaml
+overrides:
+  simulation.duration_s: 400.0
+  measurement:
+    type: sensors
+    position_std_m: 0.0
+    velocity_std_m_s: 0.0
+    attitude_std_arcsec: 0.0
+    rate_std_deg_s: 0.0
+controllers:
+- pid
+- lqr
+- mpc
+- mppi
+families:
+  nominal: config/integrated/control/nominal.yaml
+  ensemble: config/integrated/control/ensemble.yaml
+factors:
+  noise:
+    baseline: '0'
+    label: Noise level (multiple of tuning maximum)
+    levels:
+    - label: '0'
+      set:
+        measurement.attitude_std_arcsec: 0.0
+        measurement.rate_std_deg_s: 0.0
+        measurement.position_std_m: 0.0
+        measurement.velocity_std_m_s: 0.0
+    - label: '0.5'
+      set:
+        measurement.attitude_std_arcsec: 10.0
+        measurement.rate_std_deg_s: 0.001
+        measurement.position_std_m: 0.0025
+        measurement.velocity_std_m_s: 0.00025
+    - label: '1'
+      set:
+        measurement.attitude_std_arcsec: 20.0
+        measurement.rate_std_deg_s: 0.002
+        measurement.position_std_m: 0.005
+        measurement.velocity_std_m_s: 0.0005
+    - label: '2'
+      set:
+        measurement.attitude_std_arcsec: 40.0
+        measurement.rate_std_deg_s: 0.004
+        measurement.position_std_m: 0.01
+        measurement.velocity_std_m_s: 0.001
+    - label: '4'
+      set:
+        measurement.attitude_std_arcsec: 80.0
+        measurement.rate_std_deg_s: 0.008
+        measurement.position_std_m: 0.02
+        measurement.velocity_std_m_s: 0.002
+design:
+  type: sweep
+replications:
+  n: 3
+  seed: 32
+  vary_by_condition: false
+controller_seeds:
+  mppi:
+  - 0
+  - 1
+summary:
+  metrics:
+  - settling_time_s
+  - trans_settling_time_s
+  - att_settling_time_s
+  - overshoot_fraction
+  - ss_mean_error_m
+  - ss_rms_error_m
+  - ss_rms_velocity_m_s
+  - iae_m_s
+  - ss_rms_att_error_arcsec
+  - ss_rms_rate_deg_s
+  - att_iae_deg_s
+  - peak_rate_deg_s
+  - rate_limit_excess_deg_s
+  - final_lateral_speed_m_s
+  - final_lateral_m
+  - thrust_weighted_err_deg
+  - peak_wheel_momentum_frac
+  - final_wheel_momentum_frac
+  - time_wheel_at_limit_s
+  - wheel_torque_rms_Nm
+  - wheel_sat_fraction
+  - impulse_N_s
+  - control_variation_N
+  - peak_abs_error_m
+execution:
+  workers: 12
+  chunk: 1
+  trajectories:
+    keep: all
+    stride: 4
+    replicates: 1
+  batch:
+  - pid
+  - lqr
+output: results/integrated/phase3b/H_combined_noise
+reduced_run: false
+analysis: {}
+plots: []

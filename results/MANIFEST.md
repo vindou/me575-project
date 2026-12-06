@@ -46,5 +46,5 @@ the translation has to wait for, and is disturbed by, the attitude.
 | `results/integrated/phase3a/` | nominal cases, force, torque, plant variations, long duration |
 | `results/integrated/phase3b/` | sensor noise, generalization, held-out test ensembles |
 | `results/integrated/phase3c/` | timing benchmark, update interval, horizon, iterations, samples |
-| `results/integrated/report/` | tables, figures, `report.md` (catalog), `summary.json` |
+| `results/integrated/report/` | tables, figures, `report.md` (catalog), `pivots.md` (level-by-design tables), `summary.json` |
 | `results/integrated/audit.md` | bookkeeping audit of all integrated datasets |

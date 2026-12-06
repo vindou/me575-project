@@ -1,0 +1,2 @@
+{"time_utc": "2026-12-06T04:09:14+00:00", "event": "start", "name": "Q_mpc_iterations", "reduced": false, "conditions": 12, "duplicate_conditions_dropped": 0, "requests": 12, "runs": 24}
+{"time_utc": "2026-12-06T04:09:14+00:00", "event": "end", "conditions": 12, "duplicate_conditions_dropped": 0, "requests": 12, "runs": 24, "simulated_now": 0, "read_from_cache": 24, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 0.13, "worker_s": 0.0}

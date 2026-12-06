@@ -1,0 +1,2 @@
+{"time_utc": "2026-12-06T04:09:11+00:00", "event": "start", "name": "L_test_ensemble", "reduced": false, "conditions": 32, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 320}
+{"time_utc": "2026-12-06T04:09:13+00:00", "event": "end", "conditions": 32, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 320, "simulated_now": 0, "read_from_cache": 320, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 1.52, "worker_s": 0.0}

@@ -1,0 +1,2 @@
+{"time_utc": "2026-12-06T04:09:04+00:00", "event": "start", "name": "A2_torque", "reduced": false, "conditions": 7, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 70}
+{"time_utc": "2026-12-06T04:09:04+00:00", "event": "end", "conditions": 7, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 70, "simulated_now": 0, "read_from_cache": 70, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 70, "wall_s": 0.34, "worker_s": 0.0}

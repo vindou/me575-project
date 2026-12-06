@@ -1,0 +1,2 @@
+{"time_utc": "2026-12-06T04:09:09+00:00", "event": "start", "name": "H_combined_noise", "reduced": false, "conditions": 5, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 150}
+{"time_utc": "2026-12-06T04:09:10+00:00", "event": "end", "conditions": 5, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 150, "simulated_now": 0, "read_from_cache": 150, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 50, "wall_s": 0.37, "worker_s": 0.0}

@@ -1,0 +1,2 @@
+{"time_utc": "2026-12-06T04:09:03+00:00", "event": "start", "name": "A0_nominal_combined", "reduced": false, "conditions": 2, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 20}
+{"time_utc": "2026-12-06T04:09:03+00:00", "event": "end", "conditions": 2, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 20, "simulated_now": 0, "read_from_cache": 20, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 20, "wall_s": 0.1, "worker_s": 0.0}

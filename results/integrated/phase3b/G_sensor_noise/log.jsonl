@@ -1,0 +1,2 @@
+{"time_utc": "2026-12-06T04:09:07+00:00", "event": "start", "name": "G_sensor_noise", "reduced": false, "conditions": 23, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 690}
+{"time_utc": "2026-12-06T04:09:09+00:00", "event": "end", "conditions": 23, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 690, "simulated_now": 0, "read_from_cache": 690, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 1.65, "worker_s": 0.0}

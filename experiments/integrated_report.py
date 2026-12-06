@@ -502,6 +502,12 @@ def figure_computation(root, out, catalog, missing, summary):
             ax.axhline(10.0, **viz.REFERENCE)
             ax.set(xscale="log", yscale="log", xlabel=name.split()[1].capitalize() +
                    (" [s]" if "horizon" in name else ""), ylabel="SS position RMS [mm]")
+            ax.set_xticks(levels, [f"{v:g}" for v in levels])
+            ax.tick_params(axis="x", which="minor", bottom=False, labelbottom=False)
+            plain = FuncFormatter(lambda v, _: f"{v:g}")
+            ax.yaxis.set_major_formatter(plain)
+            ax.yaxis.set_minor_formatter(FuncFormatter(
+                lambda v, _: f"{v:g}" if f"{v:.0e}"[0] in "25" else ""))
             ax.set_title(f"{viz.STYLE[controller]['label']}: " + ", ".join(
                 f"{k:g}: {v:.2g} ms" for k, v in sorted(latency.items())[::2]), fontsize=5)
         design_legend(fig, ncol=6)

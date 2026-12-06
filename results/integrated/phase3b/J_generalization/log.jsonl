@@ -1,0 +1,2 @@
+{"time_utc": "2026-12-06T04:09:10+00:00", "event": "start", "name": "J_generalization", "reduced": false, "conditions": 20, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 200}
+{"time_utc": "2026-12-06T04:09:11+00:00", "event": "end", "conditions": 20, "duplicate_conditions_dropped": 0, "requests": 10, "runs": 200, "simulated_now": 0, "read_from_cache": 200, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 10, "wall_s": 0.99, "worker_s": 0.0}

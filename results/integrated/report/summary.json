@@ -1,0 +1,2385 @@
+{
+ "nominal": {
+  "combined": {
+   "pid/nominal/300": {
+    "outcome": "objectives_met",
+    "settling_time_s": 140.55,
+    "ss_rms_error_m": 2.5010578531091574,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 0.011660633441070531,
+    "peak_rate_deg_s": 0.447418018096504,
+    "final_lateral_speed_m_s": 0.1365354789633784,
+    "peak_wheel_momentum_frac": 0.16123193614153442,
+    "impulse_N_s": 3.000056363345088
+   },
+   "pid/ensemble/300": {
+    "outcome": "bounded",
+    "settling_time_s": NaN,
+    "ss_rms_error_m": 39.511233144142224,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 1.1457223498362673e-07,
+    "peak_rate_deg_s": 0.3463543306197888,
+    "final_lateral_speed_m_s": 0.5981038503104452,
+    "peak_wheel_momentum_frac": 0.1570611744040603,
+    "impulse_N_s": 3.0039646682997314
+   },
+   "lqr/nominal/300": {
+    "outcome": "settled",
+    "settling_time_s": 122.10000000000001,
+    "ss_rms_error_m": 14.404650138170961,
+    "overshoot_fraction": 0.7907071028376622,
+    "ss_rms_att_error_arcsec": 4.223936359908154e-18,
+    "peak_rate_deg_s": 0.42480245245146925,
+    "final_lateral_speed_m_s": 0.13478179159912307,
+    "peak_wheel_momentum_frac": 0.15924595500207592,
+    "impulse_N_s": 2.999978085199912
+   },
+   "lqr/ensemble/300": {
+    "outcome": "bounded",
+    "settling_time_s": NaN,
+    "ss_rms_error_m": 24.443965838276913,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 7.654875283714259e-65,
+    "peak_rate_deg_s": 0.49395429353420245,
+    "final_lateral_speed_m_s": 0.3443937321560119,
+    "peak_wheel_momentum_frac": 0.163706493577839,
+    "impulse_N_s": 3.00076163972112
+   },
+   "mpc/nominal/300": {
+    "outcome": "settled",
+    "settling_time_s": 173.0,
+    "ss_rms_error_m": 5.9879828944358255,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 19.701625736655973,
+    "peak_rate_deg_s": 0.5168746756807688,
+    "final_lateral_speed_m_s": 1.413742321680911,
+    "peak_wheel_momentum_frac": 0.16503581994259758,
+    "impulse_N_s": 3.00062618493868
+   },
+   "mpc/ensemble/300": {
+    "outcome": "settled",
+    "settling_time_s": 190.4,
+    "ss_rms_error_m": 11.752835691066698,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 8.48653910482935,
+    "peak_rate_deg_s": 0.5293679780928854,
+    "final_lateral_speed_m_s": 3.122442857119499,
+    "peak_wheel_momentum_frac": 0.1660426470085612,
+    "impulse_N_s": 3.001712450649236
+   },
+   "mppi/nominal/300": {
+    "outcome": "settled",
+    "settling_time_s": 178.97500000000002,
+    "ss_rms_error_m": 18.599712337554784,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 9.960735365173054,
+    "peak_rate_deg_s": 0.5091362747964872,
+    "final_lateral_speed_m_s": 5.705628031044514,
+    "peak_wheel_momentum_frac": 0.163234536542972,
+    "impulse_N_s": 3.00366271169397
+   },
+   "mppi/ensemble/300": {
+    "outcome": "settled",
+    "settling_time_s": 174.07500000000002,
+    "ss_rms_error_m": 14.876264214237072,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 8.427362812270244,
+    "peak_rate_deg_s": 0.504730439237324,
+    "final_lateral_speed_m_s": 6.2254646477692095,
+    "peak_wheel_momentum_frac": 0.1624614331578494,
+    "impulse_N_s": 3.003875977904908
+   },
+   "pid/nominal/600": {
+    "outcome": "objectives_met",
+    "settling_time_s": 140.55,
+    "ss_rms_error_m": 1.8251631500519654,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 1.7524574549661386e-09,
+    "peak_rate_deg_s": 0.447418018096504,
+    "final_lateral_speed_m_s": 0.1365355585317598,
+    "peak_wheel_momentum_frac": 0.16123193614153442,
+    "impulse_N_s": 6.00001616944946
+   },
+   "pid/ensemble/600": {
+    "outcome": "objectives_met",
+    "settling_time_s": 302.1,
+    "ss_rms_error_m": 3.58420520774303,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 3.698130387654652e-23,
+    "peak_rate_deg_s": 0.3463543306197888,
+    "final_lateral_speed_m_s": 0.5981038503104378,
+    "peak_wheel_momentum_frac": 0.1570611744040603,
+    "impulse_N_s": 6.0000706005072475
+   },
+   "lqr/nominal/600": {
+    "outcome": "settled",
+    "settling_time_s": 122.10000000000001,
+    "ss_rms_error_m": 14.68147395673306,
+    "overshoot_fraction": 0.7907071028376622,
+    "ss_rms_att_error_arcsec": 1.0058407342409728e-48,
+    "peak_rate_deg_s": 0.42480245245146925,
+    "final_lateral_speed_m_s": 0.13478179159912307,
+    "peak_wheel_momentum_frac": 0.15924595500207592,
+    "impulse_N_s": 6.000010481381917
+   },
+   "lqr/ensemble/600": {
+    "outcome": "settled",
+    "settling_time_s": 313.15000000000003,
+    "ss_rms_error_m": 18.12309352655079,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 0.0,
+    "peak_rate_deg_s": 0.49395429353420245,
+    "final_lateral_speed_m_s": 0.3443937321560119,
+    "peak_wheel_momentum_frac": 0.163706493577839,
+    "impulse_N_s": 6.000029509957031
+   },
+   "mpc/nominal/600": {
+    "outcome": "settled",
+    "settling_time_s": 173.0,
+    "ss_rms_error_m": 5.979243921942281,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 19.246743974013537,
+    "peak_rate_deg_s": 0.5168746756807688,
+    "final_lateral_speed_m_s": 1.3879308988807912,
+    "peak_wheel_momentum_frac": 0.16503581994259758,
+    "impulse_N_s": 6.000472140909534
+   },
+   "mpc/ensemble/600": {
+    "outcome": "settled",
+    "settling_time_s": 190.4,
+    "ss_rms_error_m": 11.223864722760943,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 8.25205965228514,
+    "peak_rate_deg_s": 0.5293679780928854,
+    "final_lateral_speed_m_s": 3.1116175756465756,
+    "peak_wheel_momentum_frac": 0.1660426470085612,
+    "impulse_N_s": 6.001669617435359
+   },
+   "mppi/nominal/600": {
+    "outcome": "settled",
+    "settling_time_s": 178.97500000000002,
+    "ss_rms_error_m": 18.404001079970513,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 10.786995357826157,
+    "peak_rate_deg_s": 0.5091362747964872,
+    "final_lateral_speed_m_s": 5.693880662187283,
+    "peak_wheel_momentum_frac": 0.163234536542972,
+    "impulse_N_s": 6.00265936449671
+   },
+   "mppi/ensemble/600": {
+    "outcome": "settled",
+    "settling_time_s": 174.07500000000002,
+    "ss_rms_error_m": 14.874846823840219,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 8.270220985927452,
+    "peak_rate_deg_s": 0.504730439237324,
+    "final_lateral_speed_m_s": 6.216568176489147,
+    "peak_wheel_momentum_frac": 0.1624614331578494,
+    "impulse_N_s": 6.00311963129906
+   }
+  },
+  "attitude": {
+   "pid/nominal/300": {
+    "outcome": "settled",
+    "settling_time_s": 191.05,
+    "ss_rms_error_m": 8.829691714846877,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 0.011660633441070531,
+    "peak_rate_deg_s": 0.447418018096504,
+    "final_lateral_speed_m_s": 0.08291462184831636,
+    "peak_wheel_momentum_frac": 0.16123193614153442,
+    "impulse_N_s": 3.0001808191669235
+   },
+   "pid/ensemble/300": {
+    "outcome": "bounded",
+    "settling_time_s": NaN,
+    "ss_rms_error_m": 30.23698230557314,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 1.1457223498362673e-07,
+    "peak_rate_deg_s": 0.3463543306197888,
+    "final_lateral_speed_m_s": 0.620311076061552,
+    "peak_wheel_momentum_frac": 0.1570611744040603,
+    "impulse_N_s": 3.0022935769079666
+   },
+   "lqr/nominal/300": {
+    "outcome": "settled",
+    "settling_time_s": 224.9,
+    "ss_rms_error_m": 16.198568866579365,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 4.223936359908154e-18,
+    "peak_rate_deg_s": 0.42480245245146925,
+    "final_lateral_speed_m_s": 0.16882095478332956,
+    "peak_wheel_momentum_frac": 0.15924595500207592,
+    "impulse_N_s": 3.0001850817293505
+   },
+   "lqr/ensemble/300": {
+    "outcome": "settled",
+    "settling_time_s": 277.15000000000003,
+    "ss_rms_error_m": 20.624432346037143,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 7.654875283714259e-65,
+    "peak_rate_deg_s": 0.49395429353420245,
+    "final_lateral_speed_m_s": 0.346101802900869,
+    "peak_wheel_momentum_frac": 0.163706493577839,
+    "impulse_N_s": 3.0003227944883744
+   },
+   "mpc/nominal/300": {
+    "outcome": "settled",
+    "settling_time_s": 163.0,
+    "ss_rms_error_m": 10.190001189694108,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 13.76529166239065,
+    "peak_rate_deg_s": 0.5135540551559242,
+    "final_lateral_speed_m_s": 0.9191092494571133,
+    "peak_wheel_momentum_frac": 0.16590673466766212,
+    "impulse_N_s": 2.9997834142686455
+   },
+   "mpc/ensemble/300": {
+    "outcome": "settled",
+    "settling_time_s": 170.15,
+    "ss_rms_error_m": 12.41817902525275,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 6.333738583117973,
+    "peak_rate_deg_s": 0.5290245741805378,
+    "final_lateral_speed_m_s": 1.8430171699441922,
+    "peak_wheel_momentum_frac": 0.16604969289230714,
+    "impulse_N_s": 3.0006566347971173
+   },
+   "mppi/nominal/300": {
+    "outcome": "bounded",
+    "settling_time_s": 286.65000000000003,
+    "ss_rms_error_m": 19.67352876722545,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 7.217492794156313,
+    "peak_rate_deg_s": 0.5091902753536777,
+    "final_lateral_speed_m_s": 3.711288005017602,
+    "peak_wheel_momentum_frac": 0.16321069464238552,
+    "impulse_N_s": 3.0017427321053303
+   },
+   "mppi/ensemble/300": {
+    "outcome": "settled",
+    "settling_time_s": 169.8,
+    "ss_rms_error_m": 15.684109777335738,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 6.653585609364139,
+    "peak_rate_deg_s": 0.5046670961436482,
+    "final_lateral_speed_m_s": 4.3414382388412385,
+    "peak_wheel_momentum_frac": 0.16246060721771138,
+    "impulse_N_s": 3.002006053723942
+   },
+   "pid/nominal/600": {
+    "outcome": "settled",
+    "settling_time_s": 191.05,
+    "ss_rms_error_m": 6.483123570977135,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 1.7524574549661386e-09,
+    "peak_rate_deg_s": 0.447418018096504,
+    "final_lateral_speed_m_s": 0.08291469953467,
+    "peak_wheel_momentum_frac": 0.16123193614153442,
+    "impulse_N_s": 6.000044114150587
+   },
+   "pid/ensemble/600": {
+    "outcome": "settled",
+    "settling_time_s": 299.0,
+    "ss_rms_error_m": 9.720697414653864,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 3.698130387654652e-23,
+    "peak_rate_deg_s": 0.3463543306197888,
+    "final_lateral_speed_m_s": 0.6203110760615445,
+    "peak_wheel_momentum_frac": 0.1570611744040603,
+    "impulse_N_s": 6.000077295130108
+   },
+   "lqr/nominal/600": {
+    "outcome": "settled",
+    "settling_time_s": 224.9,
+    "ss_rms_error_m": 14.681624481539313,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 1.0058407342409728e-48,
+    "peak_rate_deg_s": 0.42480245245146925,
+    "final_lateral_speed_m_s": 0.16882095478332956,
+    "peak_wheel_momentum_frac": 0.15924595500207592,
+    "impulse_N_s": 6.00001027632083
+   },
+   "lqr/ensemble/600": {
+    "outcome": "settled",
+    "settling_time_s": 277.15000000000003,
+    "ss_rms_error_m": 18.121271850243247,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 0.0,
+    "peak_rate_deg_s": 0.49395429353420245,
+    "final_lateral_speed_m_s": 0.346101802900869,
+    "peak_wheel_momentum_frac": 0.163706493577839,
+    "impulse_N_s": 6.0000292918761815
+   },
+   "mpc/nominal/600": {
+    "outcome": "settled",
+    "settling_time_s": 163.0,
+    "ss_rms_error_m": 10.152250859515147,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 13.334964258283252,
+    "peak_rate_deg_s": 0.5135540551559242,
+    "final_lateral_speed_m_s": 0.9013291282818922,
+    "peak_wheel_momentum_frac": 0.16590673466766212,
+    "impulse_N_s": 6.000243147876478
+   },
+   "mpc/ensemble/600": {
+    "outcome": "settled",
+    "settling_time_s": 170.15,
+    "ss_rms_error_m": 12.111982628008322,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 6.387920751740607,
+    "peak_rate_deg_s": 0.5290245741805378,
+    "final_lateral_speed_m_s": 1.8345811425353902,
+    "peak_wheel_momentum_frac": 0.16604969289230714,
+    "impulse_N_s": 6.000606826429408
+   },
+   "mppi/nominal/600": {
+    "outcome": "settled",
+    "settling_time_s": 467.05,
+    "ss_rms_error_m": 19.53040270620523,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 7.788411433892197,
+    "peak_rate_deg_s": 0.5091902753536777,
+    "final_lateral_speed_m_s": 3.7038380685981815,
+    "peak_wheel_momentum_frac": 0.16321069464238552,
+    "impulse_N_s": 6.000998002782737
+   },
+   "mppi/ensemble/600": {
+    "outcome": "settled",
+    "settling_time_s": 169.8,
+    "ss_rms_error_m": 15.685131360294227,
+    "overshoot_fraction": NaN,
+    "ss_rms_att_error_arcsec": 6.421479657818354,
+    "peak_rate_deg_s": 0.5046670961436482,
+    "final_lateral_speed_m_s": 4.335299746405456,
+    "peak_wheel_momentum_frac": 0.16246060721771138,
+    "impulse_N_s": 6.001450449421613
+   }
+  },
+  "translation": {
+   "pid/nominal/300": {
+    "outcome": "objectives_met",
+    "settling_time_s": 141.3,
+    "ss_rms_error_m": 8.062268764521729,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 0.0,
+    "peak_rate_deg_s": 0.0,
+    "final_lateral_speed_m_s": 0.0,
+    "peak_wheel_momentum_frac": 0.0,
+    "impulse_N_s": 3.000073836721425
+   },
+   "pid/ensemble/300": {
+    "outcome": "settled",
+    "settling_time_s": 238.4,
+    "ss_rms_error_m": 16.812984815115644,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 0.0,
+    "peak_rate_deg_s": 0.0,
+    "final_lateral_speed_m_s": 0.0,
+    "peak_wheel_momentum_frac": 0.0,
+    "impulse_N_s": 3.000473169089796
+   },
+   "lqr/nominal/300": {
+    "outcome": "settled",
+    "settling_time_s": 168.95000000000002,
+    "ss_rms_error_m": 14.942689665437024,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 0.0,
+    "peak_rate_deg_s": 0.0,
+    "final_lateral_speed_m_s": 0.0,
+    "peak_wheel_momentum_frac": 0.0,
+    "impulse_N_s": 3.000030411472201
+   },
+   "lqr/ensemble/300": {
+    "outcome": "settled",
+    "settling_time_s": 248.0,
+    "ss_rms_error_m": 19.309280700880038,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 0.0,
+    "peak_rate_deg_s": 0.0,
+    "final_lateral_speed_m_s": 0.0,
+    "peak_wheel_momentum_frac": 0.0,
+    "impulse_N_s": 3.000140203122639
+   },
+   "mpc/nominal/300": {
+    "outcome": "settled",
+    "settling_time_s": 122.0,
+    "ss_rms_error_m": 11.922459870118018,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 0.0,
+    "peak_rate_deg_s": 0.0,
+    "final_lateral_speed_m_s": 0.0,
+    "peak_wheel_momentum_frac": 0.0,
+    "impulse_N_s": 3.0000032672921213
+   },
+   "mpc/ensemble/300": {
+    "outcome": "settled",
+    "settling_time_s": 140.6,
+    "ss_rms_error_m": 12.997817477163231,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 0.0,
+    "peak_rate_deg_s": 0.0,
+    "final_lateral_speed_m_s": 0.0,
+    "peak_wheel_momentum_frac": 0.0,
+    "impulse_N_s": 3.00000961775598
+   },
+   "mppi/nominal/300": {
+    "outcome": "bounded",
+    "settling_time_s": NaN,
+    "ss_rms_error_m": 20.487958478879193,
+    "overshoot_fraction": 119.55947640395402,
+    "ss_rms_att_error_arcsec": 4.711696286222645,
+    "peak_rate_deg_s": 0.0010030798287799202,
+    "final_lateral_speed_m_s": 0.001705164774697343,
+    "peak_wheel_momentum_frac": 7.357914995098993e-05,
+    "impulse_N_s": 2.999955610825301
+   },
+   "mppi/ensemble/300": {
+    "outcome": "settled",
+    "settling_time_s": 134.55,
+    "ss_rms_error_m": 16.54553176812539,
+    "overshoot_fraction": 124.18193548555993,
+    "ss_rms_att_error_arcsec": 4.072444407733948,
+    "peak_rate_deg_s": 0.0007368585207538614,
+    "final_lateral_speed_m_s": 0.0020347996487005762,
+    "peak_wheel_momentum_frac": 5.221338433063941e-05,
+    "impulse_N_s": 2.9999277030906475
+   },
+   "pid/nominal/600": {
+    "outcome": "objectives_met",
+    "settling_time_s": 141.3,
+    "ss_rms_error_m": 6.6087441322764136,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 0.0,
+    "peak_rate_deg_s": 0.0,
+    "final_lateral_speed_m_s": 0.0,
+    "peak_wheel_momentum_frac": 0.0,
+    "impulse_N_s": 6.000040705628836
+   },
+   "pid/ensemble/600": {
+    "outcome": "settled",
+    "settling_time_s": 238.4,
+    "ss_rms_error_m": 12.261765284959068,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 0.0,
+    "peak_rate_deg_s": 0.0,
+    "final_lateral_speed_m_s": 0.0,
+    "peak_wheel_momentum_frac": 0.0,
+    "impulse_N_s": 6.000021067059236
+   },
+   "lqr/nominal/600": {
+    "outcome": "settled",
+    "settling_time_s": 168.95000000000002,
+    "ss_rms_error_m": 14.681519582409345,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 0.0,
+    "peak_rate_deg_s": 0.0,
+    "final_lateral_speed_m_s": 0.0,
+    "peak_wheel_momentum_frac": 0.0,
+    "impulse_N_s": 6.000000002578355
+   },
+   "lqr/ensemble/600": {
+    "outcome": "settled",
+    "settling_time_s": 248.0,
+    "ss_rms_error_m": 18.120634898756457,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 0.0,
+    "peak_rate_deg_s": 0.0,
+    "final_lateral_speed_m_s": 0.0,
+    "peak_wheel_momentum_frac": 0.0,
+    "impulse_N_s": 6.000000069004482
+   },
+   "mpc/nominal/600": {
+    "outcome": "settled",
+    "settling_time_s": 122.0,
+    "ss_rms_error_m": 11.891814586754053,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 0.0,
+    "peak_rate_deg_s": 0.0,
+    "final_lateral_speed_m_s": 0.0,
+    "peak_wheel_momentum_frac": 0.0,
+    "impulse_N_s": 6.000000000025776
+   },
+   "mpc/ensemble/600": {
+    "outcome": "settled",
+    "settling_time_s": 140.6,
+    "ss_rms_error_m": 12.91192664323263,
+    "overshoot_fraction": 0.0,
+    "ss_rms_att_error_arcsec": 0.0,
+    "peak_rate_deg_s": 0.0,
+    "final_lateral_speed_m_s": 0.0,
+    "peak_wheel_momentum_frac": 0.0,
+    "impulse_N_s": 6.000000000226148
+   },
+   "mppi/nominal/600": {
+    "outcome": "bounded",
+    "settling_time_s": NaN,
+    "ss_rms_error_m": 20.448174473535644,
+    "overshoot_fraction": 119.55947640395402,
+    "ss_rms_att_error_arcsec": 3.6323238696470987,
+    "peak_rate_deg_s": 0.0010030798287799202,
+    "final_lateral_speed_m_s": 0.00356288257639771,
+    "peak_wheel_momentum_frac": 7.357914995098993e-05,
+    "impulse_N_s": 5.999697233119363
+   },
+   "mppi/ensemble/600": {
+    "outcome": "settled",
+    "settling_time_s": 134.55,
+    "ss_rms_error_m": 16.542236317174265,
+    "overshoot_fraction": 124.18193548555993,
+    "ss_rms_att_error_arcsec": 3.42610730563022,
+    "peak_rate_deg_s": 0.0007368585207538614,
+    "final_lateral_speed_m_s": 0.0033859154147888103,
+    "peak_wheel_momentum_frac": 5.221338433063941e-05,
+    "impulse_N_s": 5.999832008517295
+   }
+  },
+  "off_axis": {
+   "pid/nominal/600": {
+    "outcome": "bounded",
+    "settling_time_s": NaN,
+    "ss_rms_error_m": 16.76601699200117,
+    "overshoot_fraction": 748.7996753682344,
+    "ss_rms_att_error_arcsec": 2.6459186972531382e-08,
+    "peak_rate_deg_s": 0.4510163693191348,
+    "final_lateral_speed_m_s": 0.3235740782309631,
+    "peak_wheel_momentum_frac": 0.03388759018260725,
+    "impulse_N_s": 5.998730848885031
+   },
+   "pid/ensemble/600": {
+    "outcome": "unbounded",
+    "settling_time_s": NaN,
+    "ss_rms_error_m": 114.8307037739569,
+    "overshoot_fraction": 593.6614533040058,
+    "ss_rms_att_error_arcsec": 1.3401049421057304e-10,
+    "peak_rate_deg_s": 0.34744185200291544,
+    "final_lateral_speed_m_s": 0.2506443027591403,
+    "peak_wheel_momentum_frac": 0.026105409678888285,
+    "impulse_N_s": 5.986267164724833
+   },
+   "lqr/nominal/600": {
+    "outcome": "settled",
+    "settling_time_s": 556.5500000000001,
+    "ss_rms_error_m": 18.04086541540181,
+    "overshoot_fraction": 825.4591562458206,
+    "ss_rms_att_error_arcsec": 5.829386702047846e-10,
+    "peak_rate_deg_s": 0.45304584453463453,
+    "final_lateral_speed_m_s": 0.07933560686565423,
+    "peak_wheel_momentum_frac": 0.0340400769415519,
+    "impulse_N_s": 5.996946218726534
+   },
+   "lqr/ensemble/600": {
+    "outcome": "settled",
+    "settling_time_s": 406.25,
+    "ss_rms_error_m": 17.46650118554664,
+    "overshoot_fraction": 199.0753259638419,
+    "ss_rms_att_error_arcsec": 6.477096335608721e-11,
+    "peak_rate_deg_s": 0.5266067191897521,
+    "final_lateral_speed_m_s": 0.24734576768570693,
+    "peak_wheel_momentum_frac": 0.039567150776034045,
+    "impulse_N_s": 5.99994286973946
+   },
+   "mpc/nominal/600": {
+    "outcome": "settled",
+    "settling_time_s": 434.35,
+    "ss_rms_error_m": 12.746510667448872,
+    "overshoot_fraction": 730.7963218763658,
+    "ss_rms_att_error_arcsec": 6.4102108180643995,
+    "peak_rate_deg_s": 0.5303891486383933,
+    "final_lateral_speed_m_s": 0.39821270029807515,
+    "peak_wheel_momentum_frac": 0.03969957143847942,
+    "impulse_N_s": 6.00103588224461
+   },
+   "mpc/ensemble/600": {
+    "outcome": "settled",
+    "settling_time_s": 429.0,
+    "ss_rms_error_m": 9.791656933563887,
+    "overshoot_fraction": 445.9017945976446,
+    "ss_rms_att_error_arcsec": 10.794246965729165,
+    "peak_rate_deg_s": 0.5682105911657103,
+    "final_lateral_speed_m_s": 4.082641215392177,
+    "peak_wheel_momentum_frac": 0.04271143514467965,
+    "impulse_N_s": 6.004598563534839
+   },
+   "mppi/nominal/600": {
+    "outcome": "settled",
+    "settling_time_s": 468.0,
+    "ss_rms_error_m": 9.684846595407148,
+    "overshoot_fraction": 355.74475223580976,
+    "ss_rms_att_error_arcsec": 23.122576868149302,
+    "peak_rate_deg_s": 0.5282063763686109,
+    "final_lateral_speed_m_s": 13.285351419073164,
+    "peak_wheel_momentum_frac": 0.03963986852846357,
+    "impulse_N_s": 6.010361451558728
+   },
+   "mppi/ensemble/600": {
+    "outcome": "settled",
+    "settling_time_s": 565.05,
+    "ss_rms_error_m": 23.343136348311212,
+    "overshoot_fraction": 316.631389645835,
+    "ss_rms_att_error_arcsec": 63.49047149179226,
+    "peak_rate_deg_s": 0.5129828143873307,
+    "final_lateral_speed_m_s": 13.923929884736474,
+    "peak_wheel_momentum_frac": 0.038557403587799605,
+    "impulse_N_s": 6.0077895896708515
+   },
+   "pid/nominal/1200": {
+    "outcome": "settled",
+    "settling_time_s": 1157.65,
+    "ss_rms_error_m": 19.861584797719942,
+    "overshoot_fraction": 748.7996753682344,
+    "ss_rms_att_error_arcsec": 1.2548865444806573e-10,
+    "peak_rate_deg_s": 0.4510163693191348,
+    "final_lateral_speed_m_s": 0.323574078231107,
+    "peak_wheel_momentum_frac": 0.03388759018260725,
+    "impulse_N_s": 12.000129476147753
+   },
+   "pid/ensemble/1200": {
+    "outcome": "settled",
+    "settling_time_s": 628.6,
+    "ss_rms_error_m": 12.268820977884646,
+    "overshoot_fraction": 593.6614533040058,
+    "ss_rms_att_error_arcsec": 1.0418853324637236e-10,
+    "peak_rate_deg_s": 0.34744185200291544,
+    "final_lateral_speed_m_s": 0.2506443027591121,
+    "peak_wheel_momentum_frac": 0.026105409678888285,
+    "impulse_N_s": 12.000064091934977
+   },
+   "lqr/nominal/1200": {
+    "outcome": "settled",
+    "settling_time_s": 556.5500000000001,
+    "ss_rms_error_m": 14.681497302657782,
+    "overshoot_fraction": 825.4591562458206,
+    "ss_rms_att_error_arcsec": 5.829386702047846e-10,
+    "peak_rate_deg_s": 0.45304584453463453,
+    "final_lateral_speed_m_s": 0.0793356068640603,
+    "peak_wheel_momentum_frac": 0.0340400769415519,
+    "impulse_N_s": 12.000011133334233
+   },
+   "lqr/ensemble/1200": {
+    "outcome": "settled",
+    "settling_time_s": 406.25,
+    "ss_rms_error_m": 18.120052755461643,
+    "overshoot_fraction": 199.0753259638419,
+    "ss_rms_att_error_arcsec": 6.477096335608721e-11,
+    "peak_rate_deg_s": 0.5266067191897521,
+    "final_lateral_speed_m_s": 0.24734576768556019,
+    "peak_wheel_momentum_frac": 0.039567150776034045,
+    "impulse_N_s": 12.00002063242708
+   },
+   "mpc/nominal/1200": {
+    "outcome": "settled",
+    "settling_time_s": 434.35,
+    "ss_rms_error_m": 12.888150598441078,
+    "overshoot_fraction": 730.7963218763658,
+    "ss_rms_att_error_arcsec": 6.128909395654389,
+    "peak_rate_deg_s": 0.5303891486383933,
+    "final_lateral_speed_m_s": 0.3816641601693311,
+    "peak_wheel_momentum_frac": 0.03969957143847942,
+    "impulse_N_s": 12.000706252305442
+   },
+   "mpc/ensemble/1200": {
+    "outcome": "settled",
+    "settling_time_s": 429.0,
+    "ss_rms_error_m": 10.032262672323537,
+    "overshoot_fraction": 445.9017945976446,
+    "ss_rms_att_error_arcsec": 10.711075866228716,
+    "peak_rate_deg_s": 0.5682105911657103,
+    "final_lateral_speed_m_s": 4.054208973967888,
+    "peak_wheel_momentum_frac": 0.04271143514467965,
+    "impulse_N_s": 12.004477614815402
+   },
+   "mppi/nominal/1200": {
+    "outcome": "settled",
+    "settling_time_s": 468.0,
+    "ss_rms_error_m": 10.569388870139628,
+    "overshoot_fraction": 355.74475223580976,
+    "ss_rms_att_error_arcsec": 23.276757426534797,
+    "peak_rate_deg_s": 0.5282063763686109,
+    "final_lateral_speed_m_s": 13.225635076943025,
+    "peak_wheel_momentum_frac": 0.03963986852846357,
+    "impulse_N_s": 12.010965246525071
+   },
+   "mppi/ensemble/1200": {
+    "outcome": "settled",
+    "settling_time_s": 565.05,
+    "ss_rms_error_m": 9.103084243884915,
+    "overshoot_fraction": 316.631389645835,
+    "ss_rms_att_error_arcsec": 17.311113406016812,
+    "peak_rate_deg_s": 0.5129828143873307,
+    "final_lateral_speed_m_s": 13.880459070809557,
+    "peak_wheel_momentum_frac": 0.038557403587799605,
+    "impulse_N_s": 12.011790888585022
+   }
+  }
+ },
+ "outcomes": {
+  "A0_nominal_attitude": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 1,
+    "settled": 1,
+    "objectives_met": 0
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 1,
+    "settled": 3,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 4,
+    "objectives_met": 0
+   }
+  },
+  "A0_nominal_combined": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 0,
+    "objectives_met": 2
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 1,
+    "settled": 0,
+    "objectives_met": 1
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 1,
+    "settled": 1,
+    "objectives_met": 0
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 4,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 4,
+    "objectives_met": 0
+   }
+  },
+  "A0_nominal_off_axis": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 1,
+    "settled": 1,
+    "objectives_met": 0
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 0,
+    "settled": 1,
+    "objectives_met": 0
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 4,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 4,
+    "objectives_met": 0
+   }
+  },
+  "A0_nominal_translation": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 0,
+    "objectives_met": 2
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 4,
+    "settled": 0,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 4,
+    "objectives_met": 0
+   }
+  },
+  "A1_force": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 2,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 4
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 2,
+    "settled": 3,
+    "objectives_met": 2
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 2,
+    "bounded": 4,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 4,
+    "settled": 2,
+    "objectives_met": 1
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 2,
+    "settled": 5,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 3,
+    "settled": 4,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 2,
+    "bounded": 8,
+    "settled": 6,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 2,
+    "bounded": 8,
+    "settled": 6,
+    "objectives_met": 0
+   }
+  },
+  "A2_torque": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 0,
+    "settled": 0,
+    "objectives_met": 6
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 0,
+    "settled": 0,
+    "objectives_met": 6
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 4,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 1,
+    "settled": 5,
+    "objectives_met": 0
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 3,
+    "settled": 3,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 3,
+    "settled": 3,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 6,
+    "bounded": 6,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 8,
+    "bounded": 4,
+    "settled": 2,
+    "objectives_met": 0
+   }
+  },
+  "A3_force_torque": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 3,
+    "objectives_met": 6
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 3,
+    "objectives_met": 6
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 7,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 3,
+    "settled": 4,
+    "objectives_met": 2
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 4,
+    "settled": 5,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 5,
+    "settled": 4,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 6,
+    "bounded": 8,
+    "settled": 4,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 6,
+    "bounded": 8,
+    "settled": 4,
+    "objectives_met": 0
+   }
+  },
+  "A4_sinusoid_torque": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 1,
+    "settled": 2,
+    "objectives_met": 2
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 0,
+    "objectives_met": 5
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 3,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 5,
+    "objectives_met": 0
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 1,
+    "settled": 4,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 1,
+    "settled": 4,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 6,
+    "settled": 4,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 6,
+    "settled": 4,
+    "objectives_met": 0
+   }
+  },
+  "D_plant": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 1,
+    "settled": 4,
+    "objectives_met": 26
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 1,
+    "settled": 2,
+    "objectives_met": 28
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 5,
+    "settled": 25,
+    "objectives_met": 1
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 4,
+    "settled": 27,
+    "objectives_met": 0
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 4,
+    "settled": 27,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 5,
+    "settled": 26,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 4,
+    "bounded": 8,
+    "settled": 50,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 6,
+    "bounded": 6,
+    "settled": 50,
+    "objectives_met": 0
+   }
+  },
+  "F_long": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 0,
+    "settled": 0,
+    "objectives_met": 2
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 0,
+    "settled": 0,
+    "objectives_met": 2
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 1,
+    "settled": 1,
+    "objectives_met": 0
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 1,
+    "settled": 1,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 1,
+    "settled": 1,
+    "objectives_met": 0
+   }
+  },
+  "G_sensor_noise": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 14,
+    "settled": 3,
+    "objectives_met": 52
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 21,
+    "settled": 0,
+    "objectives_met": 48
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 12,
+    "settled": 52,
+    "objectives_met": 5
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 20,
+    "settled": 46,
+    "objectives_met": 3
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 9,
+    "bounded": 21,
+    "settled": 39,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 16,
+    "settled": 53,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 2,
+    "bounded": 48,
+    "settled": 88,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 4,
+    "bounded": 25,
+    "settled": 109,
+    "objectives_met": 0
+   }
+  },
+  "H_combined_noise": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 3,
+    "settled": 3,
+    "objectives_met": 9
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 6,
+    "settled": 0,
+    "objectives_met": 9
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 3,
+    "settled": 10,
+    "objectives_met": 2
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 6,
+    "settled": 9,
+    "objectives_met": 0
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 6,
+    "bounded": 1,
+    "settled": 8,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 2,
+    "bounded": 4,
+    "settled": 9,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 18,
+    "settled": 12,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 13,
+    "settled": 17,
+    "objectives_met": 0
+   }
+  },
+  "J_generalization": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 2,
+    "bounded": 2,
+    "settled": 3,
+    "objectives_met": 13
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 3,
+    "bounded": 0,
+    "settled": 6,
+    "objectives_met": 11
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 2,
+    "bounded": 0,
+    "settled": 18,
+    "objectives_met": 0
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 2,
+    "bounded": 0,
+    "settled": 18,
+    "objectives_met": 0
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 2,
+    "bounded": 0,
+    "settled": 16,
+    "objectives_met": 2
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 2,
+    "bounded": 0,
+    "settled": 18,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 5,
+    "bounded": 5,
+    "settled": 30,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 6,
+    "bounded": 0,
+    "settled": 34,
+    "objectives_met": 0
+   }
+  },
+  "L2_regulation_test": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 2
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 1,
+    "objectives_met": 3
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 1,
+    "settled": 3,
+    "objectives_met": 0
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 1,
+    "settled": 3,
+    "objectives_met": 0
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 4,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 4,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 3,
+    "settled": 1,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 2,
+    "settled": 2,
+    "objectives_met": 0
+   }
+  },
+  "L_test_ensemble": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 20,
+    "objectives_met": 12
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 15,
+    "objectives_met": 17
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 10,
+    "settled": 22,
+    "objectives_met": 0
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 11,
+    "settled": 18,
+    "objectives_met": 3
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 5,
+    "settled": 27,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 0,
+    "settled": 32,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 57,
+    "settled": 7,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 56,
+    "settled": 8,
+    "objectives_met": 0
+   }
+  },
+  "O_update_interval": {
+   "pid/nominal": {
+    "invalid": 0,
+    "unbounded": 2,
+    "bounded": 0,
+    "settled": 2,
+    "objectives_met": 8
+   },
+   "pid/ensemble": {
+    "invalid": 0,
+    "unbounded": 4,
+    "bounded": 1,
+    "settled": 0,
+    "objectives_met": 7
+   },
+   "lqr/nominal": {
+    "invalid": 0,
+    "unbounded": 2,
+    "bounded": 4,
+    "settled": 3,
+    "objectives_met": 3
+   },
+   "lqr/ensemble": {
+    "invalid": 0,
+    "unbounded": 4,
+    "bounded": 3,
+    "settled": 2,
+    "objectives_met": 3
+   },
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 1,
+    "bounded": 5,
+    "settled": 6,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 2,
+    "bounded": 4,
+    "settled": 6,
+    "objectives_met": 0
+   },
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 2,
+    "bounded": 3,
+    "settled": 7,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 4,
+    "bounded": 0,
+    "settled": 8,
+    "objectives_met": 0
+   }
+  },
+  "P_mpc_horizon": {
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 8,
+    "settled": 4,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 6,
+    "settled": 6,
+    "objectives_met": 0
+   }
+  },
+  "Q_mpc_iterations": {
+   "mpc/nominal": {
+    "invalid": 0,
+    "unbounded": 4,
+    "bounded": 5,
+    "settled": 3,
+    "objectives_met": 0
+   },
+   "mpc/ensemble": {
+    "invalid": 0,
+    "unbounded": 3,
+    "bounded": 3,
+    "settled": 6,
+    "objectives_met": 0
+   }
+  },
+  "R_mppi_samples": {
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 9,
+    "settled": 27,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 4,
+    "settled": 32,
+    "objectives_met": 0
+   }
+  },
+  "S_mppi_iterations": {
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 18,
+    "settled": 12,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 0,
+    "bounded": 12,
+    "settled": 18,
+    "objectives_met": 0
+   }
+  },
+  "T_mppi_horizon": {
+   "mppi/nominal": {
+    "invalid": 0,
+    "unbounded": 6,
+    "bounded": 12,
+    "settled": 12,
+    "objectives_met": 0
+   },
+   "mppi/ensemble": {
+    "invalid": 0,
+    "unbounded": 6,
+    "bounded": 12,
+    "settled": 12,
+    "objectives_met": 0
+   }
+  }
+ },
+ "test_ensemble": {
+  "pid/nominal": {
+   "runs": 32,
+   "settled_pct": 100.0,
+   "objectives_pct": 38.0,
+   "settling_time_s": {
+    "median": 192.625,
+    "max": 315.90000000000003
+   },
+   "ss_rms_error_m": {
+    "median": 5.045102650782837,
+    "max": 12.378796856184708
+   },
+   "ss_rms_att_error_arcsec": {
+    "median": 9.637552125203026,
+    "max": 14.819670024036919
+   },
+   "overshoot_fraction": {
+    "median": 13.920456485183113,
+    "max": 253.68940702999637
+   },
+   "final_lateral_speed_m_s": {
+    "median": 0.11951992748258038,
+    "max": 0.3637059831662645
+   },
+   "peak_rate_deg_s": {
+    "median": 0.4485877662219817,
+    "max": 0.4620371614328796
+   },
+   "peak_wheel_momentum_frac": {
+    "median": 0.16823895614869178,
+    "max": 0.3099438069654389
+   }
+  },
+  "pid/ensemble": {
+   "runs": 32,
+   "settled_pct": 100.0,
+   "objectives_pct": 53.0,
+   "settling_time_s": {
+    "median": 283.65,
+    "max": 346.95000000000005
+   },
+   "ss_rms_error_m": {
+    "median": 6.826879425798113,
+    "max": 16.972503333899695
+   },
+   "ss_rms_att_error_arcsec": {
+    "median": 9.518065338291894,
+    "max": 14.199895962325906
+   },
+   "overshoot_fraction": {
+    "median": 0.0,
+    "max": 0.992399066670499
+   },
+   "final_lateral_speed_m_s": {
+    "median": 0.5580533630479232,
+    "max": 1.4054340612039768
+   },
+   "peak_rate_deg_s": {
+    "median": 0.34815749584359484,
+    "max": 0.35234149852312346
+   },
+   "peak_wheel_momentum_frac": {
+    "median": 0.16691743186257463,
+    "max": 0.306796249739007
+   }
+  },
+  "lqr/nominal": {
+   "runs": 32,
+   "settled_pct": 69.0,
+   "objectives_pct": 0.0,
+   "settling_time_s": {
+    "median": 248.025,
+    "max": 386.40000000000003
+   },
+   "ss_rms_error_m": {
+    "median": 13.219046017334176,
+    "max": 21.42412100759397
+   },
+   "ss_rms_att_error_arcsec": {
+    "median": 31.688684680982078,
+    "max": 93.48649391637323
+   },
+   "overshoot_fraction": {
+    "median": 13.43635381680389,
+    "max": 270.43309269988964
+   },
+   "final_lateral_speed_m_s": {
+    "median": 0.20900701992421816,
+    "max": 0.44916837381018637
+   },
+   "peak_rate_deg_s": {
+    "median": 0.4251928017680852,
+    "max": 0.4516503656624797
+   },
+   "peak_wheel_momentum_frac": {
+    "median": 0.1670021139005501,
+    "max": 0.30912463149016134
+   }
+  },
+  "lqr/ensemble": {
+   "runs": 32,
+   "settled_pct": 66.0,
+   "objectives_pct": 9.0,
+   "settling_time_s": {
+    "median": 253.5,
+    "max": 384.3
+   },
+   "ss_rms_error_m": {
+    "median": 17.735132794120524,
+    "max": 27.69168030976322
+   },
+   "ss_rms_att_error_arcsec": {
+    "median": 10.154133058005133,
+    "max": 16.91825194673261
+   },
+   "overshoot_fraction": {
+    "median": 0.0,
+    "max": 12.970408561944485
+   },
+   "final_lateral_speed_m_s": {
+    "median": 0.3322438689082426,
+    "max": 0.9592460651339945
+   },
+   "peak_rate_deg_s": {
+    "median": 0.49372792953631184,
+    "max": 0.5287296130200793
+   },
+   "peak_wheel_momentum_frac": {
+    "median": 0.1713187118435486,
+    "max": 0.3143438354040213
+   }
+  },
+  "mpc/nominal": {
+   "runs": 32,
+   "settled_pct": 84.0,
+   "objectives_pct": 0.0,
+   "settling_time_s": {
+    "median": 247.55,
+    "max": 386.8
+   },
+   "ss_rms_error_m": {
+    "median": 8.415983103525809,
+    "max": 33.159234522931754
+   },
+   "ss_rms_att_error_arcsec": {
+    "median": 28.754213018283235,
+    "max": 139.82301965050448
+   },
+   "overshoot_fraction": {
+    "median": 11.630174950595219,
+    "max": 418.66585418969544
+   },
+   "final_lateral_speed_m_s": {
+    "median": 1.1076151698083874,
+    "max": 1.5051630077212532
+   },
+   "peak_rate_deg_s": {
+    "median": 0.5113360327225399,
+    "max": 0.5906998954833971
+   },
+   "peak_wheel_momentum_frac": {
+    "median": 0.16534838279243042,
+    "max": 0.31091132602258786
+   }
+  },
+  "mpc/ensemble": {
+   "runs": 32,
+   "settled_pct": 100.0,
+   "objectives_pct": 0.0,
+   "settling_time_s": {
+    "median": 176.57500000000002,
+    "max": 242.15
+   },
+   "ss_rms_error_m": {
+    "median": 10.381617434702452,
+    "max": 17.09250915202538
+   },
+   "ss_rms_att_error_arcsec": {
+    "median": 21.374582506898633,
+    "max": 43.44287535621798
+   },
+   "overshoot_fraction": {
+    "median": 0.0,
+    "max": 31.14264218950758
+   },
+   "final_lateral_speed_m_s": {
+    "median": 2.8635483923902068,
+    "max": 4.55181799446282
+   },
+   "peak_rate_deg_s": {
+    "median": 0.5250793570045198,
+    "max": 0.6050634971796466
+   },
+   "peak_wheel_momentum_frac": {
+    "median": 0.16438856020030213,
+    "max": 0.3101873366699638
+   }
+  },
+  "mppi/nominal": {
+   "runs": 64,
+   "settled_pct": 11.0,
+   "objectives_pct": 0.0,
+   "settling_time_s": {
+    "median": 202.65,
+    "max": 371.25
+   },
+   "ss_rms_error_m": {
+    "median": 16.227280126104098,
+    "max": 33.13449451715123
+   },
+   "ss_rms_att_error_arcsec": {
+    "median": 122.85189282091144,
+    "max": 347.4775491896732
+   },
+   "overshoot_fraction": {
+    "median": 2.560192377255997,
+    "max": 247.1248445038691
+   },
+   "final_lateral_speed_m_s": {
+    "median": 4.697268803029228,
+    "max": 10.284541492440374
+   },
+   "peak_rate_deg_s": {
+    "median": 0.5030885569804499,
+    "max": 0.5187821608271983
+   },
+   "peak_wheel_momentum_frac": {
+    "median": 0.163280476674719,
+    "max": 0.3029118450493912
+   }
+  },
+  "mppi/ensemble": {
+   "runs": 64,
+   "settled_pct": 12.0,
+   "objectives_pct": 0.0,
+   "settling_time_s": {
+    "median": 280.45000000000005,
+    "max": 385.3
+   },
+   "ss_rms_error_m": {
+    "median": 12.547435919589017,
+    "max": 32.072030148590535
+   },
+   "ss_rms_att_error_arcsec": {
+    "median": 146.70292868414356,
+    "max": 403.9528005072646
+   },
+   "overshoot_fraction": {
+    "median": 0.0,
+    "max": 245.10835577837634
+   },
+   "final_lateral_speed_m_s": {
+    "median": 5.0897879164403665,
+    "max": 11.164047984124716
+   },
+   "peak_rate_deg_s": {
+    "median": 0.4826702761083659,
+    "max": 0.5095735387025448
+   },
+   "peak_wheel_momentum_frac": {
+    "median": 0.1632394537169241,
+    "max": 0.30289487384653774
+   }
+  }
+ },
+ "plant_matrix": {
+  "conditions": [
+   "m 7.7kg",
+   "m 8.8kg",
+   "m 9.9kg",
+   "baseline",
+   "m 12.1kg",
+   "m 13.2kg",
+   "m 14.3kg",
+   "J\u00d7 0.5",
+   "J\u00d7 0.7",
+   "J\u00d7 0.85",
+   "J\u00d7 1.15",
+   "J\u00d7 1.3",
+   "J\u00d7 1.5",
+   "J\u00d7 2.0",
+   "rot 10\u00b0",
+   "rot 20\u00b0",
+   "rot 40\u00b0",
+   "\u03b7T 0.5",
+   "\u03b7T 0.7",
+   "\u03b7T 0.85",
+   "\u03b7T 1.15",
+   "\u03b7T 1.3",
+   "\u03b7T 1.5",
+   "\u03b7w 0.25",
+   "\u03b7w 0.5",
+   "\u03b7w 0.75",
+   "\u03b7w 1.25",
+   "\u03b7w 1.5",
+   "off 0.5mm",
+   "off 2mm",
+   "off 5mm"
+  ],
+  "designs": [
+   "PID (nominal)",
+   "PID (ensemble)",
+   "LQR (nominal)",
+   "LQR (ensemble)",
+   "MPC (nominal)",
+   "MPC (ensemble)",
+   "MPPI (nominal)",
+   "MPPI (ensemble)"
+  ],
+  "levels": [
+   [
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    2,
+    3,
+    4,
+    4,
+    4,
+    4,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2
+   ],
+   [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2
+   ],
+   [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2
+   ],
+   [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2
+   ],
+   [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1
+   ],
+   [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    1,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1
+   ]
+  ]
+ },
+ "timing": {
+  "PID (nominal)": {
+   "synthesis_ms": 1.240207002410898,
+   "first_call_s": 0.1399883059966669,
+   "cold_ms": 0.10073000157717615,
+   "median_ms": 0.12792200141120702,
+   "p99_ms": 0.2530352603207574,
+   "max_ms": 2.0229990004736464,
+   "p99_util": 0.0005060705206415148,
+   "over_deadline": 0.0
+  },
+  "LQR (nominal)": {
+   "synthesis_ms": 2.925827997387387,
+   "first_call_s": 0.18023189199811895,
+   "cold_ms": 0.08222500036936253,
+   "median_ms": 0.12347300071269274,
+   "p99_ms": 0.32390657957876084,
+   "max_ms": 0.9350799991807435,
+   "p99_util": 0.0006478131591575217,
+   "over_deadline": 0.0
+  },
+  "MPC (nominal)": {
+   "synthesis_ms": 3.2045250009105075,
+   "first_call_s": 6.4562663579999935,
+   "cold_ms": 16.14136900025187,
+   "median_ms": 11.359760002960684,
+   "p99_ms": 23.284925840489418,
+   "max_ms": 37.71654299998772,
+   "p99_util": 0.04656985168097884,
+   "over_deadline": 0.0
+  },
+  "MPPI (nominal)": {
+   "synthesis_ms": 2.632593001180794,
+   "first_call_s": 1.6837718069982657,
+   "cold_ms": 419.97594900021795,
+   "median_ms": 90.92711099947337,
+   "p99_ms": 119.35858237950013,
+   "max_ms": 121.75244199897861,
+   "p99_util": 0.23871716475900026,
+   "over_deadline": 0.0
+  },
+  "PID (ensemble)": {
+   "synthesis_ms": 1.187977999506984,
+   "first_call_s": 0.10687674799919478,
+   "cold_ms": 0.13483599832397886,
+   "median_ms": 0.10885599840548821,
+   "p99_ms": 0.2107995184633179,
+   "max_ms": 0.8905149989004713,
+   "p99_util": 0.0004215990369266358,
+   "over_deadline": 0.0
+  },
+  "LQR (ensemble)": {
+   "synthesis_ms": 3.5242199992353562,
+   "first_call_s": 0.16185074399982113,
+   "cold_ms": 0.08204499681596644,
+   "median_ms": 0.12746100037475117,
+   "p99_ms": 0.3063746179395821,
+   "max_ms": 0.9299800003645942,
+   "p99_util": 0.0006127492358791642,
+   "over_deadline": 0.0
+  },
+  "MPC (ensemble)": {
+   "synthesis_ms": 3.5435660029179417,
+   "first_call_s": 6.081677048998245,
+   "cold_ms": 14.583912001398858,
+   "median_ms": 12.603965002199402,
+   "p99_ms": 41.434579217311686,
+   "max_ms": 49.13529499754077,
+   "p99_util": 0.08286915843462338,
+   "over_deadline": 0.0
+  },
+  "MPPI (ensemble)": {
+   "synthesis_ms": 2.943471001344733,
+   "first_call_s": 1.9157001610001316,
+   "cold_ms": 353.6723930010339,
+   "median_ms": 93.12532199692214,
+   "p99_ms": 123.89832776068934,
+   "max_ms": 133.3265590001247,
+   "p99_util": 0.2477966555213787,
+   "over_deadline": 0.0
+  }
+ }
+}

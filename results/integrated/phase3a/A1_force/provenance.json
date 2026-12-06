@@ -1,0 +1,55 @@
+{
+ "git_commit": "227754a7ae317571efc4a3af7520cf427ff24634",
+ "git_branch": null,
+ "commit_source": "exported tree (EXPORTED_COMMIT)",
+ "git_dirty": null,
+ "python": "3.12.3",
+ "packages": {
+  "jax": "0.11.2",
+  "jaxlib": "0.11.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "optax": "0.2.8",
+  "PyYAML": "6.0.4",
+  "matplotlib": "3.11.2"
+ },
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "started_utc": "2026-12-06T04:09:03+00:00",
+ "control_files": {
+  "nominal": {
+   "path": "config/integrated/control/nominal.yaml",
+   "sha256": "5a9eadc6fbff230749481240ef2bb9eeac3b65517294046c7ec5deb3728d43a4"
+  },
+  "ensemble": {
+   "path": "config/integrated/control/ensemble.yaml",
+   "sha256": "6f1e160f71ae7beff8d1ec7c2a63b1efdf32cf40481bf30c635c4e5e94cc9a8f"
+  }
+ },
+ "design_hashes": {
+  "nominal/pid": "6c51deb05241adf9",
+  "nominal/lqr": "510e7232fb329a56",
+  "nominal/mpc": "f2b4217b97c2489a",
+  "nominal/mppi": "bafe2983622fd0f1",
+  "ensemble/pid": "53338b562e556b28",
+  "ensemble/lqr": "d349db1664e232d0",
+  "ensemble/mpc": "693ccd6a5c6b599c",
+  "ensemble/mppi": "4ef21f189c901d2a"
+ },
+ "counts": {
+  "conditions": 8,
+  "duplicate_conditions_dropped": 0,
+  "requests": 10,
+  "runs": 80,
+  "simulated_now": 0,
+  "read_from_cache": 80,
+  "failed": 0,
+  "not_completed": 0,
+  "duplicate_runs": 0,
+  "trajectories": 10,
+  "wall_s": 0.38,
+  "worker_s": 0.0
+ },
+ "workers": 12,
+ "finished_utc": "2026-12-06T04:09:04+00:00"
+}

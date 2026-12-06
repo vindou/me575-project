@@ -1,0 +1,2 @@
+{"time_utc": "2026-12-06T04:09:14+00:00", "event": "start", "name": "R_mppi_samples", "reduced": false, "conditions": 12, "duplicate_conditions_dropped": 0, "requests": 36, "runs": 72}
+{"time_utc": "2026-12-06T04:09:14+00:00", "event": "end", "conditions": 12, "duplicate_conditions_dropped": 0, "requests": 36, "runs": 72, "simulated_now": 0, "read_from_cache": 72, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 0, "wall_s": 0.2, "worker_s": 0.0}

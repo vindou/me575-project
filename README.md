@@ -97,6 +97,7 @@ Developed and tested with Python 3.14. Everything runs on the CPU in double prec
     python experiments/integrated_benchmark.py
     python experiments/integrated_audit.py                # dataset integrity
     python experiments/integrated_report.py               # tables, figures, catalog
+    python experiments/integrated_pivots.py               # level-by-design tables (report/pivots.md)
 
 The frozen control files, the scenario sets and the search reports are in the
 repository, so every step after the searches can be run directly. Searches are seeded

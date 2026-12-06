@@ -1,0 +1,2 @@
+{"time_utc": "2026-12-06T04:18:52+00:00", "event": "start", "name": "O_update_interval", "reduced": false, "conditions": 12, "duplicate_conditions_dropped": 0, "requests": 48, "runs": 96}
+{"time_utc": "2026-12-06T04:18:53+00:00", "event": "end", "conditions": 12, "duplicate_conditions_dropped": 0, "requests": 48, "runs": 96, "simulated_now": 0, "read_from_cache": 96, "failed": 0, "not_completed": 0, "duplicate_runs": 0, "trajectories": 8, "wall_s": 0.51, "worker_s": 0.0}

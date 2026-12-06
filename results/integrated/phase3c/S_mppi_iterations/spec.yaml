@@ -1,0 +1,85 @@
+name: S_mppi_iterations
+description: MPPI rounds per update, other settings frozen.
+base: config/integrated/scenarios/nominal_combined.yaml
+overrides:
+  simulation.duration_s: 400.0
+controllers:
+- mppi
+families:
+  nominal: config/integrated/control/nominal.yaml
+  ensemble: config/integrated/control/ensemble.yaml
+factors:
+  iterations:
+    path:
+    - controller.mppi.iterations
+    values:
+    - 1
+    - 2
+    - 4
+    - 8
+    - 16
+    label: Rounds per update
+    unit: '-'
+  scenario:
+    baseline: nominal
+    label: Scenario
+    levels:
+    - label: nominal
+      set: {}
+    - label: noise
+      set:
+        measurement:
+          type: sensors
+          position_std_m: 0.005
+          velocity_std_m_s: 0.0005
+          attitude_std_arcsec: 20.0
+          rate_std_deg_s: 0.002
+design:
+  type: grid
+controller_seeds:
+  mppi:
+  - 0
+  - 1
+  - 2
+summary:
+  metrics:
+  - settling_time_s
+  - trans_settling_time_s
+  - att_settling_time_s
+  - overshoot_fraction
+  - ss_mean_error_m
+  - ss_rms_error_m
+  - ss_rms_velocity_m_s
+  - iae_m_s
+  - ss_rms_att_error_arcsec
+  - ss_rms_rate_deg_s
+  - att_iae_deg_s
+  - peak_rate_deg_s
+  - rate_limit_excess_deg_s
+  - final_lateral_speed_m_s
+  - final_lateral_m
+  - thrust_weighted_err_deg
+  - peak_wheel_momentum_frac
+  - final_wheel_momentum_frac
+  - time_wheel_at_limit_s
+  - wheel_torque_rms_Nm
+  - wheel_sat_fraction
+  - impulse_N_s
+  - control_variation_N
+  - peak_abs_error_m
+execution:
+  workers: 12
+  chunk: 1
+  trajectories:
+    keep: baseline
+    stride: 4
+    replicates: 1
+  batch: []
+output: results/integrated/phase3c/S_mppi_iterations
+reduced_run: false
+replications:
+  n: 1
+  seed: 0
+  vary_by_condition: false
+analysis: {}
+plots: []

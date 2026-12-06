@@ -1,0 +1,600 @@
+{
+ "nominal": {
+  "pid": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 0.5,
+     "anti_windup": true,
+     "att_wn_rad_s": 0.3624926100375011,
+     "att_zeta": 0.7320012109047676,
+     "att_integral_rad_s": 0.051366477731682444,
+     "max_rate_deg_s": 0.45101636931913536,
+     "thrust_gate_deg": 0.5039069173843479,
+     "Kp": 0.38652173430313336,
+     "Ki": 0.0002161731578722928,
+     "Kd": 12.236732612454572
+    },
+    "design": {
+     "law": "tau = J (kp e_s + ki I - kd w), u_w = pinv(A) tau; u_F = Kp e + Ki I_p + Kd e_dot, gated by the thrust-axis error",
+     "architecture": "attitude PID",
+     "update_interval_s": 0.5,
+     "attitude": {
+      "wn_rad_s": 0.3624926100375011,
+      "zeta": 0.7320012109047676,
+      "integral_rad_s": 0.051366477731682444,
+      "kp_per_s2": 0.15866057142897338,
+      "ki_per_s3": 0.0067496010098846,
+      "kd_per_s": 0.5820565367146435,
+      "max_rate_deg_s": 0.45101636931913536,
+      "error_limit_rad": 0.028877914681086633,
+      "characteristic_polynomial": [
+       1.0,
+       0.5820565367146435,
+       0.15866057142897338,
+       0.0067496010098846
+      ]
+     },
+     "translation": {
+      "mode": "manual",
+      "Kp_N_per_m": 0.38652173430313336,
+      "Ki_N_per_m_s": 0.0002161731578722928,
+      "Kd_N_s_per_m": 12.236732612454572,
+      "pole_rad_s": null,
+      "anti_windup": true,
+      "routh_hurwitz_stable": true
+     },
+     "thrust_gate_deg": 0.5039069173843479
+    }
+   }
+  ],
+  "lqr": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 0.5,
+     "bryson": {
+      "force_N": 0.1,
+      "position_m": 0.0057367659467026065,
+      "velocity_m_s": 0.00017927837267395024
+     },
+     "att_R": 1.0,
+     "att_q_error": 0.009605494573895876,
+     "att_q_rate": 0.003760571943313265,
+     "max_rate_deg_s": 0.42159585436041297,
+     "thrust_gate_deg": 0.8837196077425261
+    },
+    "design": {
+     "law": "v = -K1 sat(q_v - q_v,ref) - K2 q_v_dot; T_C = 2 J M^-1 (v - D); u_w = pinv(A) T_C; u_F = -K (x_axial - x_ref), gated",
+     "update_interval_s": 0.5,
+     "attitude": {
+      "Q_diag": [
+       0.009605494573895876,
+       0.009605494573895876,
+       0.009605494573895876,
+       0.003760571943313265,
+       0.003760571943313265,
+       0.003760571943313265
+      ],
+      "R_diag": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "K1": [
+       [
+        0.09800762508037773,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.09800762508037773,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.09800762508037773
+       ]
+      ],
+      "K2": [
+       [
+        0.44696288671887396,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.44696288671887396,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.44696288671887396
+       ]
+      ],
+      "wn_rad_s": [
+       0.3130616953259816,
+       0.3130616953259816,
+       0.3130616953259816
+      ],
+      "zeta": [
+       0.7138575133784175,
+       0.7138575133784175,
+       0.7138575133784175
+      ],
+      "max_rate_deg_s": 0.42159585436041297,
+      "error_limit": 0.016778583803160208
+     },
+     "translation": {
+      "Q": [
+       [
+        30385.454506376307,
+        0.0
+       ],
+       [
+        0.0,
+        31113165.359881397
+       ]
+      ],
+      "R": 99.99999999999999,
+      "bryson": {
+       "force_N": 0.1,
+       "position_m": 0.0057367659467026065,
+       "velocity_m_s": 0.00017927837267395024
+      },
+      "K": [
+       0.6811294287826044,
+       22.136691875373376
+      ],
+      "K_position_N_per_m": 0.6811294287826044,
+      "K_velocity_N_s_per_m": 22.136691875373376,
+      "closed_loop_eigenvalues": [
+       [
+        0.9844957403794026,
+        0.0
+       ],
+       [
+        0.0015508854129142923,
+        0.0
+       ]
+      ],
+      "spectral_radius": 0.9844957403794026,
+      "riccati_residual": 5.358625151934782e-16,
+      "steady_state_offset_m_per_N": 1.4681497491413915
+     },
+     "thrust_gate_deg": 0.8837196077425261
+    }
+   }
+  ],
+  "mpc": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 50,
+     "q_position": 1.0,
+     "w_momentum": 10.0,
+     "horizon_s": 10.0,
+     "iterations": 40,
+     "wheel_scale": 0.0033132118885290445,
+     "q_attitude": 0.5101464231755825,
+     "q_rate": 0.28253451700770205,
+     "q_velocity": 0.2459381300191958,
+     "q_lateral": 992.7586164338398,
+     "q_terminal_attitude": 3.5190126272112465,
+     "q_terminal_rate": 0.06125960879936264,
+     "q_terminal_position": 1.4834715814230417,
+     "q_terminal_velocity": 0.4390290888997714,
+     "r_wheel": 0.006652115880305422,
+     "r_thrust": 0.0009161214646961375,
+     "w_rate_limit": 601.196867799947
+    },
+    "design": {
+     "solver": "optax.lbfgs over an RK4 rollout of the nominal integrated model",
+     "parameterization": "wheels w = tanh(wheel_scale z); thrust d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1)",
+     "prediction_model": "nominal rigid body, wheels and thruster; no external force or torque",
+     "update_interval_s": 0.5,
+     "horizon_s": 10.0,
+     "horizon_steps": 20,
+     "decision_variables": 100,
+     "iterations": 40,
+     "first_iterations": 50,
+     "substeps": 1,
+     "squash_margin": 0.02,
+     "wheel_scale": 0.0033132118885290445,
+     "z_limit": 3.0,
+     "initial_duty": 0.0,
+     "gradient_tolerance": 0.0,
+     "q_attitude": 0.5101464231755825,
+     "q_rate": 0.28253451700770205,
+     "q_position": 1.0,
+     "q_velocity": 0.2459381300191958,
+     "q_lateral": 992.7586164338398,
+     "q_terminal_attitude": 3.5190126272112465,
+     "q_terminal_rate": 0.06125960879936264,
+     "q_terminal_position": 1.4834715814230417,
+     "q_terminal_velocity": 0.4390290888997714,
+     "r_wheel": 0.006652115880305422,
+     "r_thrust": 0.0009161214646961375,
+     "w_rate_limit": 601.196867799947,
+     "w_momentum": 10.0,
+     "attitude_scale_deg": 1.0,
+     "rate_scale_deg_s": 0.1,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05,
+     "max_rate_deg_s": 0.5,
+     "momentum_warning_frac": 0.8
+    }
+   }
+  ],
+  "mppi": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 40,
+     "q_position": 1.0,
+     "w_momentum": 10.0,
+     "horizon_s": 10.0,
+     "samples": 1024,
+     "iterations": 8,
+     "noise_knots": 2,
+     "sigma_wheel": 0.00042310123523882516,
+     "sigma_thrust": 0.37508937252000685,
+     "final_sigma_fraction": 0.020862715097900095,
+     "temperature": 0.12003470706879785,
+     "q_attitude": 0.08857135412925907,
+     "q_rate": 0.5618452297921646,
+     "q_velocity": 0.011075796482326152,
+     "q_lateral": 150.72090728367982,
+     "q_terminal_attitude": 4.743762087931026,
+     "q_terminal_rate": 0.45253962127240316,
+     "q_terminal_position": 4.942109816507175,
+     "q_terminal_velocity": 0.7803263073396755,
+     "r_wheel": 0.0002754018395404446,
+     "r_thrust": 0.00034560468526956555,
+     "w_rate_limit": 416.7066716220323
+    },
+    "design": {
+     "solver": "annealed MPPI, median-normalized temperature, clipped samples, wheel noise and plan projected onto the range of A^T",
+     "prediction_model": "nominal rigid body, wheels and thruster; no external force or torque",
+     "update_interval_s": 0.5,
+     "horizon_s": 10.0,
+     "horizon_steps": 20,
+     "samples": 1024,
+     "noise_knots": 2,
+     "iterations": 8,
+     "first_iterations": 40,
+     "substeps": 1,
+     "sigma_wheel": 0.00042310123523882516,
+     "sigma_thrust": 0.37508937252000685,
+     "final_sigma_fraction": 0.020862715097900095,
+     "temperature": 0.12003470706879785,
+     "initial_duty": 0.0,
+     "seed": 0,
+     "q_attitude": 0.08857135412925907,
+     "q_rate": 0.5618452297921646,
+     "q_position": 1.0,
+     "q_velocity": 0.011075796482326152,
+     "q_lateral": 150.72090728367982,
+     "q_terminal_attitude": 4.743762087931026,
+     "q_terminal_rate": 0.45253962127240316,
+     "q_terminal_position": 4.942109816507175,
+     "q_terminal_velocity": 0.7803263073396755,
+     "r_wheel": 0.0002754018395404446,
+     "r_thrust": 0.00034560468526956555,
+     "w_rate_limit": 416.7066716220323,
+     "w_momentum": 10.0,
+     "attitude_scale_deg": 1.0,
+     "rate_scale_deg_s": 0.1,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05,
+     "max_rate_deg_s": 0.5,
+     "momentum_warning_frac": 0.8
+    }
+   }
+  ]
+ },
+ "ensemble": {
+  "pid": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 0.5,
+     "anti_windup": true,
+     "att_wn_rad_s": 0.5856528088716421,
+     "att_zeta": 0.9972293183237892,
+     "att_integral_rad_s": 0.11329890429521147,
+     "max_rate_deg_s": 0.3474418520029156,
+     "thrust_gate_deg": 1.473680091210575,
+     "Kp": 0.4936016990018586,
+     "Ki": 7.370721904177826e-05,
+     "Kd": 23.791667142609107
+    },
+    "design": {
+     "law": "tau = J (kp e_s + ki I - kd w), u_w = pinv(A) tau; u_F = Kp e + Ki I_p + Kd e_dot, gated by the thrust-axis error",
+     "architecture": "attitude PID",
+     "update_interval_s": 0.5,
+     "attitude": {
+      "wn_rad_s": 0.5856528088716421,
+      "zeta": 0.9972293183237892,
+      "integral_rad_s": 0.11329890429521147,
+      "kp_per_s2": 0.47532916498939487,
+      "ki_per_s3": 0.03886030196577376,
+      "kd_per_s": 1.2813592070261717,
+      "max_rate_deg_s": 0.3474418520029156,
+      "error_limit_rad": 0.01634691974253348,
+      "characteristic_polynomial": [
+       1.0,
+       1.2813592070261717,
+       0.47532916498939487,
+       0.03886030196577376
+      ]
+     },
+     "translation": {
+      "mode": "manual",
+      "Kp_N_per_m": 0.4936016990018586,
+      "Ki_N_per_m_s": 7.370721904177826e-05,
+      "Kd_N_s_per_m": 23.791667142609107,
+      "pole_rad_s": null,
+      "anti_windup": true,
+      "routh_hurwitz_stable": true
+     },
+     "thrust_gate_deg": 1.473680091210575
+    }
+   }
+  ],
+  "lqr": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 0.5,
+     "bryson": {
+      "force_N": 0.1,
+      "position_m": 0.013566897948512324,
+      "velocity_m_s": 0.00034444410493607075
+     },
+     "att_R": 1.0,
+     "att_q_error": 0.6479962437385702,
+     "att_q_rate": 0.00569027081750155,
+     "max_rate_deg_s": 0.48783806705904714,
+     "thrust_gate_deg": 1.441975866891561
+    },
+    "design": {
+     "law": "v = -K1 sat(q_v - q_v,ref) - K2 q_v_dot; T_C = 2 J M^-1 (v - D); u_w = pinv(A) T_C; u_F = -K (x_axial - x_ref), gated",
+     "update_interval_s": 0.5,
+     "attitude": {
+      "Q_diag": [
+       0.6479962437385702,
+       0.6479962437385702,
+       0.6479962437385702,
+       0.00569027081750155,
+       0.00569027081750155,
+       0.00569027081750155
+      ],
+      "R_diag": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "K1": [
+       [
+        0.8049821387699054,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.8049821387699054,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.8049821387699054
+       ]
+      ],
+      "K2": [
+       [
+        1.271084005232273,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.271084005232273,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.271084005232273
+       ]
+      ],
+      "wn_rad_s": [
+       0.8972079685167232,
+       0.8972079685167232,
+       0.8972079685167232
+      ],
+      "zeta": [
+       0.7083552809576841,
+       0.7083552809576841,
+       0.7083552809576841
+      ],
+      "max_rate_deg_s": 0.48783806705904714,
+      "error_limit": 0.006722194400301571
+     },
+     "translation": {
+      "Q": [
+       [
+        5432.98972370055,
+        0.0
+       ],
+       [
+        0.0,
+        8428736.699135333
+       ]
+      ],
+      "R": 99.99999999999999,
+      "bryson": {
+       "force_N": 0.1,
+       "position_m": 0.013566897948512324,
+       "velocity_m_s": 0.00034444410493607075
+      },
+      "K": [
+       0.5518747680968604,
+       22.01463978743688
+      ],
+      "K_position_N_per_m": 0.5518747680968604,
+      "K_velocity_N_s_per_m": 22.01463978743688,
+      "closed_loop_eigenvalues": [
+       [
+        0.987385774669254,
+        0.0
+       ],
+       [
+        0.005677476264332495,
+        0.0
+       ]
+      ],
+      "spectral_radius": 0.987385774669254,
+      "riccati_residual": 1.827497285040194e-15,
+      "steady_state_offset_m_per_N": 1.812005291433234
+     },
+     "thrust_gate_deg": 1.441975866891561
+    }
+   }
+  ],
+  "mpc": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 50,
+     "q_position": 1.0,
+     "w_momentum": 10.0,
+     "horizon_s": 10.0,
+     "iterations": 40,
+     "wheel_scale": 0.0010984106327578255,
+     "q_attitude": 0.16776749157195292,
+     "q_rate": 0.19496394375936965,
+     "q_velocity": 0.29529745707984906,
+     "q_lateral": 228.69608591024482,
+     "q_terminal_attitude": 7.384128757683086,
+     "q_terminal_rate": 0.0798551804617283,
+     "q_terminal_position": 2.4032915894476514,
+     "q_terminal_velocity": 0.7768942516391473,
+     "r_wheel": 0.012407397955931513,
+     "r_thrust": 2.0832392485665868e-05,
+     "w_rate_limit": 237.81459340864052
+    },
+    "design": {
+     "solver": "optax.lbfgs over an RK4 rollout of the nominal integrated model",
+     "parameterization": "wheels w = tanh(wheel_scale z); thrust d = clip((1 + 2 eps)(1 + tanh z)/2 - eps, 0, 1)",
+     "prediction_model": "nominal rigid body, wheels and thruster; no external force or torque",
+     "update_interval_s": 0.5,
+     "horizon_s": 10.0,
+     "horizon_steps": 20,
+     "decision_variables": 100,
+     "iterations": 40,
+     "first_iterations": 50,
+     "substeps": 1,
+     "squash_margin": 0.02,
+     "wheel_scale": 0.0010984106327578255,
+     "z_limit": 3.0,
+     "initial_duty": 0.0,
+     "gradient_tolerance": 0.0,
+     "q_attitude": 0.16776749157195292,
+     "q_rate": 0.19496394375936965,
+     "q_position": 1.0,
+     "q_velocity": 0.29529745707984906,
+     "q_lateral": 228.69608591024482,
+     "q_terminal_attitude": 7.384128757683086,
+     "q_terminal_rate": 0.0798551804617283,
+     "q_terminal_position": 2.4032915894476514,
+     "q_terminal_velocity": 0.7768942516391473,
+     "r_wheel": 0.012407397955931513,
+     "r_thrust": 2.0832392485665868e-05,
+     "w_rate_limit": 237.81459340864052,
+     "w_momentum": 10.0,
+     "attitude_scale_deg": 1.0,
+     "rate_scale_deg_s": 0.1,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05,
+     "max_rate_deg_s": 0.5,
+     "momentum_warning_frac": 0.8
+    }
+   }
+  ],
+  "mppi": [
+   {
+    "varied": {},
+    "settings": {
+     "update_interval_s": 0.5,
+     "first_iterations": 40,
+     "q_position": 1.0,
+     "w_momentum": 10.0,
+     "horizon_s": 10.0,
+     "samples": 1024,
+     "iterations": 8,
+     "noise_knots": 2,
+     "sigma_wheel": 0.00025535324933713215,
+     "sigma_thrust": 0.47832637173590986,
+     "final_sigma_fraction": 0.03161520280878959,
+     "temperature": 0.10975771993040023,
+     "q_attitude": 0.07637390767100954,
+     "q_rate": 0.6226557689255988,
+     "q_velocity": 0.009737078895396458,
+     "q_lateral": 163.3281741517237,
+     "q_terminal_attitude": 4.168761666654613,
+     "q_terminal_rate": 0.495042380226971,
+     "q_terminal_position": 5.737805139339724,
+     "q_terminal_velocity": 0.8196626536185043,
+     "r_wheel": 0.0007574057199068791,
+     "r_thrust": 0.00035133759412594556,
+     "w_rate_limit": 811.8787890644186
+    },
+    "design": {
+     "solver": "annealed MPPI, median-normalized temperature, clipped samples, wheel noise and plan projected onto the range of A^T",
+     "prediction_model": "nominal rigid body, wheels and thruster; no external force or torque",
+     "update_interval_s": 0.5,
+     "horizon_s": 10.0,
+     "horizon_steps": 20,
+     "samples": 1024,
+     "noise_knots": 2,
+     "iterations": 8,
+     "first_iterations": 40,
+     "substeps": 1,
+     "sigma_wheel": 0.00025535324933713215,
+     "sigma_thrust": 0.47832637173590986,
+     "final_sigma_fraction": 0.03161520280878959,
+     "temperature": 0.10975771993040023,
+     "initial_duty": 0.0,
+     "seed": 0,
+     "q_attitude": 0.07637390767100954,
+     "q_rate": 0.6226557689255988,
+     "q_position": 1.0,
+     "q_velocity": 0.009737078895396458,
+     "q_lateral": 163.3281741517237,
+     "q_terminal_attitude": 4.168761666654613,
+     "q_terminal_rate": 0.495042380226971,
+     "q_terminal_position": 5.737805139339724,
+     "q_terminal_velocity": 0.8196626536185043,
+     "r_wheel": 0.0007574057199068791,
+     "r_thrust": 0.00035133759412594556,
+     "w_rate_limit": 811.8787890644186,
+     "w_momentum": 10.0,
+     "attitude_scale_deg": 1.0,
+     "rate_scale_deg_s": 0.1,
+     "position_scale_m": 1.0,
+     "velocity_scale_m_s": 0.05,
+     "max_rate_deg_s": 0.5,
+     "momentum_warning_frac": 0.8
+    }
+   }
+  ]
+ }
+}

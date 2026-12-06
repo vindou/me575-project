@@ -1,0 +1,182 @@
+name: D_plant
+description: True plant different from the nominal plant, one parameter at a time.
+  The controllers keep the nominal model.
+base: config/integrated/scenarios/nominal_combined.yaml
+overrides:
+  simulation.duration_s: 400.0
+controllers:
+- pid
+- lqr
+- mpc
+- mppi
+families:
+  nominal: config/integrated/control/nominal.yaml
+  ensemble: config/integrated/control/ensemble.yaml
+factors:
+  mass:
+    path:
+    - true_plant.mass_kg
+    values:
+    - 7.7
+    - 8.8
+    - 9.9
+    - 11.0
+    - 12.1
+    - 13.2
+    - 14.3
+    baseline: 11.0
+    label: True mass
+    unit: kg
+  inertia:
+    path:
+    - true_plant.inertia_scale
+    values:
+    - 0.5
+    - 0.7
+    - 0.85
+    - 1.0
+    - 1.15
+    - 1.3
+    - 1.5
+    - 2.0
+    baseline: 1.0
+    label: True inertia / nominal
+    unit: '-'
+  inertia_rotation:
+    baseline: '0'
+    label: Principal-axis rotation
+    levels:
+    - label: '0'
+      set: {}
+    - label: '10'
+      set:
+        true_plant.inertia_rotation_deg:
+        - 10.0
+        - -10.0
+        - 10.0
+    - label: '20'
+      set:
+        true_plant.inertia_rotation_deg:
+        - 20.0
+        - -20.0
+        - 20.0
+    - label: '40'
+      set:
+        true_plant.inertia_rotation_deg:
+        - 40.0
+        - -40.0
+        - 40.0
+  thrust:
+    path:
+    - true_plant.thruster.effectiveness
+    values:
+    - 0.5
+    - 0.7
+    - 0.85
+    - 1.0
+    - 1.15
+    - 1.3
+    - 1.5
+    baseline: 1.0
+    label: Thrust effectiveness
+    unit: '-'
+  wheels:
+    path:
+    - true_plant.wheels.effectiveness
+    values:
+    - 0.25
+    - 0.5
+    - 0.75
+    - 1.0
+    - 1.25
+    - 1.5
+    baseline: 1.0
+    label: Wheel effectiveness
+    unit: '-'
+  offset:
+    baseline: '0'
+    label: Thrust-line offset
+    levels:
+    - label: '0'
+      set: {}
+    - label: 0.5mm
+      set:
+        true_plant.thruster.offset_m:
+        - 0.0005
+        - 0.0
+        - 0.0
+    - label: 2mm
+      set:
+        true_plant.thruster.offset_m:
+        - 0.002
+        - 0.0
+        - 0.0
+    - label: 5mm
+      set:
+        true_plant.thruster.offset_m:
+        - 0.005
+        - 0.0
+        - 0.0
+design:
+  type: sweep
+controller_seeds:
+  mppi:
+  - 0
+  - 1
+summary:
+  metrics:
+  - settling_time_s
+  - trans_settling_time_s
+  - att_settling_time_s
+  - overshoot_fraction
+  - ss_mean_error_m
+  - ss_rms_error_m
+  - ss_rms_velocity_m_s
+  - iae_m_s
+  - ss_rms_att_error_arcsec
+  - ss_rms_rate_deg_s
+  - att_iae_deg_s
+  - peak_rate_deg_s
+  - rate_limit_excess_deg_s
+  - final_lateral_speed_m_s
+  - final_lateral_m
+  - thrust_weighted_err_deg
+  - peak_wheel_momentum_frac
+  - final_wheel_momentum_frac
+  - time_wheel_at_limit_s
+  - wheel_torque_rms_Nm
+  - wheel_sat_fraction
+  - impulse_N_s
+  - control_variation_N
+  - peak_abs_error_m
+execution:
+  workers: 12
+  chunk: 1
+  trajectories:
+    keep: baseline
+    stride: 4
+    replicates: 1
+  batch:
+  - pid
+  - lqr
+analysis:
+  envelope:
+    mass:
+    - 9.9
+    - 12.1
+    inertia:
+    - 0.9
+    - 1.1
+    thrust:
+    - 0.9
+    - 1.1
+    wheels:
+    - 0.9
+    - 1.1
+output: results/integrated/phase3a/D_plant
+reduced_run: false
+replications:
+  n: 1
+  seed: 0
+  vary_by_condition: false
+plots: []
