@@ -17,10 +17,12 @@ recovery (integrated model, restored attitude package).
 
 | Command | Collected | Passed | Failed | Skipped | Time |
 |---|---|---|---|---|---|
-| `python -m pytest` | 767 (28 slow deselected) | 767 | 0 | 0 | 299 s |
-| `python -m pytest -m slow` | 28 | 28 | 0 | 0 | 194 s |
+| `python -m pytest` | 767 (28 slow deselected) | 767 | 0 | 0 | 348 s |
+| `python -m pytest -m slow` | 28 | 28 | 0 | 0 | 159 s |
 
-Total 795 tests. The recovery added 230 items (5 slow): 159 restored attitude tests
+These runs were made after the last change of the recovery (stages R4 and R5 changed
+scripts and documents only, not the package or the tests; the fast run was made with
+other work on the machine). Total 795 tests. The recovery added 230 items (5 slow): 159 restored attitude tests
 (`tests/attitude/`) and 71 items in `test_integrated_plant.py`,
 `test_integrated_controllers.py` and `test_integrated_tuning.py` (26, 16 and 12 test
 functions, some parametrized). No test of the translational-only study was changed,

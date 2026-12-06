@@ -42,6 +42,25 @@ environment force.
 | [results/MANIFEST.md](results/MANIFEST.md) | which result folder belongs to which model; reused, reproduced and superseded results |
 | [docs/recovery_plan.md](docs/recovery_plan.md) | scope discrepancy and the plan of the recovery |
 
+## Results in brief
+
+From the corrected experiments of the eight frozen designs (21 datasets, 2432 simulated
+runs; [docs/recovery_results.md](docs/recovery_results.md)):
+
+- All eight designs complete the nominal maneuver (20° slew, 1 m, −10 mN) within 600 s.
+  Only the PID meets every objective; LQR, MPC and MPPI keep a steady position offset of
+  6 to 19 mm because they have no integral action and no disturbance estimate.
+- Under a constant torque the PID holds the attitude; the others show an offset
+  proportional to the torque, largest for MPPI.
+- MPC and MPPI thrust before the axis is aligned and leave 1.4 to 6.2 mm/s of lateral
+  speed that this spacecraft cannot remove.
+- On 32 held-out scenarios both PID designs and the ensemble MPC settle all of them, LQR
+  two thirds, MPPI about one in nine.
+- No design can stop without an opposing force, finish a 90° slew within 600 s, or hold
+  attitude once the wheels are full; these are limits of the actuator set.
+- Median update latencies on one shared host: 0.1 ms (PID, LQR), 11 to 13 ms (MPC), 91
+  to 93 ms (MPPI), against a 500 ms update interval. Measurements, not guarantees.
+
 ## Models in the repository
 
 | Model | Code | Role |
