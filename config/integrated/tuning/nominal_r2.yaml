@@ -9,6 +9,10 @@
 # MPPI: round 1 put its best designs at the edge of the ranges (smallest wheel noise,
 # fewest knots, most samples, largest temperature), so round 2 extends those ranges and
 # pins the round-1 selections as explicit candidates.
+# The MPPI computational settings are limited to a 10 s horizon and 8 rounds per update (as
+# in ensemble_r2.yaml): with 16 rounds or a 20 s horizon the searches and the experiments
+# that follow would have taken several hours on the available hosts. A compute limit of the
+# study, not a finding.
 name: nominal_r2
 control_file: config/integrated/control/nominal.yaml
 objective: config/integrated/tuning/objective.yaml
@@ -67,11 +71,11 @@ search:
       w_rate_limit: 76.80268332499408}
     space:
       horizon_s:
-        choices: [10.0, 20.0]
+        choices: [10.0]
       samples:
         choices: [256, 512, 1024]
       iterations:
-        choices: [8, 16]
+        choices: [8]
       noise_knots:
         choices: [2, 3, 4]
       sigma_wheel: {low: 0.0002, high: 0.005, scale: log}

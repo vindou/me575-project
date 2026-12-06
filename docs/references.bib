@@ -334,3 +334,43 @@
   isbn      = {0-13-040890-5},
   note      = {Describing-function analysis (Chapter 5), including the saturation nonlinearity (Section 5.2). Verified from the title page and contents.}
 }
+
+% --- added in the full-scope recovery (attitude and integrated model) -----------------
+
+@inproceedings{navabi2017fl,
+  author    = {Navabi, M. and Hosseini, M. R.},
+  title     = {Spacecraft Quaternion Based Attitude Input-Output Feedback Linearization Control Using Reaction Wheels},
+  booktitle = {2017 8th International Conference on Recent Advances in Space Technologies (RAST)},
+  pages     = {97--103},
+  year      = {2017},
+  publisher = {IEEE},
+  note      = {Source of the feedback-linearization attitude law, the four-wheel pyramid geometry and the benchmark case of config/attitude/navabi\_benchmark.yaml. The equations and the benchmark values were taken from the project's copy of the paper when the attitude model was first written (historical branch). Venue, date and pages verified in this recovery from a citing article's reference list (V3); no DOI was confirmed, so none is given.}
+}
+
+@book{markley2014fundamentals,
+  author    = {Markley, F. Landis and Crassidis, John L.},
+  title     = {Fundamentals of Spacecraft Attitude Determination and Control},
+  publisher = {Springer},
+  address   = {New York},
+  year      = {2014},
+  doi       = {10.1007/978-1-4939-0802-8},
+  note      = {Reference for quaternion kinematics, rigid-body dynamics with reaction wheels and attitude-control conventions. Bibliographic record as listed in the project's historical research notes (V3); the text was not re-read in this recovery.}
+}
+
+@misc{nasa_soa_gnc,
+  author       = {{NASA Small Spacecraft Systems Virtual Institute}},
+  title        = {State-of-the-Art of Small Spacecraft Technology, Chapter 5: Guidance, Navigation, and Control},
+  howpublished = {\url{https://www.nasa.gov/smallsat-institute/sst-soa/guidance-navigation-and-control/}},
+  note         = {Source of the reaction-wheel limits used in the model (Blue Canyon Technologies RWp015: 0.004 N m, 0.015 N m s), as recorded in the project's historical research notes (V3); the page was not re-fetched in this recovery.}
+}
+
+@article{wie1989quaternion,
+  author  = {Wie, Bong and Weiss, H. and Arapostathis, A.},
+  title   = {Quaternion Feedback Regulator for Spacecraft Eigenaxis Rotations},
+  journal = {Journal of Guidance, Control, and Dynamics},
+  volume  = {12},
+  number  = {3},
+  pages   = {375--380},
+  year    = {1989},
+  note    = {Classical quaternion-error feedback with rate damping, the family the attitude PID of this project belongs to. Existence, topic and year verified from citing papers (V3); volume, issue and pages are from memory and were NOT verified in this recovery.}
+}

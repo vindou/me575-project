@@ -6,6 +6,12 @@
 # explicit candidates. It reads the same train, validation and regulation sets and never
 # the test sets.
 # Run: python experiments/tune_ensemble.py config/integrated/tuning/ensemble_r2.yaml --no-write
+# MPPI: round 1 put its best designs at the edge of the ranges (smallest wheel noise,
+# fewest knots, most samples, largest temperature), so round 2 extends those ranges and
+# pins the round-1 selections as explicit candidates.
+# The MPPI computational settings are narrower here than in nominal_r2.yaml (horizon 10 s,
+# 8 rounds): with 16 rounds or a 20 s horizon one ensemble search would have taken several
+# hours on the available host. This is a compute limit of the study, not a finding.
 name: ensemble_r2
 control_file: config/integrated/control/ensemble.yaml
 objective: config/integrated/tuning/objective.yaml
@@ -53,3 +59,48 @@ search:
       full: {keep: 8}
       refine: {samples: 32, shrink: 0.3, scenarios: 4, keep: 6}
       finalists: 4
+  mppi:
+    batch: false
+    fixed: {update_interval_s: 0.5, first_iterations: 40, q_position: 1.0, w_momentum: 10.0}
+    candidates:
+    - {horizon_s: 10.0, samples: 512, iterations: 8, noise_knots: 2, sigma_wheel: 0.0036453742609128376,
+      sigma_thrust: 0.21014213575786184, final_sigma_fraction: 0.1368940677569991, temperature: 0.2684891265334249,
+      q_attitude: 0.2205845476079956, q_rate: 0.165897000983487, q_velocity: 0.011634902835756033, q_lateral: 49.444469084175836,
+      q_terminal_attitude: 8.95981421063517, q_terminal_rate: 0.6223834067180956, q_terminal_position: 38.6212709921633,
+      q_terminal_velocity: 0.12094657728718668, r_wheel: 0.004936720332140066, r_thrust: 0.0018738575272009843,
+      w_rate_limit: 76.80268332499408}
+    space:
+      horizon_s:
+        choices: [10.0]
+      samples:
+        choices: [256, 512, 1024]
+      iterations:
+        choices: [8]
+      noise_knots:
+        choices: [2, 3, 4]
+      sigma_wheel: {low: 0.0002, high: 0.005, scale: log}
+      sigma_thrust: {low: 0.05, high: 0.5, scale: log}
+      final_sigma_fraction: {low: 0.02, high: 0.5, scale: log}
+      temperature: {low: 0.05, high: 1.0, scale: log}
+      q_attitude: {low: 0.05, high: 5.0, scale: log}
+      q_rate: {low: 0.05, high: 3.0, scale: log}
+      q_velocity: {low: 0.005, high: 0.3, scale: log}
+      q_lateral: {low: 100.0, high: 3000.0, scale: log}
+      q_terminal_attitude: {low: 3.0, high: 100.0, scale: log}
+      q_terminal_rate: {low: 0.05, high: 30.0, scale: log}
+      q_terminal_position: {low: 0.2, high: 50.0, scale: log}
+      q_terminal_velocity: {low: 0.03, high: 3.0, scale: log}
+      r_wheel: {low: 0.0001, high: 0.03, scale: log}
+      r_thrust: {low: 0.0001, high: 0.01, scale: log}
+      w_rate_limit: {low: 30.0, high: 1000.0, scale: log}
+    stages:
+      broad: {samples: 60, scenarios: 4}
+      screen:
+      - {keep: 14, scenarios: 8}
+      full: {keep: 6}
+      refine: {samples: 20, shrink: 0.3, scenarios: 4, keep: 4}
+      finalists: 3
+    seeds:
+      search: [0]
+      finalist: [0]
+      validation: [1000]

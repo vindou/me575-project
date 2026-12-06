@@ -11,7 +11,7 @@ families: {nominal: config/integrated/control/nominal.yaml, ensemble: config/int
 factors:
   update_interval:
     path: controller.*.update_interval_s
-    values: [0.1, 0.25, 0.5, 1.0, 2.0, 4.0]
+    values: [0.1, 0.25, 0.5, 1.0, 2.0, 5.0]
     baseline: 0.5
     label: Update interval
     unit: s

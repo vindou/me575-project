@@ -1,8 +1,16 @@
 # Architecture
 
-The repository contains one model: a 1D point mass with a one-directional thruster
-([physical_model.md](physical_model.md)). The earlier attitude / reaction-wheel model
-was removed; it is in the git history (commit `3242dbf` and before).
+The repository contains three models that share one framework:
+
+| Model | Package | Document |
+|---|---|---|
+| Integrated: four reaction wheels and one thruster (the approved project) | `cubesat_sim/integrated/` | [integrated_model.md](integrated_model.md) |
+| Attitude only: rigid body and four wheels (literature benchmark) | `cubesat_sim/attitude/` | Section "Attitude-only package" below |
+| Translational only: 1D point mass with a one-directional thruster (reduced-order model; the study of Phases 1 to 4A) | `cubesat_sim/thruster1d.py`, `cubesat_sim/controllers/` | [physical_model.md](physical_model.md) |
+
+Most of this file describes the framework as built for the translational-only study
+(scenarios, controllers as pure functions, ensembles, declarative experiments). The
+section "Integrated model" at the end says how the integrated model plugs into it.
 
 ## Layout
 
@@ -340,3 +348,62 @@ parameterization and warm start, the annealed median-normalized MPPI, YAML
 configuration with validation, and `.npz` + JSON result files. The MPC and MPPI
 algorithms were ported, not rewritten; their plant, cost and state were replaced by the
 1D versions.
+
+## Integrated model
+
+A scenario file with `model: cubesat` is loaded by `cubesat_sim/integrated/scenario.py`
+instead of `cubesat_sim/config.py`. Everything downstream (ensembles, staged search,
+experiment runner, statistics) is the framework above and dispatches on the scenario
+type; no second framework exists.
+
+```
+cubesat_sim/integrated/
+  plant.py          SpacecraftParams, equations of motion, actuator limits, RK4, wheel
+                    allocation, torque authority, momentum capacity, linearization
+  scenario.py       CubesatScenario and CubesatReference from YAML; nominal and true plant
+  wrench.py         external forces and body torques (constant, sinusoid, pulse, random)
+  sensors.py        measurement noise and bias on r, v, q, omega, h
+  sim.py            closed-loop simulation (jit-compiled scan), single and batched
+  metrics.py        attitude, translation, coupling and actuator metrics; settling of both
+  objective.py      tuning objective (13 terms), characteristic times, classification
+                    objectives
+  ensembles.py      sampled variables of the integrated ensembles
+  benchmarking.py   update latency along a maneuver
+  viz.py            maneuver figure, animation
+  controllers/
+    common.py       attitude error, axial state, pointing gate, error limit
+    pid.py          quaternion-error PID + axial PID + gate
+    lqr.py          feedback-linearization LQR (calls cubesat_sim/attitude/controller.py)
+                    + discrete axial LQR + gate
+    horizon.py      plan, prediction model and cost shared by MPC and MPPI
+    mpc.py          L-BFGS shooting over wheels and thrust
+    mppi.py         annealed sampling over wheels and thrust
+```
+
+Points where the shared framework dispatches to the integrated model:
+
+| Framework module | What changes for `model: cubesat` |
+|---|---|
+| `cubesat_sim/config.py` (`load_scenario`) | the scenario is built by `integrated/scenario.py` |
+| `cubesat_sim/controllers/__init__.py` (`build_controller`) | a `SpacecraftParams` nominal model selects the registry of `integrated/controllers/` |
+| `cubesat_sim/ensembles.py` | variables, range checks and scenario construction from `integrated/ensembles.py` |
+| `cubesat_sim/tuning.py` | objective, regulation terms and their validation from `integrated/objective.py` |
+| `cubesat_sim/evaluation.py` | window metrics from `integrated/metrics.py` |
+| `cubesat_sim/runner.py` | outcome classes use the integrated objectives (`OBJECTIVES`) |
+| `run_sim.py` | prints the integrated metrics |
+
+Configuration lives under `config/integrated/` (plant, scenarios, control, tuning,
+ensembles, experiments) and results under `results/integrated/`
+([results/MANIFEST.md](../results/MANIFEST.md)). Scripts:
+`experiments/integrated_analysis.py`, `freeze_designs.py`, `tuning_summary.py`,
+`reduced_order_check.py`, `integrated_benchmark.py`, `integrated_audit.py`,
+`integrated_report.py`, `attitude_benchmark.py`.
+
+## Attitude-only package
+
+`cubesat_sim/attitude/` is the attitude model and controllers written earlier in the
+project (rigid body, four wheels, feedback-linearization LQR, PD, MPC, MPPI), restored
+from the git history with its tests (`tests/attitude/`, 159 tests) and notebooks
+(`notebooks/attitude/`). It is used for the literature benchmark
+(`experiments/attitude_benchmark.py`) and its feedback-linearization law is the attitude
+law of the integrated LQR family. It is otherwise independent of the integrated package.

@@ -83,8 +83,9 @@ and its output `results/integrated/analysis/`.
 - **Slew time against translation time.** A 20° error at 0.5 deg/s takes at least 40 s.
   During a slew without thrust the −10 mN force moves the spacecraft 0.73 m backwards
   and gives it 36 mm/s. The following translation then takes about 71 s at best, against
-  49 s from rest. The combined maneuver cannot be faster than about 80 s if the thruster
-  waits for alignment, so a 300 s run leaves room to settle.
+  49 s from rest. The combined maneuver takes about 111 s (40 s + 71 s) if the thruster
+  waits for alignment, so a 300 s run leaves room to settle. (An earlier version of this
+  line said 80 s, an arithmetic slip; no requirement value depends on it.)
 - **Pointing against lateral speed.** The translation needs about 5.8 N·s of thrust
   impulse in total over 300 s (0.01 N × 300 s for the hold plus the maneuver). At a
   constant pointing error of 30 arcsec (R8) that impulse leaves 0.08 mm/s, far inside

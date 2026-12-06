@@ -1,0 +1,102 @@
+{
+ "nominal/pid": {
+  "max_abs_position_difference_m": 0.0,
+  "max_abs_thrust_difference_N": 3.469446951953614e-18,
+  "max_attitude_error_arcsec": 0.0,
+  "metrics_1d": {
+   "settling_time_s": 48.300000000000004,
+   "overshoot_fraction": 0.0,
+   "ss_rms_error_m": 0.0004796001376881322,
+   "ss_mean_error_m": 0.00047954168804372035,
+   "iae_m_s": 19.11843020427317,
+   "impulse_N_s": 3.0000042248191243
+  },
+  "metrics_integrated": {
+   "settling_time_s": 48.300000000000004,
+   "overshoot_fraction": 0.0,
+   "ss_rms_error_m": 0.0004796001376881322,
+   "ss_mean_error_m": 0.00047954168804372035,
+   "iae_m_s": 19.11843020427317,
+   "impulse_N_s": 3.0000042248191243
+  },
+  "metrics_stored": {
+   "settling_time_s": 48.300000000000004,
+   "overshoot_fraction": 0.0,
+   "ss_rms_error_m": 0.0004796001376881322,
+   "ss_mean_error_m": 0.00047954168804372035,
+   "iae_m_s": 19.11843020427317,
+   "impulse_N_s": 3.0000042248191243
+  }
+ },
+ "nominal/lqr": {
+  "max_abs_position_difference_m": 0.0,
+  "max_abs_thrust_difference_N": 3.469446951953614e-18,
+  "max_attitude_error_arcsec": 0.0,
+  "metrics_1d": {
+   "settling_time_s": 46.95,
+   "overshoot_fraction": 0.0,
+   "ss_rms_error_m": 0.010380424801804757,
+   "ss_mean_error_m": 0.010380424801531472,
+   "iae_m_s": 21.039467444436433,
+   "impulse_N_s": 3.000000009687879
+  },
+  "metrics_integrated": {
+   "settling_time_s": 46.95,
+   "overshoot_fraction": 0.0,
+   "ss_rms_error_m": 0.010380424801804757,
+   "ss_mean_error_m": 0.010380424801531472,
+   "iae_m_s": 21.039467444436433,
+   "impulse_N_s": 3.000000009687879
+  },
+  "metrics_stored": {
+   "settling_time_s": 46.95,
+   "overshoot_fraction": 0.0,
+   "ss_rms_error_m": 0.010380424801804757,
+   "ss_mean_error_m": 0.010380424801531472,
+   "iae_m_s": 21.039467444436433,
+   "impulse_N_s": 3.000000009687879
+  }
+ },
+ "ensemble/pid": {
+  "max_abs_position_difference_m": 0.0,
+  "max_abs_thrust_difference_N": 1.734723475976807e-18,
+  "max_attitude_error_arcsec": 0.0,
+  "metrics_1d": {
+   "settling_time_s": 143.20000000000002,
+   "overshoot_fraction": 0.0,
+   "ss_rms_error_m": 0.0036811906826566764,
+   "ss_mean_error_m": 0.0036712844526748498,
+   "iae_m_s": 37.14721987617899,
+   "impulse_N_s": 3.0000799818878727
+  },
+  "metrics_integrated": {
+   "settling_time_s": 143.20000000000002,
+   "overshoot_fraction": 0.0,
+   "ss_rms_error_m": 0.0036811906826566764,
+   "ss_mean_error_m": 0.0036712844526748498,
+   "iae_m_s": 37.14721987617899,
+   "impulse_N_s": 3.0000799818878727
+  }
+ },
+ "ensemble/lqr": {
+  "max_abs_position_difference_m": 0.0,
+  "max_abs_thrust_difference_N": 1.214306433183765e-17,
+  "max_attitude_error_arcsec": 0.0,
+  "metrics_1d": {
+   "settling_time_s": 177.3,
+   "overshoot_fraction": 0.0,
+   "ss_rms_error_m": 0.015489235784162345,
+   "ss_mean_error_m": 0.015488292764283653,
+   "iae_m_s": 38.800168311542095,
+   "impulse_N_s": 3.000039247388591
+  },
+  "metrics_integrated": {
+   "settling_time_s": 177.3,
+   "overshoot_fraction": 0.0,
+   "ss_rms_error_m": 0.015489235784162345,
+   "ss_mean_error_m": 0.015488292764283653,
+   "iae_m_s": 38.800168311542095,
+   "impulse_N_s": 3.0000392473885906
+  }
+ }
+}

@@ -6,7 +6,10 @@ Usage:
     python experiments/freeze_designs.py --check    # verify the files against the record
 
 For each family (nominal, ensemble) the selected settings of every controller are read
-from results/integrated/tuning/<family>/<controller>.json and stored in
+from results/integrated/tuning/<family>/<controller>.json, or from the second-round report
+results/integrated/tuning/<family>_r2/<controller>.json where a second round was run
+(MPC and MPPI; docs/integrated_tuning.md) and its selection scored better on the same
+validation and regulation sets, and stored in
 config/integrated/control/<family>.yaml. config/integrated/control/frozen.json records the
 SHA-256 of each control file and of each design's settings (canonical JSON), and the
 search report each design came from. Experiments load the control files and never retune.
@@ -35,6 +38,18 @@ def digest(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
 
 
+def report_path(family, name):
+    """The report a design is taken from. Where a second search round was run, the round
+    whose selected design has the lower selection objective (validation + regulation, the
+    same scenario sets and seeds in both rounds) provides the design."""
+    paths = [p for p in (TUNING / family / f"{name}.json", TUNING / f"{family}_r2" / f"{name}.json")
+             if p.is_file()]
+    def score(path):
+        selected = json.loads(path.read_text())["selected"]
+        return float("inf") if selected is None else selected["selection_objective"]
+    return min(paths, key=score)
+
+
 def record():
     out = {"families": {}}
     for family in FAMILIES:
@@ -44,7 +59,7 @@ def record():
             "file": path.relative_to(ROOT).as_posix(),
             "file_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             "designs": {name: {"settings_sha256": digest(controllers[name]),
-                               "report": f"results/integrated/tuning/{family}/{name}.json"}
+                               "report": report_path(family, name).relative_to(ROOT).as_posix()}
                         for name in NAMES if name in controllers}}
     return out
 
@@ -71,7 +86,7 @@ def main():
     for family in FAMILIES:
         selected = {}
         for name in NAMES:
-            report = json.loads((TUNING / family / f"{name}.json").read_text())
+            report = json.loads(report_path(family, name).read_text())
             if report["selected"] is None:
                 raise SystemExit(f"{family}/{name}: the search selected no design")
             selected[name] = report["selected"]["settings"]

@@ -39,3 +39,4 @@ results/integrated/**/trajectories/
 results/integrated/tuning/**/*_runs.jsonl
 results/integrated/**/*.log
 !results/attitude_benchmark/
+!results/MANIFEST.md

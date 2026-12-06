@@ -308,14 +308,11 @@ def figure_plant(root, out, catalog, missing, summary):
             x = number(item[0])
             return x if math.isfinite(x) else float(str(item[0]).replace("mm", "") or 0)
         for level, cond in sorted(levels.items(), key=key):
-            if cond in seen and r is not None and level != base[column]:
-                continue
-            tag = f"{name} {level}{unit}"
             if cond in seen:
                 continue
             seen.add(cond)
             conditions.append(cond)
-            labels.append("baseline" if level == base[column] else tag)
+            labels.append("baseline" if level == base[column] else f"{name} {level}{unit}")
     with viz.ieee_style():
         fig, axes = viz.figure(1, 1, width="double", height=3.2)
         Z = outcome_matrix(axes[0, 0], rows, conditions, labels)

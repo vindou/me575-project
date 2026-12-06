@@ -21,7 +21,11 @@ Without thrust only the axial position and velocity and the attitude are control
 
 | design | loop | spectral radius | gain factor range (stable) | largest stable update interval [s] | radius at 0.8 h_max | worst radius, inertia and wheel effectiveness +/-10 % | +/-30 % |
 |---|---|---|---|---|---|---|---|
-| nominal/pid | attitude | 0.9742 | 0.07943282347242814 to 6.839116472814287 | 3.4353395179144663 | 0.9761 | 0.9748 | 0.9753 |
-| nominal/pid | axial | 0.9997 | <0.001 to 3.589219346450052 | 1.7951200216246583 | | | |
-| nominal/lqr | attitude | 0.8881 | <0.001 to 8.912509381337454 | 4.4477961803756765 | 0.8893 | 0.9425 | 0.9625 |
-| nominal/lqr | axial | 0.9845 | <0.001 to 1.9724227361148534 | 0.9890713369100255 | | | |
+| nominal/pid | attitude | 0.9742 | 0.0794 to 6.84 | 3.44 | 0.9761 | 0.9748 | 0.9753 |
+| nominal/pid | axial | 0.9997 | <0.001 to 3.59 | 1.8 | | | |
+| nominal/lqr | attitude | 0.8881 | <0.001 to 8.91 | 4.45 | 0.8893 | 0.9425 | 0.9625 |
+| nominal/lqr | axial | 0.9845 | <0.001 to 1.97 | 0.989 | | | |
+| ensemble/pid | attitude | 0.9423 | 0.0716 to 3.09 | 1.55 | 0.9475 | 0.9451 | 0.9474 |
+| ensemble/pid | axial | 0.9999 | <0.001 to 1.84 | 0.92 | | | |
+| ensemble/lqr | attitude | 0.6820 | <0.001 to 3.13 | 1.57 | 0.6905 | 0.8467 | 0.9021 |
+| ensemble/lqr | axial | 0.9874 | <0.001 to 2 | 0.996 | | | |

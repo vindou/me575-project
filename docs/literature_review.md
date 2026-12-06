@@ -269,3 +269,25 @@ Note: if $\lvert F_d\rvert$ is reduced to an environmental value while the thrus
 8. **Constant, known-sign disturbance.** Real disturbances vary with attitude, solar activity (density changes by a factor of ~30 between low and high short-term activity at 400 km, Table G-4), position (CW) and time, and are three to five orders of magnitude smaller than the baseline $F_d$.
 9. **No actuator faults.** The flight record for this class of propulsion includes under-performing thrusters (Lunar Flashlight), leaks (MarCO-B) and propellant depletion (CPOD) [LITERATURE, V2] [@nasa_soa_propulsion; @nasa_cpod; @nasa_lunar_flashlight].
 10. **Source-quality limits of this review.** The NASA state-of-the-art product rows are V2 (summarizer-extracted, final ~30 % of the page not read) and the report itself does not independently verify vendor values. MarCO's 13.5 kg is tertiary. $C_d = 2.2$ and surface reflectivity are assumptions without a retrieved source. No verified number was found for air-bearing table residual acceleration, plume impingement force, Seeker thruster thrust, or closed-loop position accuracy of Astrobee/SPHERES controllers.
+
+## 10. Addendum for the integrated model (full-scope recovery)
+
+The review above was written for the one-dimensional thruster benchmark. The approved
+project also has an attitude subsystem with four reaction wheels, restored in the
+full-scope recovery (`docs/recovery_plan.md`). This addendum lists the sources that
+subsystem rests on and how far each was verified. It is not a new literature survey.
+
+| Source | Used for | Verification |
+|---|---|---|
+| Navabi and Hosseini [@navabi2017fl] | feedback-linearization attitude law, four-wheel pyramid, benchmark case (60 kg, J = diag(4, 4, 3) kg·m², target Euler angles [10, −30, 40]°, Q = 0.1 I, R = 100 I) | equations and values taken from the project's copy when the attitude model was written; venue and pages V3; the LQR gains of the benchmark (0.0316, 0.2535) are reproduced by this project's code to four decimals (`results/attitude_benchmark/navabi.json`) |
+| Markley and Crassidis [@markley2014fundamentals] | quaternion and rigid-body conventions | V3 (record only) |
+| NASA state of the art, GNC chapter [@nasa_soa_gnc] | wheel torque and momentum limits (BCT RWp015) | V3 (historical research notes) |
+| Wie, Weiss and Arapostathis [@wie1989quaternion] | classical quaternion feedback, the family of the attitude PID | V3, pages not verified |
+
+What is **not** supported by a source and is a project assumption: the inertia (uniform
+box), the 0.5 deg/s slew-rate limit, the 30 and 60 arcsec pointing figures, the 1 mm/s
+lateral-speed objective, the thrust direction and the zero thrust-line offset, the
+disturbance-torque levels of the experiments, and all sensor-noise levels
+(`docs/requirements.md`). CanX-4/-5 slewing before each thrust and inhibiting thrust
+above a pointing error of 6° [@roth2016canx45] (Section 9, item 3) is the closest
+published practice to the pointing gate used by the PID and LQR families here.

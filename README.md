@@ -1,4 +1,130 @@
-# ME 575 project: 1D CubeSat position control with a one-directional thruster
+# ME 575 project: 6U CubeSat with four reaction wheels and one thruster
+
+A 6U CubeSat (11 kg) is controlled by **four reaction wheels** (attitude) and **one
+body-fixed thruster that pushes in one direction only** (translation). The direction of
+the thrust in space is set by the attitude, so the two control problems are coupled: the
+spacecraft has to point before it can move, and thrust delivered while it points the
+wrong way leaves a lateral velocity that no actuator can remove.
+
+Four controller families command all five actuators and are compared on the same
+simulated maneuvers:
+
+| Controller | Attitude | Translation | Coupling |
+|---|---|---|---|
+| PID | quaternion-error PID with a slew-rate limit | axial PID | pointing gate on the thrust |
+| LQR | feedback-linearization LQR (after Navabi and Hosseini) | discrete axial LQR, no integral state | pointing gate on the thrust |
+| MPC | one nonlinear shooting problem over wheels and thrust (L-BFGS) | same problem | prediction model and cost |
+| MPPI | one annealed sampling problem over wheels and thrust | same problem | prediction model and cost |
+
+Each family is tuned twice, on the nominal maneuver and on an ensemble of scenarios,
+which gives eight frozen designs. The controllers know the nominal model, the reference
+and the measured state. They are never told the external force or torque or the true
+plant parameters.
+
+**Everything in this repository is numerical simulation.** There is no hardware, and no
+result is a statement about flight readiness or six-degree-of-freedom controllability.
+The constant −10 mN force used in the benchmark is a hypothetical condition that gives
+the one-directional thruster something to brake against; it is not an orbital
+environment force.
+
+## Where to start
+
+| Document | Content |
+|---|---|
+| [docs/project_reference.md](docs/project_reference.md) | **Consolidated technical reference of the integrated study.** Start here |
+| [docs/recovery_report.md](docs/recovery_report.md) | what the full-scope recovery did, what it found, what it superseded |
+| [docs/integrated_model.md](docs/integrated_model.md) | equations of motion, parameters, actuator limits, what the actuators cannot do |
+| [docs/integrated_controllers.md](docs/integrated_controllers.md) | the four controller families and their derivations; what can be said about stability |
+| [docs/requirements.md](docs/requirements.md) | frozen requirements and benchmark objectives; hard limits against soft penalties |
+| [docs/integrated_tuning.md](docs/integrated_tuning.md) | objective, scenario ensembles, search, frozen designs |
+| [docs/recovery_methodology.md](docs/recovery_methodology.md) | how the experiments compare the designs (written before the runs) |
+| [docs/recovery_results.md](docs/recovery_results.md) | tuning, disturbance, plant, noise, generalization and computation results |
+| [results/MANIFEST.md](results/MANIFEST.md) | which result folder belongs to which model; reused, reproduced and superseded results |
+| [docs/recovery_plan.md](docs/recovery_plan.md) | scope discrepancy and the plan of the recovery |
+
+## Models in the repository
+
+| Model | Code | Role |
+|---|---|---|
+| Integrated (wheels and thruster) | `cubesat_sim/integrated/` | the approved project |
+| Attitude only (rigid body and four wheels) | `cubesat_sim/attitude/` | literature benchmark of the feedback-linearization law |
+| Translational only (1D thruster) | `cubesat_sim/thruster1d.py` and the top-level controllers | reduced-order model along the positioning axis; the study of Phases 1 to 4A |
+
+The translational-only study came first and treated the attitude as fixed and aligned.
+Its results are kept unchanged and are valid for the one-axis model; the lower half of
+this file describes it.
+
+## Setup
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+
+Developed and tested with Python 3.14. Everything runs on the CPU in double precision.
+
+## Run the integrated model
+
+    python run_sim.py config/integrated/scenarios/nominal_combined.yaml --controller pid
+    python run_sim.py config/integrated/scenarios/nominal_combined.yaml --controller mpc
+    marimo edit notebooks/attitude/view_run.py            # attitude-only model, interactive
+
+## Reproduce the integrated study
+
+    python -m pytest                                      # fast tests
+    python -m pytest -m "slow or not slow"                # all tests
+
+    # scenario sets (recorded in config/integrated/ensembles/)
+    python experiments/make_ensembles.py config/integrated/ensembles/recovery.yaml
+    python experiments/make_ensembles.py config/integrated/ensembles/nominal.yaml
+
+    # searches (resumable; MPC and MPPI take hours on 12 cores)
+    python experiments/tune_ensemble.py config/integrated/tuning/nominal.yaml --no-write
+    python experiments/tune_ensemble.py config/integrated/tuning/ensemble.yaml --no-write
+    python experiments/tune_ensemble.py config/integrated/tuning/nominal_r2.yaml --no-write
+    python experiments/tune_ensemble.py config/integrated/tuning/ensemble_r2.yaml --no-write
+    python experiments/freeze_designs.py                  # control files and frozen.json
+    python experiments/freeze_designs.py --check          # verify them against the reports
+    python experiments/tuning_summary.py
+
+    # analysis and benchmarks that need no search
+    python experiments/integrated_analysis.py             # authority, controllability, sampled-data stability
+    python experiments/attitude_benchmark.py              # Navabi and Hosseini benchmark
+    python experiments/reduced_order_check.py             # the integrated loop reproduces the 1D results
+
+    # experiments (hours on 12 cores, mostly MPC and MPPI; resumable)
+    python experiments/run_experiment.py config/integrated/experiments/*.yaml --workers 12 --no-figures
+    # timing: alone on one machine; never compare hosts
+    python experiments/integrated_benchmark.py
+    python experiments/integrated_audit.py                # dataset integrity
+    python experiments/integrated_report.py               # tables, figures, catalog
+
+The frozen control files, the scenario sets and the search reports are in the
+repository, so every step after the searches can be run directly. Searches are seeded
+and the simulations are deterministic on one machine; across machines and library
+versions floating-point differences can change which candidate wins a close search.
+Timing results depend on the host.
+
+## Configuration of the integrated study
+
+- `config/integrated/plant/cubesat_6u.yaml`: mass, inertia, wheel geometry and limits,
+  thruster.
+- `config/integrated/scenarios/*.yaml`: nominal combined, attitude-only,
+  translation-only and off-axis maneuvers.
+- `config/integrated/control/{nominal,ensemble}.yaml`, `frozen.json`: the eight frozen
+  designs and their hashes.
+- `config/integrated/tuning/*.yaml`: objective, search spaces, budgets (two rounds).
+- `config/integrated/ensembles/`: ranges and recorded training, validation, regulation
+  and held-out test sets.
+- `config/integrated/experiments/*.yaml`: the 21 experiment specifications.
+
+---
+
+## Historical: the translational-only study (Phases 1 to 4A)
+
+The rest of this file is the README of the one-axis study, kept for reproduction. In
+that study a point mass moves along one axis, the attitude is assumed fixed and aligned,
+and the controllers command the thruster only.
+
 
 A point mass (11 kg, 6U-class) moves along one axis. Its single thruster pushes in the
 positive direction only, between 0 and 0.1 N. A constant external force of −10 mN
@@ -46,7 +172,7 @@ Two design families are kept side by side, both loaded through the same factory:
 | nominal (Phase 1) | `config/control/matched.yaml`, `config/control/multirate.yaml` | the nominal scenario |
 | ensemble (Phase 2A) | `config/control/ensemble_matched.yaml` | 32 training scenarios, selected on 32 validation and 8 long-duration scenarios |
 
-## Documentation
+### Documentation
 
 | Document | Content |
 |---|---|
@@ -67,12 +193,12 @@ Two design families are kept side by side, both loaded through the same factory:
 | [docs/phase3c_methodology.md](docs/phase3c_methodology.md) | Phase 3C: frozen methodology for the computation, update-interval and sensitivity experiments, written before the runs; corrections found afterwards in its last section |
 | [docs/phase3c_analysis.md](docs/phase3c_analysis.md) | Phase 3C: derivations (operation counts, stability limits of the sampled loop, receding-horizon offset, optimality gap, MPPI weights) |
 | [docs/phase3c_results.md](docs/phase3c_results.md) | Phase 3C: timing, stability and sensitivity results, hypotheses, limitations |
-| [docs/project_reference.md](docs/project_reference.md) | **Phase 4A: consolidated technical reference for the final report** (all phases cross-checked, figure and table catalog, report outline, questions and answers, known inconsistencies, resource index). Start here |
+| [docs/project_reference_translational_only.md](docs/project_reference_translational_only.md) | Phase 4A: consolidated reference of the translational-only study (historical) |
 | [docs/literature_review.md](docs/literature_review.md), [docs/references.bib](docs/references.bib) | sources for parameters and methods |
 | [docs/architecture.md](docs/architecture.md) | code structure and interfaces |
 | [docs/verification.md](docs/verification.md) | test suite, what it covers, last recorded run |
 
-## Setup
+### Setup
 
     python3 -m venv .venv
     source .venv/bin/activate
@@ -80,7 +206,7 @@ Two design families are kept side by side, both loaded through the same factory:
 
 Developed and tested with Python 3.14. Everything runs on the CPU in double precision.
 
-## Run one controller
+### Run one controller
 
     python run_sim.py --controller pid
     python run_sim.py config/scenarios/nominal_multirate.yaml --controller mpc
@@ -100,7 +226,7 @@ result = simulate(scenario, controller)
 print(result_metrics(result)["settling_time_s"])
 ```
 
-## Reproduce Phase 1
+### Reproduce Phase 1
 
     python -m pytest                                              # fast tests
     python -m pytest -m "slow or not slow"                        # all tests
@@ -110,7 +236,7 @@ print(result_metrics(result)["settling_time_s"])
     python experiments/investigate.py                             # explanatory checks
     marimo edit notebooks/compare_controllers.py                  # interactive comparison
 
-## Reproduce Phase 2A
+### Reproduce Phase 2A
 
     python experiments/make_ensembles.py                          # scenario sets (recorded in config/ensembles/phase2a/)
     python experiments/mppi_sampling_check.py                     # MPPI sampling sufficiency check
@@ -128,7 +254,7 @@ and the simulations are deterministic on one machine; across machines and librar
 versions, floating-point differences can change which candidate wins a close search.
 Timing results depend on the host.
 
-## Controlled experiments (Phase 2B)
+### Controlled experiments (Phase 2B)
 
 Robustness, sensitivity and computational studies are YAML files run by one script; the
 controller designs are fixed.
@@ -147,7 +273,7 @@ repository under `results/experiments/*_reduced/`. These templates were not run 
 full: the full studies were run from the Phase 3A, 3B and 3C experiment files (sections
 below), which supersede them. See [docs/experiments.md](docs/experiments.md).
 
-## Phase 3A experiments
+### Phase 3A experiments
 
     # the canonical family comparison (the Phase 2A evaluation with the final code)
     python experiments/evaluate_designs.py config/evaluation/phase3a_canonical.yaml --workers 12
@@ -163,7 +289,7 @@ Datasets are in `results/phase3a/<experiment>/`, the report tables (CSV and LaTe
 figures (PDF, SVG, PNG) and `numbers.json` in `results/phase3a/report/`. See
 [docs/phase3a_results.md](docs/phase3a_results.md).
 
-## Phase 3B experiments
+### Phase 3B experiments
 
 Measurement noise (G, H, I), maneuver generalization (J, J2, K), combined uncertainty
 (L, M) and two diagnostics (N1, N2); 12 696 runs, about 20 core-hours.
@@ -178,7 +304,7 @@ Datasets are in `results/phase3b/<experiment>/`, tables, figures and `numbers.js
 `results/phase3b/report/figures/report_*.pdf`. See
 [docs/phase3b_results.md](docs/phase3b_results.md).
 
-## Phase 3C experiments
+### Phase 3C experiments
 
 Timing benchmark (N), update interval and sampled-data stability (O), MPC horizon (P) and
 iteration budget (Q), MPPI samples (R), MPPI horizon, rounds and temperature (S);
@@ -200,7 +326,7 @@ lives in `config/control/phase3c/`. Measured times are wall-clock samples on a
 general-purpose operating system and give no real-time guarantee. See
 [docs/phase3c_results.md](docs/phase3c_results.md).
 
-## Configuration
+### Configuration
 
 - `config/plant/cubesat_6u.yaml`: mass, thrust limit, thrust effectiveness.
 - `config/scenarios/*.yaml`: one experiment condition each: nominal and true plant,
@@ -219,7 +345,8 @@ general-purpose operating system and give no real-time guarantee. See
 
 Unknown keys and invalid values are rejected with a message naming the key.
 
-## Earlier model
+### Earlier model
 
-The repository previously held a 3D attitude model with reaction wheels. It was removed
-in this phase; it remains available in the git history up to commit `3242dbf`.
+Phase 1 removed a 3D attitude model with reaction wheels from the repository (history up
+to commit `3242dbf`). The full-scope recovery restored it in `cubesat_sim/attitude/` and
+`tests/attitude/`; see the top of this file.

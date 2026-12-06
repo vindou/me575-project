@@ -127,6 +127,68 @@
    },
    "axial_max_update_interval_s": 0.9890713369100255,
    "axial_steady_offset_m_at_10mN": 0.014681497491400481
+  },
+  "ensemble/pid": {
+   "attitude_gains_per_unit_inertia": {
+    "kp": 0.47532916498939487,
+    "ki": 0.03886030196577376,
+    "kd": 1.2813592070261717
+   },
+   "axial_gains": {
+    "Kp": 0.4936016990018586,
+    "Ki": 7.370721904177826e-05,
+    "Kd": 23.791667142609107
+   },
+   "attitude_spectral_radius": 0.9423099811379773,
+   "attitude_slowest_time_constant_s": 8.414534784520486,
+   "attitude_gain_margin": {
+    "stable_at_nominal": true,
+    "gain_factor_low": 0.07161434102129022,
+    "gain_factor_high": 3.090295432513587
+   },
+   "attitude_max_update_interval_s": 1.551726460484956,
+   "attitude_spectral_radius_at_0.8_h_max": 0.9474575472097171,
+   "attitude_worst_spectral_radius_inertia_10pct": 0.9451222862137518,
+   "attitude_worst_spectral_radius_inertia_30pct": 0.9474099670731742,
+   "axial_spectral_radius": 0.9999247921084,
+   "axial_gain_margin": {
+    "stable_at_nominal": true,
+    "gain_factor_low": null,
+    "gain_factor_high": 1.8407720014689544
+   },
+   "axial_max_update_interval_s": 0.9195777484194351,
+   "axial_steady_offset_m_at_10mN": null
+  },
+  "ensemble/lqr": {
+   "attitude_gains_per_unit_inertia": {
+    "kp": 0.8049821387699032,
+    "ki": 0.0,
+    "kd": 1.2710840052322692
+   },
+   "axial_gains": {
+    "Kp": 0.551874768097841,
+    "Ki": 0.0,
+    "Kd": 22.01463978743713
+   },
+   "attitude_spectral_radius": 0.6819683018514154,
+   "attitude_slowest_time_constant_s": 1.3062603032507116,
+   "attitude_gain_margin": {
+    "stable_at_nominal": true,
+    "gain_factor_low": null,
+    "gain_factor_high": 3.1260793671239515
+   },
+   "attitude_max_update_interval_s": 1.5724170376603257,
+   "attitude_spectral_radius_at_0.8_h_max": 0.6905464842443609,
+   "attitude_worst_spectral_radius_inertia_10pct": 0.8467144088710639,
+   "attitude_worst_spectral_radius_inertia_30pct": 0.902055401907576,
+   "axial_spectral_radius": 0.9873857746692316,
+   "axial_gain_margin": {
+    "stable_at_nominal": true,
+    "gain_factor_low": null,
+    "gain_factor_high": 1.9952623149688793
+   },
+   "axial_max_update_interval_s": 0.9956435938778321,
+   "axial_steady_offset_m_at_10mN": 0.018120052914300147
   }
  }
 }

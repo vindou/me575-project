@@ -1,3 +1,14 @@
+> **HISTORICAL DOCUMENT: translational-only study (Phases 1 to 4A).**
+> This reference describes the one-axis thruster model only. The approved project also
+> has four reaction wheels for attitude control, which this study did not model; the
+> attitude orientation that sets the thrust direction was assumed fixed and aligned. The
+> current reference for the full system is [project_reference.md](project_reference.md).
+> The numbers below are valid results **for the one-dimensional model** and are kept
+> unchanged; `results/MANIFEST.md` says which of them the integrated study reproduces,
+> which it supersedes and which remain valid only as reduced-order results. The file was
+> named `docs/project_reference.md` until the full-scope recovery
+> (`docs/recovery_plan.md`).
+
 # Project reference: one-axis CubeSat positioning with one-directional thrust
 
 Technical consolidation of Phases 1 to 3C (Phase 4A). This is the team's reference for

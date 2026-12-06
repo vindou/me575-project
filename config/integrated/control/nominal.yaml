@@ -25,3 +25,22 @@ controllers:
     att_q_rate: 0.003760571943313265
     max_rate_deg_s: 0.42159585436041297
     thrust_gate_deg: 0.8837196077425261
+  mpc:
+    update_interval_s: 0.5
+    first_iterations: 50
+    q_position: 1.0
+    w_momentum: 10.0
+    horizon_s: 10.0
+    iterations: 40
+    wheel_scale: 0.0033132118885290445
+    q_attitude: 0.5101464231755825
+    q_rate: 0.28253451700770205
+    q_velocity: 0.2459381300191958
+    q_lateral: 992.7586164338398
+    q_terminal_attitude: 3.5190126272112465
+    q_terminal_rate: 0.06125960879936264
+    q_terminal_position: 1.4834715814230417
+    q_terminal_velocity: 0.4390290888997714
+    r_wheel: 0.006652115880305422
+    r_thrust: 0.0009161214646961375
+    w_rate_limit: 601.196867799947
