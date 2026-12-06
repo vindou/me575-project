@@ -1,0 +1,27 @@
+# Controller settings selected by experiments/tune_ensemble.py
+# from config/integrated/tuning/nominal.yaml (last update 2026-12-05).
+# These are fixed designs: robustness experiments load this file and do not retune.
+# Search records: results/integrated/tuning/nominal/. Method: docs/integrated_tuning.md.
+controllers:
+  pid:
+    update_interval_s: 0.5
+    anti_windup: true
+    att_wn_rad_s: 0.3624926100375011
+    att_zeta: 0.7320012109047676
+    att_integral_rad_s: 0.051366477731682444
+    max_rate_deg_s: 0.45101636931913536
+    thrust_gate_deg: 0.5039069173843479
+    Kp: 0.38652173430313336
+    Ki: 0.0002161731578722928
+    Kd: 12.236732612454572
+  lqr:
+    update_interval_s: 0.5
+    bryson:
+      force_N: 0.1
+      position_m: 0.0057367659467026065
+      velocity_m_s: 0.00017927837267395024
+    att_R: 1.0
+    att_q_error: 0.009605494573895876
+    att_q_rate: 0.003760571943313265
+    max_rate_deg_s: 0.42159585436041297
+    thrust_gate_deg: 0.8837196077425261

@@ -1,0 +1,31 @@
+{
+ "plant": "config/attitude/navabi_benchmark.yaml",
+ "control": "config/attitude/control/navabi_benchmark.yaml",
+ "controllers": {
+  "fl_lqr": {
+   "initial_error_deg": 52.5954,
+   "final_error_deg": 0.036679313568454185,
+   "settling_time_2pct_s": 33.9,
+   "peak_rate_deg_s": 4.153663237754071,
+   "peak_wheel_torque_Nm": 0.07049351075837074,
+   "peak_wheel_momentum_Nms": 0.1823851852110511,
+   "angular_momentum_drift_Nms": 4.602741507868935e-16
+  },
+  "pd": {
+   "initial_error_deg": 52.5954,
+   "final_error_deg": 0.034729684334297385,
+   "settling_time_2pct_s": 33.54,
+   "peak_rate_deg_s": 4.175242619368081,
+   "peak_wheel_torque_Nm": 0.07062998999111514,
+   "peak_wheel_momentum_Nms": 0.18333272459668018,
+   "angular_momentum_drift_Nms": 3.7980541443560803e-16
+  }
+ },
+ "lqr_gains": {
+  "K1": 0.031622776601684104,
+  "K2": 0.2534670653228322,
+  "paper_K1": 0.0316,
+  "paper_K2": 0.2535,
+  "match_to_4_decimals": true
+ }
+}

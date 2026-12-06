@@ -238,7 +238,9 @@ def run_experiment(source, *, reduced=False, workers=None, output=None, echo=Non
             row = {**row, "status": record["status"], **metrics,
                    "wall_s": record["wall_s"], "cached": record["cached"], "key": key}
             row["failed"] = stats.is_failed(row)
-            row.update(stats.classify(row))
+            # runs of the integrated model have their own objectives (attitude, lateral)
+            cubesat = request.scenarios[j].get("model") == "cubesat"
+            row.update(stats.classify(row, integrated_objectives() if cubesat else None))
             if key in seen:
                 log("duplicate_run", run_id=row["run_id"], same_as=seen[key])
             seen.setdefault(key, row["run_id"])
@@ -293,3 +295,8 @@ def load_dataset(folder):
             "conditions": json.loads((folder / "conditions.json").read_text()),
             "provenance": json.loads((folder / "provenance.json").read_text()),
             "latency": read_csv(latency) if latency.is_file() else []}
+
+
+def integrated_objectives():
+    from .integrated.objective import OBJECTIVES
+    return OBJECTIVES

@@ -34,7 +34,30 @@ def main():
     # a specification may give ranges per split, and name recorded sets that the new
     # ones must be separate from (no shared seed, id, operating point or noise seed)
     others = [ensembles.load_ensemble(path) for path in spec.get("separate_from", ())]
-    ensembles.check_separate(*others, *made.values())
+    if spec.get("separate", True):        # one-scenario nominal sets share the anchor
+        ensembles.check_separate(*others, *made.values())
+
+    if next(iter(made.values())).get("model") == "cubesat":
+        from cubesat_sim.integrated.objective import characteristic_times
+        lines = [f"# Scenario ensembles ({spec_path.as_posix()})", "",
+                 "Derived quantities of every scenario (true plant and force): the time "
+                 "T_char = T_slew + T_trans of the strategy 'slew at the rate limit, then "
+                 "translate in minimum time' (cubesat_sim/integrated/objective.py), the "
+                 "initial attitude error and the largest initial wheel momentum.", "",
+                 "| split | scenarios | duration [s] | T_char min [s] | T_char median [s] | "
+                 "T_char max [s] | attitude error max [deg] | wheel momentum max [h_max] |",
+                 "|---|---|---|---|---|---|---|---|"]
+        for name, ensemble in made.items():
+            t = [characteristic_times(s)["characteristic_time_s"]
+                 for s in ensembles.scenarios_of(ensemble)]
+            rows = ensemble["scenarios"]
+            lines.append(f"| {name} | {len(t)} | {ensemble['duration_s']:.0f} | {min(t):.1f} | "
+                         f"{np.median(t):.1f} | {max(t):.1f} | "
+                         f"{max(r['attitude_error_deg'] for r in rows):.1f} | "
+                         f"{max(r['wheel_momentum_frac'] for r in rows):.2f} |")
+        (out / "summary.md").write_text("\n".join(lines) + "\n")
+        print("\n".join(lines))
+        return
 
     lines = [f"# Scenario ensembles ({spec_path.as_posix()})", "",
              "Derived quantities of every scenario (true plant and force): minimum time "

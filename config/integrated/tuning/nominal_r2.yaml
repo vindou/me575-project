@@ -1,0 +1,102 @@
+# Second search round of the MPC, nominal family (docs/integrated_tuning.md, Section 4).
+# Round 1 showed that the steady position offset of the MPC comes from incomplete
+# convergence of the optimizer, which depends on the wheel/thrust variable scaling
+# (wheel_scale) and on the iteration count. Round 2 adds wheel_scale to the space, narrows
+# the other ranges around the round-1 results and pins both round-1 selections as
+# explicit candidates. It reads the same train, validation and regulation sets and never
+# the test sets.
+# Run: python experiments/tune_ensemble.py config/integrated/tuning/nominal_r2.yaml --no-write
+# MPPI: round 1 put its best designs at the edge of the ranges (smallest wheel noise,
+# fewest knots, most samples, largest temperature), so round 2 extends those ranges and
+# pins the round-1 selections as explicit candidates.
+name: nominal_r2
+control_file: config/integrated/control/nominal.yaml
+objective: config/integrated/tuning/objective.yaml
+results_dir: results/integrated/tuning
+method: docs/integrated_tuning.md
+ensembles: {train: config/integrated/ensembles/nominal/train.yaml, validation: config/integrated/ensembles/nominal/validation.yaml,
+  regulation: config/integrated/ensembles/nominal/regulation.yaml}
+rng_seed: 1
+workers: 6
+chunk: 8
+search:
+  mpc:
+    batch: false
+    fixed: {update_interval_s: 0.5, first_iterations: 50, q_position: 1.0, w_momentum: 10.0}
+    candidates:
+    - {horizon_s: 10.0, iterations: 20, q_attitude: 0.11113497558569876, q_rate: 1.0612475221292617, q_velocity: 0.012265633349722313,
+      q_lateral: 299.15752349070465, q_terminal_attitude: 14.512640381460372, q_terminal_rate: 0.5306387621517791,
+      q_terminal_position: 6.410471077851103, q_terminal_velocity: 0.17854784134066076, r_wheel: 0.028976757807614408,
+      r_thrust: 0.00029180557379229066, w_rate_limit: 566.9444858074942}
+    - {horizon_s: 10.0, iterations: 20, q_attitude: 0.1403407796702934, q_rate: 0.027425663252097183,
+      q_velocity: 0.21791371244787094, q_lateral: 174.98072576422246, q_terminal_attitude: 0.7474634707100146,
+      q_terminal_rate: 25.676094037876716, q_terminal_position: 1.0367771537437152, q_terminal_velocity: 1.1909866972268819,
+      r_wheel: 3.2852759725898216e-05, r_thrust: 4.9093745285760704e-05, w_rate_limit: 717.4567378140509}
+    space:
+      horizon_s:
+        choices: [10.0, 20.0]
+      iterations:
+        choices: [10, 20, 40]
+      wheel_scale: {low: 0.0005, high: 0.005, scale: log}
+      q_attitude: {low: 0.02, high: 1.0, scale: log}
+      q_rate: {low: 0.1, high: 3.0, scale: log}
+      q_velocity: {low: 0.005, high: 0.3, scale: log}
+      q_lateral: {low: 100.0, high: 3000.0, scale: log}
+      q_terminal_attitude: {low: 3.0, high: 100.0, scale: log}
+      q_terminal_rate: {low: 0.05, high: 30.0, scale: log}
+      q_terminal_position: {low: 1.0, high: 30.0, scale: log}
+      q_terminal_velocity: {low: 0.01, high: 3.0, scale: log}
+      r_wheel: {low: 0.0001, high: 0.1, scale: log}
+      r_thrust: {low: 1.0e-05, high: 0.003, scale: log}
+      w_rate_limit: {low: 100.0, high: 1000.0, scale: log}
+    stages:
+      broad: {samples: 144, scenarios: 1}
+      screen: []
+      full: {keep: 10}
+      refine: {samples: 48, shrink: 0.3, scenarios: 1, keep: 10}
+      finalists: 4
+  mppi:
+    batch: false
+    fixed: {update_interval_s: 0.5, first_iterations: 40, q_position: 1.0, w_momentum: 10.0}
+    candidates:
+    - {horizon_s: 10.0, samples: 512, iterations: 8, noise_knots: 2, sigma_wheel: 0.0036453742609128376,
+      sigma_thrust: 0.21014213575786184, final_sigma_fraction: 0.1368940677569991, temperature: 0.2684891265334249,
+      q_attitude: 0.2205845476079956, q_rate: 0.165897000983487, q_velocity: 0.011634902835756033, q_lateral: 49.444469084175836,
+      q_terminal_attitude: 8.95981421063517, q_terminal_rate: 0.6223834067180956, q_terminal_position: 38.6212709921633,
+      q_terminal_velocity: 0.12094657728718668, r_wheel: 0.004936720332140066, r_thrust: 0.0018738575272009843,
+      w_rate_limit: 76.80268332499408}
+    space:
+      horizon_s:
+        choices: [10.0, 20.0]
+      samples:
+        choices: [256, 512, 1024]
+      iterations:
+        choices: [8, 16]
+      noise_knots:
+        choices: [2, 3, 4]
+      sigma_wheel: {low: 0.0002, high: 0.005, scale: log}
+      sigma_thrust: {low: 0.05, high: 0.5, scale: log}
+      final_sigma_fraction: {low: 0.02, high: 0.5, scale: log}
+      temperature: {low: 0.05, high: 1.0, scale: log}
+      q_attitude: {low: 0.05, high: 5.0, scale: log}
+      q_rate: {low: 0.05, high: 3.0, scale: log}
+      q_velocity: {low: 0.005, high: 0.3, scale: log}
+      q_lateral: {low: 100.0, high: 3000.0, scale: log}
+      q_terminal_attitude: {low: 3.0, high: 100.0, scale: log}
+      q_terminal_rate: {low: 0.05, high: 30.0, scale: log}
+      q_terminal_position: {low: 0.2, high: 50.0, scale: log}
+      q_terminal_velocity: {low: 0.03, high: 3.0, scale: log}
+      r_wheel: {low: 0.0001, high: 0.03, scale: log}
+      r_thrust: {low: 0.0001, high: 0.01, scale: log}
+      w_rate_limit: {low: 30.0, high: 1000.0, scale: log}
+    stages:
+      broad: {samples: 144, scenarios: 1}
+      screen: []
+      full: {keep: 10}
+      refine: {samples: 48, shrink: 0.3, scenarios: 1, keep: 10}
+      finalists: 4
+    seeds:
+      search: [0]
+      finalist: [0]
+      validation: [1000]
+separate: false

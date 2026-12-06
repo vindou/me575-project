@@ -1,0 +1,47 @@
+# Tuning and evaluation objective of the integrated model
+# (cubesat_sim/integrated/objective.py). Same weights for every controller.
+# [BENCHMARK] marks an engineering benchmark objective of this project, not a mission
+# requirement. Frozen before tuning: docs/requirements.md.
+model: cubesat
+description: integrated attitude and translation objective
+
+weights:
+  tracking: 1.0
+  steady: 1.0
+  velocity: 1.0
+  overshoot: 1.0
+  actuation: 0.5
+  att_tracking: 1.0
+  att_steady: 1.0
+  att_rate: 1.0
+  slew: 1.0
+  wheels: 0.5
+  momentum: 1.0
+  lateral: 1.0
+  settling: 1.0
+
+normalization:           # each term is metric / scale; T_char = T_slew + T_trans
+  iae_time_factor: 1.2                 # S_iae = |step| * 1.2 T_char
+  settling_time_factor: 2.5            # S_settling = 2.5 T_char
+  ss_rms_error_m: 0.010                # [BENCHMARK] 10 mm
+  ss_rms_velocity_m_s: 0.001           # [BENCHMARK] 1 mm/s
+  overshoot_fraction: 0.05             # [BENCHMARK] 5 % of the displacement
+  thrust_variation_N_per_300_s: 1.0    # five full off-on-off thrust cycles per 300 s
+  att_iae_factor: 1.5                  # S_att_iae = 1.5 * (theta0 T_slew / 2) + floor
+  att_iae_floor_deg_s: 10.0
+  ss_rms_att_error_arcsec: 30.0        # [BENCHMARK] pointing objective
+  ss_rms_rate_deg_s: 0.01              # [BENCHMARK]
+  slew_excess_deg_s: 0.1               # peak rate above the 0.5 deg/s limit
+  wheel_torque_fraction: 0.25          # wheel energy scale: all four wheels at 25 % torque
+  wheel_variation_Nm_per_300_s: 0.02   # 2.5 full-scale torque swings (0 to u_max to 0) of one wheel
+  lateral_speed_m_s: 0.001             # [BENCHMARK] residual off-axis speed
+
+unsettled_penalty: 5.0       # settling term of a run that does not settle both subsystems
+divergence_error_m: 10.0     # |axial position error| beyond this marks an infeasible run
+
+risk:
+  lambda: 0.3                # weight of the tail term
+  tail_fraction: 0.2         # CVaR over the worst 20 % of runs
+
+regulation:
+  weight: 1.0

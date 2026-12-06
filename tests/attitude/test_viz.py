@@ -125,7 +125,7 @@ def test_animation_target_axes_are_drawn(cfg, res):
 
 
 def run_notebook(name):
-    spec = importlib.util.spec_from_file_location(name, ROOT / "notebooks" / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(name, ROOT / "notebooks" / "attitude" / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.app.run()[1]
@@ -140,7 +140,8 @@ def test_explore_notebook_runs_without_errors():
 
 @pytest.mark.slow
 def test_view_run_notebook_shows_a_saved_run(tmp_path, monkeypatch):
-    subprocess.run([sys.executable, str(ROOT / "run_sim.py"), str(ROOT / "config" / "cubesat_6u.yaml"),
+    subprocess.run([sys.executable, "-m", "cubesat_sim.attitude.runner",
+                    str(ROOT / "config" / "attitude" / "cubesat_6u.yaml"),
                     str(tmp_path / "results")], check=True, capture_output=True, cwd=ROOT)
     monkeypatch.chdir(tmp_path)                     # the notebook defaults to ./results
     defs = run_notebook("view_run")
@@ -151,10 +152,16 @@ def test_view_run_notebook_shows_a_saved_run(tmp_path, monkeypatch):
 
 @pytest.mark.slow
 def test_view_run_notebook_skips_thruster_runs(tmp_path, monkeypatch):
-    for config, folder in (("cubesat_6u.yaml", "attitude"), ("thruster_1d.yaml", "thruster")):
-        subprocess.run([sys.executable, str(ROOT / "run_sim.py"), str(ROOT / "config" / config),
-                        str(tmp_path / "results" / folder)], check=True, capture_output=True,
-                       cwd=ROOT)
+    subprocess.run([sys.executable, "-m", "cubesat_sim.attitude.runner",
+                    str(ROOT / "config" / "attitude" / "cubesat_6u.yaml"),
+                    str(tmp_path / "results" / "attitude")], check=True, capture_output=True,
+                   cwd=ROOT)
+    # a run of another model saved in the same tree (the historical script wrote 1D
+    # thruster runs there; the 1D model now has its own runner)
+    other = tmp_path / "results" / "thruster"
+    other.mkdir(parents=True)
+    (other / "config_used.yaml").write_text("model: thruster_1d\n")
+    np.savez(other / "run.npz", t=np.zeros(2))
     monkeypatch.chdir(tmp_path)
     defs = run_notebook("view_run")
     assert list(defs["runs"]) == ["attitude"]

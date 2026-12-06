@@ -1,0 +1,132 @@
+{
+ "scenario": "config/integrated/scenarios/nominal_combined.yaml",
+ "structure": {
+  "rank_A": 3,
+  "A_AT": [
+   [
+    1.33333299379025,
+    0.0,
+    -1.1102230246251565e-16
+   ],
+   [
+    0.0,
+    1.33333299379025,
+    -7.041497182390231e-17
+   ],
+   [
+    -1.1102230246251565e-16,
+    -7.041497182390231e-17,
+    1.3333340124195001
+   ]
+  ],
+  "null_vector": [
+   0.5,
+   -0.5000000000000001,
+   0.5000000000000001,
+   -0.4999999999999999
+  ],
+  "torque_authority": {
+   "torque_Nm": {
+    "x": 0.009237603130822194,
+    "y": 0.009237603130822194,
+    "z": 0.0092376066594572
+   },
+   "worst_direction_torque_Nm": 0.006532707795804578,
+   "angular_acceleration_rad_s2": {
+    "x": 0.07749667056058887,
+    "y": 0.10073722061965315,
+    "z": 0.20169446854710044
+   }
+  },
+  "momentum_capacity": {
+   "x": 0.034641011740583226,
+   "y": 0.034641011740583226,
+   "z": 0.0346410249729645
+  },
+  "controllability": {
+   "attitude_only": {
+    "states": 6,
+    "rank": 6
+   },
+   "integrated": {
+    "F0=0.0": {
+     "states": 12,
+     "rank": 8
+    },
+    "F0=0.01": {
+     "states": 12,
+     "rank": 12
+    }
+   }
+  },
+  "saturation_time_s": {
+   "1e-06 N m about body x": 34641.01174058323,
+   "2e-06 N m about body x": 17320.505870291614,
+   "1e-05 N m about body x": 3464.101174058322
+  }
+ },
+ "designs": {
+  "nominal/pid": {
+   "attitude_gains_per_unit_inertia": {
+    "kp": 0.15866057142897338,
+    "ki": 0.0067496010098846,
+    "kd": 0.5820565367146435
+   },
+   "axial_gains": {
+    "Kp": 0.38652173430313336,
+    "Ki": 0.0002161731578722928,
+    "Kd": 12.236732612454572
+   },
+   "attitude_spectral_radius": 0.9742305709944145,
+   "attitude_slowest_time_constant_s": 19.15174802251118,
+   "attitude_gain_margin": {
+    "stable_at_nominal": true,
+    "gain_factor_low": 0.07943282347242814,
+    "gain_factor_high": 6.839116472814287
+   },
+   "attitude_max_update_interval_s": 3.4353395179144663,
+   "attitude_spectral_radius_at_0.8_h_max": 0.9760675853332308,
+   "attitude_worst_spectral_radius_inertia_10pct": 0.9747612113049232,
+   "attitude_worst_spectral_radius_inertia_30pct": 0.9752873349160287,
+   "axial_spectral_radius": 0.9997152281183775,
+   "axial_gain_margin": {
+    "stable_at_nominal": true,
+    "gain_factor_low": null,
+    "gain_factor_high": 3.589219346450052
+   },
+   "axial_max_update_interval_s": 1.7951200216246583,
+   "axial_steady_offset_m_at_10mN": null
+  },
+  "nominal/lqr": {
+   "attitude_gains_per_unit_inertia": {
+    "kp": 0.09800762508037775,
+    "ki": 0.0,
+    "kd": 0.4469628867188737
+   },
+   "axial_gains": {
+    "Kp": 0.6811294287832277,
+    "Ki": 0.0,
+    "Kd": 22.136691875373536
+   },
+   "attitude_spectral_radius": 0.8881269671480596,
+   "attitude_slowest_time_constant_s": 4.214410132039512,
+   "attitude_gain_margin": {
+    "stable_at_nominal": true,
+    "gain_factor_low": null,
+    "gain_factor_high": 8.912509381337454
+   },
+   "attitude_max_update_interval_s": 4.4477961803756765,
+   "attitude_spectral_radius_at_0.8_h_max": 0.8892935140221175,
+   "attitude_worst_spectral_radius_inertia_10pct": 0.9424537673019343,
+   "attitude_worst_spectral_radius_inertia_30pct": 0.9625153030525864,
+   "axial_spectral_radius": 0.9844957403793884,
+   "axial_gain_margin": {
+    "stable_at_nominal": true,
+    "gain_factor_low": null,
+    "gain_factor_high": 1.9724227361148534
+   },
+   "axial_max_update_interval_s": 0.9890713369100255,
+   "axial_steady_offset_m_at_10mN": 0.014681497491400481
+  }
+ }
+}

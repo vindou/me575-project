@@ -60,9 +60,11 @@ def main():
     args = parser.parse_args()
     config = load_tuning(args.tuning)
     loaded = {key: ensembles.load_ensemble(path) for key, path in config["ensembles"].items()}
-    ensembles.check_separate(*loaded.values())
+    if config.get("separate", True):      # a nominal (one-scenario) search sets separate: false
+        ensembles.check_separate(*loaded.values())
     definitions = {key: ensembles.scenario_definitions(e) for key, e in loaded.items()}
-    out_dir = ROOT / "results" / "phase2a" / "tuning" / config["name"]
+    results_dir = config.get("results_dir", "results/phase2a/tuning")
+    out_dir = ROOT / results_dir / config["name"]
     out_dir.mkdir(parents=True, exist_ok=True)
     selected = {}
     for name in args.controllers or list(config["search"]):
@@ -95,8 +97,8 @@ def main():
     if selected and not args.no_write:
         write_control_file(ROOT / config["control_file"], args.tuning, selected,
                            script="experiments/tune_ensemble.py",
-                           records=f"results/phase2a/tuning/{config['name']}/",
-                           method="docs/ensemble_tuning.md")
+                           records=f"{results_dir}/{config['name']}/",
+                           method=config.get("method", "docs/ensemble_tuning.md"))
         print(f"wrote {config['control_file']}")
 
 

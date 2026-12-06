@@ -103,6 +103,9 @@ NORMALIZATION = ("iae_time_factor", "settling_time_factor", "ss_rms_error_m",
 def check_ensemble_objective(config):
     """Check an ensemble objective mapping: weights, normalization, unsettled_penalty,
     divergence_error_m, risk {lambda, tail_fraction}, optional regulation settings."""
+    if isinstance(config, dict) and config.get("model") == "cubesat":
+        from .integrated.objective import check_objective as check_cubesat
+        return check_cubesat(config)
     if not isinstance(config, dict):
         raise ValueError("objective must be a mapping")
     extra = set(config) - {"weights", "normalization", "unsettled_penalty",
@@ -176,14 +179,20 @@ def scenario_scales(scenario, objective):
 
 def scenario_objective(metrics, scenario, objective):
     """(feasible, status, {term: weighted value}) of one run under the ensemble objective."""
+    if getattr(scenario, "model", "thruster_1d") == "cubesat":
+        from .integrated.objective import scenario_objective as cubesat_objective
+        return cubesat_objective(metrics, scenario, objective)
     scales = scenario_scales(scenario, objective)
     return objective_terms(metrics, {**objective, "scales": scales})
 
 
-def regulation_terms(metrics, objective):
+def regulation_terms(metrics, objective, scenario=None):
     """Long-duration regulation score of one run: steady-state RMS position error and RMS
     velocity over the run's final window, in the objective's units, plus the unsettled
     penalty if the settling band is not held to the end of the long run."""
+    if getattr(scenario, "model", "thruster_1d") == "cubesat":
+        from .integrated.objective import regulation_terms as cubesat_regulation
+        return cubesat_regulation(metrics, scenario, objective)
     if not metrics["finite"]:
         return False, "non-finite", {}
     if not metrics["constraints_ok"]:

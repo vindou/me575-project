@@ -38,7 +38,25 @@ VARIABLES = ("mass_kg", "force_N", "step_m", "effectiveness", "initial_velocity_
 METHODS = ("sobol", "lhs")
 
 
-def check_ranges(ranges):
+def _cubesat(ensemble_or_base):
+    """Whether an ensemble (mapping) or a base scenario belongs to the integrated model."""
+    if isinstance(ensemble_or_base, dict):
+        return ensemble_or_base.get("model") == "cubesat"
+    return getattr(ensemble_or_base, "model", "thruster_1d") == "cubesat"
+
+
+def variables(ensemble):
+    """The sampled variables of an ensemble (they depend on its model)."""
+    if _cubesat(ensemble):
+        from .integrated.ensembles import VARIABLES as cubesat_variables
+        return cubesat_variables
+    return VARIABLES
+
+
+def check_ranges(ranges, model="thruster_1d"):
+    if model == "cubesat":
+        from .integrated.ensembles import check_ranges as check_cubesat
+        return check_cubesat(ranges)
     if not isinstance(ranges, dict) or set(ranges) != set(VARIABLES):
         raise ValueError(f"ranges needs exactly: {', '.join(VARIABLES)}")
     out = {}
@@ -88,11 +106,25 @@ def sample_ensemble(name, base, ranges, n, seed, *, method="sobol", anchor=False
     metrics    : overrides of the base scenario's metric settings (for example a longer
                  steady-state window for long runs).
     """
-    ranges = check_ranges(ranges)
+    base_scenario = load_scenario(base)
+    model = "cubesat" if _cubesat(base_scenario) else "thruster_1d"
+    ranges = check_ranges(ranges, model)
     if isinstance(n, bool) or not isinstance(n, int) or n < 1:
         raise ValueError("n must be a positive integer")
-    base_scenario = load_scenario(base)
     rows = []
+    if model == "cubesat":
+        from .integrated import ensembles as cubesat
+        if anchor:
+            rows.append(cubesat.anchor_row(name, base_scenario, *_seeds(seed, 0)))
+        points = unit_samples(n - len(rows), len(cubesat.VARIABLES), seed, method)
+        for i, point in enumerate(points, start=1):
+            rows.append(cubesat.sampled_row(name, i, point, ranges, seed, *_seeds(seed, i)))
+        ensemble = {"model": "cubesat", "name": name, "base": Path(base).as_posix(),
+                    "method": method, "seed": int(seed),
+                    "duration_s": float(duration_s or base_scenario.duration_s),
+                    "ranges": ranges, "metrics": dict(metrics or {}), "scenarios": rows}
+        scenarios_of(ensemble)        # every scenario must build
+        return ensemble
     if anchor:
         force = _constant_force(base_scenario)
         m_seed, d_seed = _seeds(seed, 0)
@@ -130,6 +162,9 @@ def _constant_force(scenario):
 def scenario_definition(ensemble, row, base=None):
     """The scenario mapping (config.scenario_from_dict format) of one ensemble row."""
     base = base or load_scenario(ensemble["base"])
+    if _cubesat(ensemble):
+        from .integrated.ensembles import scenario_definition as cubesat_definition
+        return cubesat_definition(ensemble, row, base)
     nominal = base.raw["nominal_plant"]
     x0 = base.x0[0]
     return {
@@ -177,7 +212,7 @@ def load_ensemble(path):
     for key in ("name", "base", "method", "seed", "duration_s", "ranges", "scenarios"):
         if key not in ensemble:
             raise ValueError(f"{path}: {key} is missing")
-    check_ranges(ensemble["ranges"])
+    check_ranges(ensemble["ranges"], ensemble.get("model", "thruster_1d"))
     return ensemble
 
 
@@ -196,7 +231,7 @@ def check_separate(*ensembles):
             checks = [(seen_ids, row["id"], "a scenario id"),
                       (seen_env, row["measurement_seed"], "a measurement seed")]
             if not row.get("anchor"):
-                checks.append((seen_points, tuple(row[v] for v in VARIABLES),
+                checks.append((seen_points, tuple(row[v] for v in variables(ensemble)),
                                "an operating point"))
             for seen, key, what in checks:
                 if seen.get(key, name) != name:

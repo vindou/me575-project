@@ -4,6 +4,10 @@ Usage:
     python run_sim.py [scenario file] --controller {pid,lqr,mpc,mppi} [--output FOLDER]
                       [--control-config FILE] [--seed N]
 
+The scenario file selects the model: the 1D thruster model (default) or, with
+`model: cubesat`, the integrated model with four reaction wheels and one thruster, e.g.
+config/integrated/scenarios/nominal_combined.yaml.
+
 Defaults: config/scenarios/nominal_matched.yaml, controller pid, output
 <scenario output dir>/<controller>/. The controller settings come from the scenario's
 control file unless --control-config is given. Saves run.npz, meta.json and metrics.json.
@@ -62,6 +66,13 @@ def main():
     print(f"Thrust impulse:          {show('impulse_N_s', 1, 'N s')}")
     print(f"Time at D = 1 / D = 0:   {metrics['time_sat_upper_s']:.2f} s / "
           f"{metrics['time_sat_lower_s']:.2f} s")
+    if getattr(scenario, "model", "thruster_1d") == "cubesat":
+        print(f"SS attitude RMS error:   {show('ss_rms_att_error_arcsec', 1, 'arcsec')}")
+        print(f"Peak body rate:          {show('peak_rate_deg_s', 1, 'deg/s')}")
+        print(f"Final lateral speed:     {show('final_lateral_speed_m_s', 1e3, 'mm/s')}")
+        print(f"Peak wheel momentum:     {show('peak_wheel_momentum_frac', 100, '% of h_max')}")
+        print(f"Attitude / translation settled: {bool(metrics['att_settled'])} / "
+              f"{bool(metrics['trans_settled'])}")
     print(f"Results saved in:        {out_dir}/")
 
 

@@ -1,0 +1,39 @@
+# Off-axis reference: the positioning axis is tilted 45 deg from the initial thrust
+# direction, so the spacecraft must slew before any thrust is useful. Starts at rest with
+# the body axes on the inertial axes. The force acts along the (tilted) positioning axis.
+model: cubesat
+name: off_axis
+description: 1 m step along an axis 45 deg from the initial thrust direction
+
+nominal_plant: config/integrated/plant/cubesat_6u.yaml
+true_plant: {}
+
+initial_state: {quaternion: [0.0, 0.0, 0.0, 1.0]}
+reference: {axis: [0.5, 0.5, 0.7071067811865476], position_m: 1.0}
+
+simulation: {dt_s: 0.05, duration_s: 600.0}
+
+disturbance:
+  components:
+    # [HYPOTHETICAL] benchmark condition, not an orbital environment force: a constant
+    # force along the positioning axis, opposing the thrust direction. It is the only
+    # means of deceleration. The controllers are not told its value.
+    - {type: constant, force_N: -0.01}
+
+measurement: {type: identity}
+
+seeds: {controller: 0, measurement: 1, disturbance: 2}
+
+controllers: config/integrated/control/nominal.yaml
+
+metrics:                              # frozen requirements: docs/requirements.md
+  position_tolerance_m: 0.02
+  velocity_tolerance_m_s: 0.002
+  settle_hold_s: 10.0
+  steady_window_s: 60.0
+  attitude_tolerance_arcsec: 60.0
+  rate_tolerance_deg_s: 0.01
+  max_slew_rate_deg_s: 0.5
+  wheel_momentum_warning_frac: 0.8
+
+output: {dir: results/integrated/off_axis}

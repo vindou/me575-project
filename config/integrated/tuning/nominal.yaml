@@ -1,0 +1,118 @@
+# Nominal hyperparameter search of the integrated model: the nominal combined maneuver only
+# (one-scenario sets; the regulation set is a 1500 s run of the same maneuver).
+# Run: python experiments/tune_ensemble.py config/integrated/tuning/nominal.yaml
+name: nominal
+control_file: config/integrated/control/nominal.yaml
+objective: config/integrated/tuning/objective.yaml
+results_dir: results/integrated/tuning
+method: docs/integrated_tuning.md
+ensembles: {train: config/integrated/ensembles/nominal/train.yaml, validation: config/integrated/ensembles/nominal/validation.yaml,
+  regulation: config/integrated/ensembles/nominal/regulation.yaml}
+rng_seed: 0
+workers: 6
+chunk: 8
+search:
+  pid:
+    batch: true
+    fixed: {update_interval_s: 0.5, anti_windup: true}
+    candidates:
+    - {att_wn_rad_s: 0.2, att_zeta: 1.0, att_integral_rad_s: 0.02, max_rate_deg_s: 0.5, pole_rad_s: 0.03,
+      thrust_gate_deg: 5.0}
+    space:
+      att_wn_rad_s: {low: 0.03, high: 1.0, scale: log}
+      att_zeta: {low: 0.6, high: 2.0, scale: log}
+      att_integral_rad_s: {low: 0.001, high: 0.3, scale: log}
+      max_rate_deg_s: {low: 0.2, high: 0.5, scale: linear}
+      thrust_gate_deg: {low: 0.5, high: 45.0, scale: log}
+      Kp: {low: 0.03, high: 5.0, scale: log}
+      Ki: {low: 1.0e-05, high: 0.1, scale: log}
+      Kd: {low: 0.5, high: 60.0, scale: log}
+    stages:
+      broad: {samples: 3000, scenarios: 1}
+      screen: []
+      full: {keep: 100}
+      refine: {samples: 600, shrink: 0.25, scenarios: 1, keep: 100}
+      finalists: 8
+  lqr:
+    batch: true
+    fixed: {update_interval_s: 0.5, bryson.force_N: 0.1, att_R: 1.0}
+    candidates: []
+    space:
+      att_q_error: {low: 0.0001, high: 10.0, scale: log}
+      att_q_rate: {low: 0.001, high: 1000.0, scale: log}
+      max_rate_deg_s: {low: 0.2, high: 0.5, scale: linear}
+      thrust_gate_deg: {low: 0.5, high: 45.0, scale: log}
+      bryson.position_m: {low: 0.003, high: 0.5, scale: log}
+      bryson.velocity_m_s: {low: 0.0001, high: 0.05, scale: log}
+    stages:
+      broad: {samples: 3000, scenarios: 1}
+      screen: []
+      full: {keep: 100}
+      refine: {samples: 600, shrink: 0.25, scenarios: 1, keep: 100}
+      finalists: 8
+  mpc:
+    batch: false
+    fixed: {update_interval_s: 0.5, first_iterations: 50, q_position: 1.0, w_momentum: 10.0}
+    candidates:
+    - {horizon_s: 20.0, iterations: 20, q_lateral: 1000.0, w_rate_limit: 100.0, q_velocity: 0.3, q_terminal_position: 30.0}
+    space:
+      horizon_s:
+        choices: [10.0, 20.0, 30.0]
+      iterations:
+        choices: [5, 10, 20]
+      q_attitude: {low: 0.01, high: 10.0, scale: log}
+      q_rate: {low: 0.01, high: 10.0, scale: log}
+      q_velocity: {low: 0.001, high: 3.0, scale: log}
+      q_lateral: {low: 10.0, high: 10000.0, scale: log}
+      q_terminal_attitude: {low: 0.1, high: 100.0, scale: log}
+      q_terminal_rate: {low: 0.1, high: 100.0, scale: log}
+      q_terminal_position: {low: 0.1, high: 100.0, scale: log}
+      q_terminal_velocity: {low: 0.01, high: 100.0, scale: log}
+      r_wheel: {low: 1.0e-05, high: 0.1, scale: log}
+      r_thrust: {low: 1.0e-05, high: 0.1, scale: log}
+      w_rate_limit: {low: 1.0, high: 1000.0, scale: log}
+    stages:
+      broad: {samples: 120, scenarios: 1}
+      screen: []
+      full: {keep: 10}
+      refine: {samples: 48, shrink: 0.3, scenarios: 1, keep: 10}
+      finalists: 4
+  mppi:
+    batch: false
+    fixed: {update_interval_s: 0.5, first_iterations: 40, q_position: 1.0, w_momentum: 10.0}
+    candidates: []
+    space:
+      horizon_s:
+        choices: [10.0, 20.0]
+      samples:
+        choices: [128, 256, 512]
+      iterations:
+        choices: [4, 8]
+      noise_knots:
+        choices: [2, 4, 8]
+      sigma_wheel: {low: 0.001, high: 0.1, scale: log}
+      sigma_thrust: {low: 0.02, high: 0.5, scale: log}
+      final_sigma_fraction: {low: 0.01, high: 1.0, scale: log}
+      temperature: {low: 0.001, high: 0.5, scale: log}
+      q_attitude: {low: 0.01, high: 10.0, scale: log}
+      q_rate: {low: 0.01, high: 10.0, scale: log}
+      q_velocity: {low: 0.001, high: 3.0, scale: log}
+      q_lateral: {low: 10.0, high: 10000.0, scale: log}
+      q_terminal_attitude: {low: 0.1, high: 100.0, scale: log}
+      q_terminal_rate: {low: 0.1, high: 100.0, scale: log}
+      q_terminal_position: {low: 0.1, high: 100.0, scale: log}
+      q_terminal_velocity: {low: 0.01, high: 100.0, scale: log}
+      r_wheel: {low: 1.0e-05, high: 0.1, scale: log}
+      r_thrust: {low: 1.0e-05, high: 0.1, scale: log}
+      w_rate_limit: {low: 1.0, high: 1000.0, scale: log}
+    seeds:
+      search: [0]
+      finalist: [0]
+      validation: [1000]
+    stages:
+      broad: {samples: 120, scenarios: 1}
+      screen: []
+      full: {keep: 10}
+      refine: {samples: 48, shrink: 0.3, scenarios: 1, keep: 10}
+      finalists: 4
+separate: false

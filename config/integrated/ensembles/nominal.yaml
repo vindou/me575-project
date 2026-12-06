@@ -1,0 +1,31 @@
+# One-scenario "ensembles" for nominal tuning: the nominal combined maneuver itself
+# (anchor rows only), and a long run of it for the regulation score.
+#   python experiments/make_ensembles.py config/integrated/ensembles/nominal.yaml
+base: config/integrated/scenarios/nominal_combined.yaml
+method: sobol
+separate: false
+output: config/integrated/ensembles/nominal
+ranges:            # unused: every split holds the anchor only
+  mass_kg: [11.0, 11.0]
+  inertia_scale_x: [1.0, 1.0]
+  inertia_scale_y: [1.0, 1.0]
+  inertia_scale_z: [1.0, 1.0]
+  thrust_effectiveness: [1.0, 1.0]
+  wheel_effectiveness: [1.0, 1.0]
+  force_N: [-0.01, -0.01]
+  torque_Nm: [0.0, 0.0]
+  step_m: [1.0, 1.0]
+  initial_velocity_m_s: [0.0, 0.0]
+  attitude_error_deg: [20.0, 20.0]
+  rate_deg_s: [0.0, 0.0]
+  wheel_momentum_frac: [0.0, 0.0]
+  reference_tilt_deg: [0.0, 0.0]
+  position_noise_std_m: [0.0, 0.0]
+  velocity_noise_std_m_s: [0.0, 0.0]
+  attitude_noise_std_arcsec: [0.0, 0.0]
+  rate_noise_std_deg_s: [0.0, 0.0]
+splits:
+  train: {n: 1, seed: 1, anchor: true}
+  validation: {n: 1, seed: 2, anchor: true}
+  regulation: {n: 1, seed: 3, anchor: true, duration_s: 1500.0,
+               metrics: {steady_window_s: 300.0}}

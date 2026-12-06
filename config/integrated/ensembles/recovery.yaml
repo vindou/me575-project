@@ -1,0 +1,37 @@
+# Scenario ensembles of the integrated model. Generate the recorded definitions with
+#   python experiments/make_ensembles.py config/integrated/ensembles/recovery.yaml
+# Ranges are engineering benchmark assumptions [ASSUMPTION], not literature values.
+# The translational ranges are those of Phase 2A (config/ensembles/phase2a.yaml).
+base: config/integrated/scenarios/nominal_combined.yaml
+method: sobol
+output: config/integrated/ensembles/recovery
+
+ranges:
+  mass_kg: [9.9, 12.1]                    # true mass, nominal 11 kg +/- 10 %
+  inertia_scale_x: [0.9, 1.1]             # true principal moments / nominal
+  inertia_scale_y: [0.9, 1.1]
+  inertia_scale_z: [0.9, 1.1]
+  thrust_effectiveness: [0.9, 1.1]        # true thrust / commanded thrust
+  wheel_effectiveness: [0.9, 1.1]         # true wheel torque / commanded torque (all wheels)
+  force_N: [-0.015, -0.005]               # constant force along the positioning axis
+  torque_Nm: [0.0, 2.0e-6]                # constant body-frame torque, random direction
+  step_m: [0.5, 2.0]
+  initial_velocity_m_s: [-0.01, 0.01]
+  attitude_error_deg: [0.0, 30.0]         # random axis
+  rate_deg_s: [0.0, 0.3]                  # random axis
+  wheel_momentum_frac: [0.0, 0.3]         # largest initial |h_i| / h_max, random pattern
+  reference_tilt_deg: [0.0, 30.0]         # positioning axis from inertial +z
+  position_noise_std_m: [0.0, 0.005]      # white, one sample per controller update
+  velocity_noise_std_m_s: [0.0, 0.0005]
+  attitude_noise_std_arcsec: [0.0, 20.0]
+  rate_noise_std_deg_s: [0.0, 0.002]
+
+splits:
+  train: {n: 16, seed: 20261101, anchor: true, duration_s: 400.0}
+  validation: {n: 16, seed: 20261202, duration_s: 400.0}
+  regulation: {n: 4, seed: 20261303, anchor: true, duration_s: 1500.0,
+               metrics: {steady_window_s: 300.0}}
+  # held out: evaluated only after the designs are frozen
+  test: {n: 32, seed: 20261404, duration_s: 400.0}
+  regulation_test: {n: 4, seed: 20261505, anchor: true, duration_s: 3000.0,
+                    metrics: {steady_window_s: 300.0}}

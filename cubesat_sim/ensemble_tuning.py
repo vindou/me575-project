@@ -81,7 +81,8 @@ def score_runs(records, scenarios, objective, kind="maneuver"):
             if record["status"] != "ok":
                 feasible, status, terms = False, record["status"], {}
             elif kind == "regulation":
-                feasible, status, terms = tuning.regulation_terms(record["metrics"], objective)
+                feasible, status, terms = tuning.regulation_terms(record["metrics"], objective,
+                                                                 scenario)
             else:
                 feasible, status, terms = tuning.scenario_objective(record["metrics"],
                                                                     scenario, objective)
